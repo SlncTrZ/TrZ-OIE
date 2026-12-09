@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Der Anbieter-Resolver hat eine leere Basis-URL zurückgegeben. Prüfen Sie Ihre Anbieter-Konfiguration oder führen Sie aus: hermes setup"
     switching_to_fallback: "⚠️  {reason} — Wechsel auf Rückfall: {provider} / {model}"
     first_run_no_provider: "☤ Es ist noch kein Inferenz-Anbieter konfiguriert — das ändern wir jetzt."
-    first_run_pick_provider: "Sie wählen einen Anbieter (portal OAuth ist am schnellsten; kein API-Schlüssel nötig) und ein Modell."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "Jetzt einen Anbieter einrichten? [Y/n]:"
     first_run_skipped: "Übersprungen. Führen Sie jederzeit 'hermes model' oder 'hermes setup' aus."
     first_run_cancelled: "Einrichtung abgebrochen. Führen Sie jederzeit 'hermes model' aus."

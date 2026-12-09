@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  提供方解析器返回了空的 base URL。请检查提供方配置，或运行：hermes setup"
     switching_to_fallback: "⚠️  {reason}——正在切换到备用：{provider} / {model}"
     first_run_no_provider: "☤ 尚未配置推理提供方——我们来解决这个问题。"
-    first_run_pick_provider: "你将选择一个提供方（portal OAuth 最快，无需 API 密钥）和一个模型。"
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "现在设置提供方吗？[Y/n]："
     first_run_skipped: "已跳过。可随时运行 'hermes model' 或 'hermes setup'。"
     first_run_cancelled: "设置已取消。可随时运行 'hermes model'。"

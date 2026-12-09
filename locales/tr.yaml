@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Sağlayıcı çözümleyici boş bir temel URL döndürdü. Sağlayıcı yapılandırmanızı kontrol edin veya şunu çalıştırın: hermes setup"
     switching_to_fallback: "⚠️  {reason} — yedeğe geçiliyor: {provider} / {model}"
     first_run_no_provider: "☤ Henüz yapılandırılmış bir çıkarım sağlayıcısı yok — hadi bunu halledelim."
-    first_run_pick_provider: "Bir sağlayıcı (en hızlısı portal OAuth; API anahtarı gerekmez) ve bir model seçeceksiniz."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "Şimdi bir sağlayıcı kurulsun mu? [Y/n]:"
     first_run_skipped: "Atlandı. İstediğiniz zaman 'hermes model' veya 'hermes setup' komutunu çalıştırın."
     first_run_cancelled: "Kurulum iptal edildi. İstediğiniz zaman 'hermes model' komutunu çalıştırın."

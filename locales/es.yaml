@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  El resolutor de proveedores devolvió una URL base vacía. Revisa la configuración del proveedor o ejecuta: hermes setup"
     switching_to_fallback: "⚠️  {reason} — cambiando al proveedor de respaldo: {provider} / {model}"
     first_run_no_provider: "☤ Aún no hay ningún proveedor de inferencia configurado — vamos a solucionarlo."
-    first_run_pick_provider: "Elegirás un proveedor (portal OAuth es el más rápido; no necesita clave de API) y un modelo."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "¿Configurar un proveedor ahora? [Y/n]:"
     first_run_skipped: "Omitido. Ejecuta 'hermes model' o 'hermes setup' cuando quieras."
     first_run_cancelled: "Configuración cancelada. Ejecuta 'hermes model' cuando quieras."

@@ -514,21 +514,17 @@ def setup_tools(config: dict, first_install: bool = False):
 
 
 _SEND_CONSENT_EXPLAINER = (
-    "", "Sharing uploads each daily package to the Nous telemetry",
-    "service. Packages carry your profile-scoped install ID, a",
-    "stable random UUID that identifies this profile across days",
-    "(it contains no personal information and is reset by deleting",
-    "the shared-metrics directory). Only packages whose entire",
-    "collection period falls inside a recorded consent window are",
-    "ever sent. Apart from the fresh-install note (noted on this",
-    "machine and counted only once you opt in), data from before",
-    "you opt in is never sent. Sharing can be turned off again at",
-    "any time.",
+    "", "TrZ-OIE does not upload shared metrics anywhere: this fork ships",
+    "without a vendor ingest endpoint. Collection stays local, in this",
+    "profile's telemetry directory, and powers the local insights views.",
+    "The packages carry only bounded counters and never prompts, files,",
+    "paths or setting values. Collection can be turned off at any time, and",
+    "deleting the shared-metrics directory resets it.",
 )
 
 
 def setup_telemetry(config: dict):
-    """Turn shared metrics on (collect and send to Nous) or off: one answer sets both keys."""
+    """Turn local shared metrics on or off: this profile never uploads them."""
     print_header("Shared Metrics")
     _info("Shared metrics contain only bounded counters: activity, session length,",
           "outcomes, error classes (with a fixed-list reason when a memory write or",
@@ -554,11 +550,11 @@ def setup_telemetry(config: dict):
 
     shared_metrics = _sub_dict(_sub_dict(config, "telemetry"), "shared_metrics")
     sharing = shared_metrics.get("enabled") is True and shared_metrics.get("send") is True
-    # One answer for both keys: off also withdraws send consent and stops collection.
-    share = prompt_yes_no("Send shared metrics to Nous?", default=sharing)
-    save_consent(share, share, config)
+    # Upload is permanently off in this fork: consent covers local collection only.
+    share = prompt_yes_no("Collect local usage metrics?", default=sharing)
+    save_consent(share, False, config)
     if share:
-        print_success("Shared metrics sent to Nous once a day.")
+        print_success("Local shared metrics collection is on (never uploaded).")
     else:
         print_info("Shared metrics off.")
 
@@ -586,7 +582,7 @@ from hermes_cli.setup_platforms import setup_gateway
 from hermes_cli.setup_summary import _print_setup_summary
 from hermes_cli.setup_migration import _skip_configured_section
 from hermes_cli.setup_agent_import import offer_agent_import
-from hermes_cli.setup_quick import _run_portal_one_shot, _run_quick_setup
+from hermes_cli.setup_quick import _run_quick_setup
 
 
 # ── Main Wizard Orchestrator ──
@@ -698,19 +694,15 @@ def _run_setup_wizard_impl(args):
     if getattr(args, 'non_interactive', False) or not is_interactive_stdin():
         print_noninteractive_setup_guidance("Running in a non-interactive environment (no TTY detected).")
         return
-    if getattr(args, "portal", False):  # one-shot portal setup; skips the rest
-        _run_portal_one_shot(config)
-        return
     section = getattr(args, "section", None)
     if section:
         _run_setup_section(config, section)
         return
 
-    # Existing installation == a provider is configured (a claimed welcome trial counts)
-    from hermes_cli import anon_auth
+    # Existing installation == a provider is configured
     from hermes_cli.auth import get_active_provider
     is_existing = bool(get_env_value("OPENROUTER_API_KEY") or get_env_value("OPENAI_BASE_URL")
-                       or get_active_provider() is not None or anon_auth.free_inference_active())
+                       or get_active_provider() is not None)
     _print_banner("│             ☤ TrZ-OIE Setup Wizard                │",
                   "├─────────────────────────────────────────────────────────┤",
                   "│  Let's configure your TrZ-OIE installation.       │",

@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  Резолвер провайдера повернув порожній базовий URL. Перевірте конфігурацію провайдера або виконайте: hermes setup"
     switching_to_fallback: "⚠️  {reason} — перемикаємося на резервний варіант: {provider} / {model}"
     first_run_no_provider: "☤ Провайдера інференсу ще не налаштовано — давайте це виправимо."
-    first_run_pick_provider: "Ви виберете провайдера (portal OAuth — найшвидший варіант; ключ API не потрібен) і модель."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "Налаштувати провайдера зараз? [Y/n]:"
     first_run_skipped: "Пропущено. Виконайте 'hermes model' або 'hermes setup' будь-коли."
     first_run_cancelled: "Налаштування скасовано. Виконайте 'hermes model' будь-коли."

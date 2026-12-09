@@ -88,13 +88,6 @@ def build_webapp_parser(
         default=None,
         help="Human-readable label for the Webapp client (default: auto-generated webapp_<adj>_<noun>)",
     )
-    register_parser.add_argument(
-        "--portal-url",
-        dest="portal_url",
-        default=None,
-        metavar="URL",
-        help="Override the portal base URL (default: the portal you logged into or HERMES_DASHBOARD_PORTAL_URL)",
-    )
     register_parser.set_defaults(func=cmd_webapp_register or _cmd_webapp_register)
 
     password_parser = webapp_subparsers.add_parser(

@@ -2494,7 +2494,7 @@ cli:
     empty_base_url: "⚠️  D'fhill réiteoir an tsoláthraí URL bunaidh folamh. Seiceáil cumraíocht do sholáthraí nó rith: hermes setup"
     switching_to_fallback: "⚠️  {reason} — ag athrú go dtí an cúltaca: {provider} / {model}"
     first_run_no_provider: "☤ Níl aon soláthraí inférála cumraithe fós — réitímis é sin."
-    first_run_pick_provider: "Roghnóidh tú soláthraí (is é portal OAuth an ceann is tapúla; ní gá eochair API) agus samhail."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "Socraigh soláthraí anois? [T/n]:"
     first_run_skipped: "Scipeáilte. Rith 'hermes model' nó 'hermes setup' am ar bith."
     first_run_cancelled: "Socrú cealaithe. Rith 'hermes model' am ar bith."

@@ -2590,7 +2590,7 @@ cli:
     empty_base_url: "⚠️  Provider resolver returned an empty base URL. Check your provider config or run: hermes setup"
     switching_to_fallback: "⚠️  {reason} — switching to fallback: {provider} / {model}"
     first_run_no_provider: "☤ No inference provider is configured yet — let's fix that."
-    first_run_pick_provider: "You'll pick a provider (portal OAuth is the fastest; no API key needed) and a model."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "Set up a provider now? [Y/n]:"
     first_run_skipped: "Skipped. Run 'hermes model' or 'hermes setup' any time."
     first_run_cancelled: "Setup cancelled. Run 'hermes model' any time."

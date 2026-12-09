@@ -8,3 +8,4 @@ mã nguồn.
 - [Bắt đầu nhanh](quickstart.md)
 - [Cấu hình](configuration.md)
 - [Triển khai cho doanh nghiệp vừa và nhỏ](sme-playbook.md)
+- [Kiểm thử trên thiết bị độc lập](independent-test.md)

@@ -2511,7 +2511,7 @@ cli:
     empty_base_url: "⚠️  A szolgáltatófeloldó üres alap-URL-t adott vissza. Ellenőrizd a szolgáltató konfigurációját, vagy futtasd: hermes setup"
     switching_to_fallback: "⚠️  {reason} — átváltás tartalékra: {provider} / {model}"
     first_run_no_provider: "☤ Még nincs beállítva inferencia-szolgáltató — pótoljuk."
-    first_run_pick_provider: "Választasz egy szolgáltatót (a portal OAuth a leggyorsabb; nem kell API-kulcs) és egy modellt."
+    first_run_pick_provider: "You'll pick a provider and a model (your own API key, a subscription, or a local endpoint)."
     first_run_prompt: "Beállítasz most egy szolgáltatót? [Y/n]:"
     first_run_skipped: "Kihagyva. Bármikor futtathatod a 'hermes model' vagy a 'hermes setup' parancsot."
     first_run_cancelled: "Beállítás megszakítva. Bármikor futtathatod a 'hermes model' parancsot."

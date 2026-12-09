@@ -1,7 +1,7 @@
 import { isTimeoutError } from '@/lib/with-timeout'
 
 /**
- * Whether a failed dial of a Hermes Cloud machine is its cold start: the machine (asleep, or still
+ * Whether a failed dial of a TrZ-OIE Cloud machine is its cold start: the machine (asleep, or still
  * starting) did not answer in time, or answered "not yet" (503). Only that is the "available,
  * waking" state the app parks and retries quietly. Anything else (stopped, access lost, an update
  * required, a local gateway that will not start) is a real failure the user sees with its reason.
@@ -32,15 +32,15 @@ export function isCloudColdStart(error: unknown): boolean {
 }
 
 /**
- * The REAL failures of a Hermes Cloud machine, by main's own wording (an IPC rejection keeps only the
+ * The REAL failures of a TrZ-OIE Cloud machine, by main's own wording (an IPC rejection keeps only the
  * message): stopped or failed (the listing's lifecycle; no dial wakes it) and lost access. Only these
  * make the machine read as failed. Everything else a dial can meet means it is available: asleep,
  * waking (a cold start), waiting on a sign-in, a profile this gateway does not serve, a transport
  * hiccup. An allowlist, so a new waiting state can never read as broken.
  */
 const REAL_FAILURES = [
-  /This Hermes Cloud machine is [a-z]+\. Start it in Hermes Cloud, then try again\./,
-  /You no longer have access to this Hermes Cloud agent\.[^\n]*/
+  /This TrZ-OIE Cloud machine is [a-z]+\. Start it in TrZ-OIE Cloud, then try again\./,
+  /You no longer have access to this TrZ-OIE Cloud agent\.[^\n]*/
 ] as const
 
 export function cloudRealFailureReason(error: unknown): null | string {

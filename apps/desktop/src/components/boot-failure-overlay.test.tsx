@@ -256,14 +256,14 @@ describe('BootFailureOverlay', () => {
   })
 
   it('recovers a cloud connection through the portal cascade instead of native OAuth', async () => {
-    const gatewayUrl = 'https://agent-1.agents.nousresearch.com'
+    const gatewayUrl = 'https://agent-1.'
     const logout = vi.fn().mockResolvedValue({ ok: true, connected: false })
     const nativeLogin = vi.fn().mockResolvedValue({ ok: true, connected: false })
-    const cloudStatus = vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: false })
+    const cloudStatus = vi.fn().mockResolvedValue({ portalBaseUrl: '', signedIn: false })
 
     const cloudLogin = vi.fn().mockResolvedValue({
       ok: true,
-      portalBaseUrl: 'https://portal.nousresearch.com',
+      portalBaseUrl: '',
       signedIn: true
     })
 
@@ -307,12 +307,12 @@ describe('BootFailureOverlay', () => {
     remoteAuthMode: 'oauth',
     remoteOauthConnected: false,
     remoteTokenSet: false,
-    remoteUrl: 'https://agent-1.agents.nousresearch.com'
+    remoteUrl: 'https://agent-1.'
   }
 
   const cloudReauthDeps = (cloud: Record<string, unknown>) => ({
     cloud: {
-      status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: false }),
+      status: vi.fn().mockResolvedValue({ portalBaseUrl: '', signedIn: false }),
       ...cloud
     },
     oauthLogoutConnectionConfig: vi.fn().mockResolvedValue({ ok: true, connected: false }),
@@ -369,7 +369,7 @@ describe('BootFailureOverlay', () => {
 
   it('while the cloud browser sign-in is pending, offers Copy sign-in link (once a URL exists) and Cancel sign-in', async () => {
     let finishLogin!: (value: unknown) => void
-    const url = 'https://portal.nousresearch.com/oauth/authorize?client_id=hermes-desktop'
+    const url = '/oauth/authorize?client_id=hermes-desktop'
     const writeText = vi.fn().mockResolvedValue(undefined)
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
 
@@ -452,7 +452,7 @@ describe('BootFailureOverlay', () => {
   it('shows the Nous Cloud down recovery when the backend flags isCloudBackendDown', async () => {
     const restore = stubDesktop(remoteToken)
     $desktopBoot.set({
-      error: 'Nous Cloud agent ares-3009.agents.nousresearch.com is down (HTTP 503: server-side fault).',
+      error: 'Nous Cloud agent ares-3009. is down (HTTP 503: server-side fault).',
       fakeMode: false,
       isCloudBackendDown: true,
       message: 'boot failed',
@@ -505,7 +505,7 @@ describe('BootFailureOverlay', () => {
     $desktopBoot.set({
       ...$desktopBoot.get(),
       error:
-        'This app bundles its own Hermes runtime, but the runtime files are missing or damaged. Reinstall Hermes Desktop to restore it.'
+        'This app bundles its own Hermes runtime, but the runtime files are missing or damaged. Reinstall TrZ-OIE Desktop to restore it.'
     })
 
     try {
@@ -519,7 +519,7 @@ describe('BootFailureOverlay', () => {
 
       fireEvent.click(screen.getByRole('button', { name: /reinstall the app/i }))
       await waitFor(() =>
-        expect(openExternal).toHaveBeenCalledWith('https://hermes-agent.nousresearch.com/docs/user-guide/desktop')
+        expect(openExternal).toHaveBeenCalledWith('https://github.com/SlncTrZ/TrZ-OIE/tree/main/docs/user-guide/desktop')
       )
     } finally {
       restore()

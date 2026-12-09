@@ -2,8 +2,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { setApiRequestConnection } from '@/api/client'
-import type { HermesApiRequest } from '@/global'
-import type { HermesConfigRecord } from '@/hermes'
+import type { TrZ-OIEApiRequest } from '@/global'
+import type { TrZ-OIEConfigRecord } from '@/hermes'
 import { $gateway } from '@/store/gateway'
 import { $activeGatewayProfile } from '@/store/profile'
 import { $connection, $gatewayState } from '@/store/session'
@@ -46,16 +46,16 @@ afterEach(() => {
 // Regression for #113980: exercise the real provider, API origin binding and
 // profile routing, including an explicit pick before leaving and a fresh mount.
 it('reads and persists the owning profile through A → B → A and restart', async () => {
-  const configs: Record<string, HermesConfigRecord> = {
+  const configs: Record<string, TrZ-OIEConfigRecord> = {
     default: { display: { language: 'en' } },
     coder: { display: { language: 'zh', skin: 'mono' } }
   }
 
-  const api = vi.fn(async (request: HermesApiRequest) => {
+  const api = vi.fn(async (request: TrZ-OIEApiRequest) => {
     const key = request.profile || 'default'
 
     if (request.method === 'PUT') {
-      configs[key] = structuredClone((request.body as { config: HermesConfigRecord }).config)
+      configs[key] = structuredClone((request.body as { config: TrZ-OIEConfigRecord }).config)
 
       return { ok: true }
     }
@@ -91,12 +91,12 @@ it('reads and persists the owning profile through A → B → A and restart', as
 })
 
 it('isolates stale reads and failed saves when the same profile moves between connections', async () => {
-  let finishBoot!: (config: HermesConfigRecord) => void
-  let finishSaveRead!: (config: HermesConfigRecord) => void
+  let finishBoot!: (config: TrZ-OIEConfigRecord) => void
+  let finishSaveRead!: (config: TrZ-OIEConfigRecord) => void
   let rejectSave!: (reason: Error) => void
   let reads = 0
 
-  const api = vi.fn((request: HermesApiRequest) => {
+  const api = vi.fn((request: TrZ-OIEApiRequest) => {
     if (request.method === 'PUT') {
       return new Promise((_, reject) => {
         rejectSave = reject

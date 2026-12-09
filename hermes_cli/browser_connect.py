@@ -354,7 +354,7 @@ _REAL_PROFILE_AVAILABLE_TTL_S = 300.0
 _real_profile_available_cache: tuple[float, str | None] | None = None
 
 # Why ``browser.use_real_profile`` cannot work on this machine: no supported, installed stable
-# Chromium is the default browser (a headless host, a Hermes Cloud agent), or it is but has never
+# Chromium is the default browser (a headless host, a TrZ-OIE Cloud agent), or it is but has never
 # been launched, so there is no profile directory to snapshot yet.
 RealProfileBlocker = Literal["no_default_browser", "no_profile"]
 

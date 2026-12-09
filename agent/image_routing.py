@@ -326,7 +326,7 @@ def _probe_models_dev(provider: str, model: str, cfg: Optional[dict[str, Any]]) 
 
 
 def _probe_nous_catalog(provider: str, model: str, cfg: Optional[dict[str, Any]]) -> Optional[bool]:
-    """Nous Portal ``/v1/models`` verdict (``architecture.input_modalities``). models.dev has no
+    """portal ``/v1/models`` verdict (``architecture.input_modalities``). models.dev has no
     Nous catalog, so without this every Portal model reads as unknown and ``auto`` describes its
     images through the auxiliary vision model. Network on a cold cache for the same reason as
     :func:`_probe_models_dev`; the catalog is cached in memory and mirrored to disk."""
@@ -367,7 +367,7 @@ _VISION_PROBES: tuple[tuple[str, Callable[..., Optional[bool]]], ...] = (
 )
 
 
-_NOUS_PROVIDER_ALIASES = frozenset({"nous", "nous-portal", "nousresearch"})
+_NOUS_PROVIDER_ALIASES = frozenset({"nous", "nous-portal"})
 
 
 def _canonical_provider(provider: str) -> str:
@@ -408,7 +408,7 @@ def _lookup_supports_vision(
     """Return True/False if vision capability can be resolved, None if unknown.
 
     Order: config ``supports_vision`` override → :data:`_VISION_PROBES`
-    (managed local runtime → models.dev catalog → Nous Portal catalog → Ollama probe). A plugin's
+    (managed local runtime → models.dev catalog → portal catalog → Ollama probe). A plugin's
     per-model ``ProviderProfile.model_capabilities`` reaches this through the
     catalog probe. The provider-wide ``ProviderProfile.supports_vision`` flag is
     deliberately NOT consulted: it declares that tool-result messages may carry

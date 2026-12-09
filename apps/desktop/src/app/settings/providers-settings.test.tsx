@@ -64,7 +64,7 @@ function provider(id: string, loggedIn: boolean, patch: Partial<OAuthProvider> =
     docs_url: '',
     flow: 'device_code',
     id,
-    name: id === 'nous' ? 'Nous Portal' : 'MiniMax',
+    name: id === 'nous' ? 'portal' : 'MiniMax',
     status: {
       logged_in: loggedIn
     },
@@ -175,9 +175,9 @@ describe('ProvidersSettings', () => {
       await renderProvidersSettings()
       expect(getEnvVars).toHaveBeenCalledWith('beta')
       expect(listOAuthProviders).toHaveBeenCalledWith('beta')
-      fireEvent.click(await screen.findByText('Nous Portal'))
+      fireEvent.click(await screen.findByText('portal'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove portal' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
       await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', 'beta'))
     } finally {
@@ -201,12 +201,12 @@ describe('ProvidersSettings', () => {
     expect(getEnvVars).toHaveBeenCalledWith(owner)
     expect(listOAuthProviders).toHaveBeenCalledWith(owner)
 
-    fireEvent.click(await screen.findByText('Nous Portal'))
+    fireEvent.click(await screen.findByText('portal'))
     expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', owner)
     // The agent page draws the same account rows on the redesign's card as global Settings.
-    expect(screen.getByText('Nous Portal').closest('.global-settings-card')).toBeTruthy()
+    expect(screen.getByText('portal').closest('.global-settings-card')).toBeTruthy()
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove portal' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Disconnect' }))
     await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', owner))
   })
@@ -261,9 +261,9 @@ describe('ProvidersSettings', () => {
 
       expect((await screen.findAllByText(hint)).length).toBeGreaterThan(0)
       // The default profile owns that login: no destructive action may be offered here.
-      expect(screen.queryByRole('button', { name: 'Remove Nous Portal' })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Remove portal' })).toBeNull()
 
-      fireEvent.click(screen.getByText('Nous Portal'))
+      fireEvent.click(screen.getByText('portal'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
     } finally {
       $settingsScopeOverride.set(null)
@@ -287,9 +287,9 @@ describe('ProvidersSettings', () => {
         )
       )
 
-      expect(await screen.findByText('Nous Portal')).toBeTruthy()
+      expect(await screen.findByText('portal')).toBeTruthy()
       const card = container.querySelector('.global-settings-card')!
-      expect(card.textContent).toContain('Nous Portal')
+      expect(card.textContent).toContain('portal')
 
       const tabs = screen.getAllByRole('tab').map(tab => tab.textContent)
       expect(tabs).toEqual(['Accounts', 'API keys', 'Custom Endpoints', 'Local Models'])
@@ -348,7 +348,7 @@ describe('ProvidersSettings', () => {
   it('disconnects a connected provider account and refreshes the accounts list', async () => {
     await renderProvidersSettings()
 
-    const remove = await screen.findByRole('button', { name: 'Remove Nous Portal' })
+    const remove = await screen.findByRole('button', { name: 'Remove portal' })
     await act(async () => {
       fireEvent.click(remove)
     })
@@ -369,7 +369,7 @@ describe('ProvidersSettings', () => {
     await renderProvidersSettings()
 
     await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove portal' }))
     })
 
     await act(async () => {

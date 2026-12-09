@@ -104,7 +104,7 @@ def test_a_dingtalk_home_gets_the_plugin_once_with_the_labs_notice(tmp_path):
     assert lcm.migrate_home(home, install=install, say=said.append) == ["dingtalk"]
     assert lcm.migrate_home(home, install=install, say=said.append) == []
     assert calls == ["dingtalk"]
-    assert "DingTalk is now a Hermes Labs plugin: built by Nous Research, not supported" in said[0]
+    assert "DingTalk is now a Hermes Labs plugin: built by TrZ-OIE, not supported" in said[0]
 
 
 def test_a_bare_dingtalk_in_plugins_disabled_is_kept_with_one_enable_notice(tmp_path):
@@ -263,7 +263,7 @@ def test_no_channels_install_takes_the_labs_plugin_for_a_set_up_dingtalk_home(mo
     from hermes_constants import get_hermes_home
 
     entry = PluginCatalogEntry(name="dingtalk", repo="https://github.com/NousResearch/hermes-labs-plugins",
-                               sha="1" * 40, description="DingTalk.", maintainer="Nous Research", tier="community",
+                               sha="1" * 40, description="DingTalk.", maintainer="TrZ-OIE", tier="community",
                                category="platform")
     monkeypatch.setattr(plugin_catalog, "load_catalog_live", lambda: [entry])
     monkeypatch.setattr(plugin_catalog, "load_catalog", lambda *a, **k: [entry])

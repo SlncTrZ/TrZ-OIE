@@ -1,4 +1,4 @@
-"""Normalized Nous Portal account entitlement helpers."""
+"""Normalized portal account entitlement helpers."""
 
 from __future__ import annotations
 
@@ -180,7 +180,7 @@ def nous_portal_billing_url(account_info: Optional[NousPortalAccountInfo] = None
     try:
         from hermes_cli.auth import DEFAULT_NOUS_PORTAL_URL
     except Exception:
-        DEFAULT_NOUS_PORTAL_URL = "https://portal.nousresearch.com"
+        DEFAULT_NOUS_PORTAL_URL = ""
 
     base = account_info.portal_base_url if account_info is not None else None
     if not _nonblank(base):
@@ -257,29 +257,29 @@ def format_nous_portal_entitlement_message(
                 return None
             if account_info.tool_gateway_entitled:
                 return (
-                    f"{capability} isn't included with your current Nous Portal access. "
+                    f"{capability} isn't included with your current portal access. "
                     f"Add credits or a subscription to enable it at {billing_url}."
                 )
         elif account_info.tool_gateway_entitled:
             return None
     if account_info is None:
         return (
-            f"Hermes could not verify your Nous Portal entitlement, so {capability} is unavailable. "
+            f"Hermes could not verify your portal entitlement, so {capability} is unavailable. "
             f"Run `hermes model` to refresh your login, or check billing at {billing_url}."
         )
     if not account_info.logged_in:
         if account_info.inference_credential_present:
             return (
-                f"Nous inference credentials are configured, but Hermes cannot verify your Nous Portal "
+                f"Nous inference credentials are configured, but Hermes cannot verify your portal "
                 f"paid access for {capability}. Log in with `hermes model` to enable Portal-managed "
                 f"features. Billing and credits are managed at {billing_url}."
             )
         return (
-            f"Log in to Nous Portal to use {capability}: run `hermes model`. "
+            f"Log in to portal to use {capability}: run `hermes model`. "
             f"Billing and credits are managed at {billing_url}."
         )
     if account_info.paid_service_access is None:
-        detail = f"Hermes could not verify your Nous Portal paid access, so {capability} is unavailable."
+        detail = f"Hermes could not verify your portal paid access, so {capability} is unavailable."
         if account_info.error:
             detail += f" Account lookup failed: {account_info.error}."
         if include_refresh_hint:
@@ -289,7 +289,7 @@ def format_nous_portal_entitlement_message(
     reason = access.reason if access else None
     if reason == "account_missing":
         return (
-            f"Hermes could not find a Nous Portal account or organisation for this login, so {capability} "
+            f"Hermes could not find a portal account or organisation for this login, so {capability} "
             f"is unavailable. Run `hermes model` to authenticate again; if the problem persists, contact Nous support."
         )
     if reason == "no_usable_credits" or account_info.paid_service_access is False:
@@ -298,7 +298,7 @@ def format_nous_portal_entitlement_message(
             message += " If you recently bought credits, run `hermes model` to refresh Hermes."
         return message
     return (
-        f"Your Nous Portal account does not currently have paid service access, "
+        f"Your portal account does not currently have paid service access, "
         f"so {capability} is unavailable. Add credits or update billing at {billing_url}."
     )
 
@@ -325,27 +325,27 @@ def _no_paid_access_message(
         elif cap is not None:
             cap_detail = f" Your organisation's per-member spend cap is ${cap:.2f}."
         return (
-            f"Your Nous Portal access is paused because you've exceeded the per-member spend cap set by "
+            f"Your portal access is paused because you've exceeded the per-member spend cap set by "
             f"your organisation.{cap_detail}{credit_detail} Ask your organisation admin to raise the "
             f"member spend cap at {billing_url}, then run `hermes model` to refresh."
         )
     if active and paid:
         return (
-            f"Your Nous Portal credits are exhausted{credit_detail}, so {capability} is unavailable. "
+            f"Your portal credits are exhausted{credit_detail}, so {capability} is unavailable. "
             f"Top up or renew credits at {billing_url}."
         )
     if active and paid is False:
         return (
-            f"Your current Nous Portal plan does not include paid service access, "
+            f"Your current portal plan does not include paid service access, "
             f"so {capability} is unavailable. Upgrade or add credits at {billing_url}."
         )
     if active is False:
         return (
-            f"Your Nous Portal account has no active subscription or usable credits{credit_detail}, "
+            f"Your portal account has no active subscription or usable credits{credit_detail}, "
             f"so {capability} is unavailable. Subscribe or add credits at {billing_url}."
         )
     return (
-        f"Your Nous Portal account has no usable paid credits{credit_detail}, so "
+        f"Your portal account has no usable paid credits{credit_detail}, so "
         f"{capability} is unavailable. Add credits or update billing at {billing_url}."
     )
 
@@ -358,7 +358,7 @@ def reset_nous_portal_account_info_cache() -> None:
 
 
 def get_nous_portal_account_info(*, force_fresh: bool = False, min_jwt_ttl_seconds: int = 60) -> NousPortalAccountInfo:
-    """Normalized Nous Portal account entitlement.
+    """Normalized portal account entitlement.
 
     A valid unexpired OAuth JWT serves as a local snapshot (UX gating only; the server stays
     authoritative). ``force_fresh=True`` always calls ``/api/oauth/account`` and bypasses the cache.
@@ -608,7 +608,7 @@ def _pool_entry_is_portal_oauth(entry: Any) -> bool:
 
 
 def _fetch_nous_account_info(access_token: str, portal_base_url: Optional[str] = None) -> dict[str, Any]:
-    base = (portal_base_url or "https://portal.nousresearch.com").rstrip("/")
+    base = (portal_base_url or "").rstrip("/")
     headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/json"}
     req = urllib.request.Request(f"{base}/api/oauth/account", headers=headers)
     with open_credentialed_url(req, timeout=8) as resp:

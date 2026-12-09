@@ -19,7 +19,7 @@ _FALLBACK = {"provider": "anthropic", "model": "claude-sonnet-5", "api_key": "k"
 
 def _primary_auth_fails(**kw):
     if kw.get("requested") is None:  # the primary, resolved from config.yaml
-        raise AuthError("No access token found for Nous Portal", provider="nous")
+        raise AuthError("No access token found for portal", provider="nous")
     return dict(_FALLBACK)
 
 

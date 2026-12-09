@@ -255,10 +255,10 @@ describe('message.complete auth error surface enrichment', () => {
   it('enriches a bare older-backend auth surface for a signed-out Nous turn from its error text', () => {
     const ctx = context('message.complete')
     ctx.payload = {
-      error: '⚠️ Hermes is not logged into Nous Portal.',
+      error: '⚠️ Hermes is not logged into portal.',
       error_surface: { code: 'auth_permanent', layer: 'auth', retryable: false },
       status: 'error',
-      text: '⚠️ Hermes is not logged into Nous Portal.'
+      text: '⚠️ Hermes is not logged into portal.'
     }
 
     expect(handleMessageStreamEvent(ctx)).toBe(true)
@@ -268,7 +268,7 @@ describe('message.complete auth error surface enrichment', () => {
       code: 'auth_permanent',
       layer: 'auth',
       provider: 'nous',
-      providerLabel: 'Nous Portal'
+      providerLabel: 'portal'
     })
   })
 })

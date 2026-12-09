@@ -120,7 +120,7 @@ did not select it. In release mode a skipped required job **fails** the gate
   GitHub App credentials. Do not add them.
 - Jobs that need secrets either run only on `main` pushes or dispatches
   (`docker.yml` publish, `archive-inputs.yml`, `deploy-site.yml`) or check the
-  repo (`github.repository == 'NousResearch/hermes-agent'`). On a fork they
+  repo (`github.repository == 'SlncTrZ/TrZ-OIE'`). On a fork they
   skip.
 - Jobs that need R2 read the secret into job `env` and skip their steps when
   it is empty (a job-level `if:` cannot read `secrets`). This applies to
@@ -346,7 +346,7 @@ branch protection.
 | `pm-bundle.yml`, **PM Bundle** | `pull_request` on `pm/**` (not `*.md`), `scripts/bundles/**`, the Windows build deps, `uv.lock`, `pyproject.toml`, itself; `workflow_dispatch`; `workflow_call` (stable) | Stages and smoke-tests `hermes pm bundle` on linux-x64, linux-arm64, darwin-arm64, win32-x64, win32-arm64. There is no Intel macOS leg. | `gh workflow run pm-bundle.yml [-f ref=<sha>]` |
 | `termux-verify.yml`, **Termux verification** | `push: main` / `pull_request` on `scripts/termux/**`, `pm/**` (not `*.md`), `tests/scripts/test_termux*`, itself; `workflow_dispatch`; `workflow_call` (stable) | `contracts` and `tui` always run. `r2-provisioned` is skipped on PRs. `native-runtime` (arm64) runs only when R2 secrets exist or `release: true`. A release run fails loudly without R2. | `gh workflow run termux-verify.yml` |
 | `plugin-catalog-ci.yml`, **Plugin Catalog CI** | `pull_request` on `plugin-catalog/**` | `structural` (schema) and `pinned-source-validate` (the pinned SHA is reachable and the plugin passes `hermes plugins validate`; inner steps skip when no entry file changed). | none |
-| `sandbox-image.yml`, **Sandbox desktop image** | `pull_request` on its Dockerfile and smoke script; `workflow_run` of a successful Stable Release; weekly `schedule`; `workflow_dispatch` (`publish`) | `build`+smoke on the upstream repo only. `publish`/`merge` (push `nousresearch/hermes-sandbox:desktop`, plus `:v<version>-desktop` after a stable release) on those three, a dispatch only with `publish=true`; publishing builds skip the layer cache to pick up base and apt fixes. The weekly run rolls `:desktop` from main's Dockerfile, so a Dockerfile change reaches users within a week. Never on `main` pushes. | `gh workflow run sandbox-image.yml -f publish=true` |
+| `sandbox-image.yml`, **Sandbox desktop image** | `pull_request` on its Dockerfile and smoke script; `workflow_run` of a successful Stable Release; weekly `schedule`; `workflow_dispatch` (`publish`) | `build`+smoke on the upstream repo only. `publish`/`merge` (push `slnctrz/trz-oie-sandbox:desktop`, plus `:v<version>-desktop` after a stable release) on those three, a dispatch only with `publish=true`; publishing builds skip the layer cache to pick up base and apt fixes. The weekly run rolls `:desktop` from main's Dockerfile, so a Dockerfile change reaches users within a week. Never on `main` pushes. | `gh workflow run sandbox-image.yml -f publish=true` |
 | `windows-bundle-sdk.yml`, **Windows bundle SDK** | `pull_request` on the Windows bundle and signing scripts plus their tests; `workflow_dispatch` | Runs the real Windows SDK downloader on cold Windows runners. | `gh workflow run windows-bundle-sdk.yml --ref <branch>` |
 | `codeql-canaries.yml`, **CodeQL canaries** | `pull_request` on `.github/codeql/**`, `codeql.yml`, itself, `scripts/ci/check_codeql_canaries.py` and `scripts/ci/codeql_alert_drift.py`; weekly `schedule`; `workflow_dispatch` | Calls `codeql.yml` with `canaries: true`: one full scan with the detection canaries in `.github/codeql/canaries` included, fails if any case gives the wrong result, uploads nothing. Also compares the alert counts with main's last scan (advisory). | `gh workflow run codeql-canaries.yml` |
 
@@ -385,7 +385,7 @@ branch protection.
 | `codeql.yml` | Mondays 07:45 | dispatch; called by `codeql-canaries.yml` | CodeQL scan of Python, JS/TS, Actions and Rust. Results go to the Security tab. Then compares alert counts with the previous scan; a failed scheduled run opens an issue. Setup: `.github/codeql/README.md`. |
 | `codeql-canaries.yml` | Mondays 09:45 | PR (paths: the CodeQL setup), dispatch | Runs the `codeql.yml` scan with the detection canaries included, fails if a canary gives the wrong result, and uploads nothing. |
 | `osv-scanner.yml` | Mondays 09:00 | dispatch | OSV scan of `uv.lock`, `pnpm-lock.yaml` and the nested `package-lock.json` files. Results go to the Security tab. Advisory (does not fail on vulnerabilities). Intentionally not per-PR. |
-| `sandbox-image.yml` | Mondays 04:23 | PR (paths), `workflow_run` after Stable Release, dispatch | Upstream only. Rebuilds `nousresearch/hermes-sandbox:desktop` without layer cache so base-image and apt security fixes land between releases. See [standalone](#standalone-pr--main-checks). |
+| `sandbox-image.yml` | Mondays 04:23 | PR (paths), `workflow_run` after Stable Release, dispatch | Upstream only. Rebuilds `slnctrz/trz-oie-sandbox:desktop` without layer cache so base-image and apt security fixes land between releases. See [standalone](#standalone-pr--main-checks). |
 
 ---
 
@@ -536,7 +536,7 @@ Re-smoke an already staged artifact without rebuilding:
 ```sh
 gh workflow run desktop-bundle-smoke.yml --ref <test-branch> \
   -f platform=win32 -f arch=x64 -f format=msix -f sha=<built commit> \
-  -f commit-build=true -f public-base=https://hermes-assets.nousresearch.com/
+  -f commit-build=true -f public-base=https://github.com/SlncTrZ/TrZ-OIE/releases/
 ```
 
 ### Install & update E2E family

@@ -357,7 +357,7 @@ async def _maintain_via_gateway_owner(profile, owner_params, operation, *args):
     from hermes_cli import web_server_session_relay as relay
     from hermes_cli.hosting import hosted_by_nous_cloud
     if hosted_by_nous_cloud() and relay.sessions_mode() != relay.GATEWAY:
-        raise refused() from conflict  # a Hermes Cloud agent's dashboard answers as it did before this hand-over
+        raise refused() from conflict  # a TrZ-OIE Cloud agent's dashboard answers as it did before this hand-over
     discovery = await asyncio.to_thread(discover_gateway_endpoint, home, timeout=1.5)
     endpoint = discovery.endpoint
     if endpoint is None:

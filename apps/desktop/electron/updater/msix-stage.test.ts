@@ -23,7 +23,7 @@ const FEED_URL = 'https://updates.example/releases/win32/canary/canary.appinstal
 
 const CANARY_BUNDLE_XML = `<?xml version="1.0" encoding="utf-8"?>
 <AppInstaller xmlns="http://schemas.microsoft.com/appx/appinstaller/2018" Version="26.1201.2.4413" Uri="${FEED_URL}">
-  <MainBundle Name="NousResearch.HermesBundledCanary" Publisher="CN=Nous Research, O=Nous Research" Version="26.1201.2.4413" Uri="https://updates.example/releases/win32/canary/HermesBundled-26.1201.2.4413-win.msixbundle" />
+  <MainBundle Name="TrZ-OIEBundledCanary" Publisher="CN=TrZ-OIE, O=TrZ-OIE" Version="26.1201.2.4413" Uri="https://updates.example/releases/win32/canary/HermesBundled-26.1201.2.4413-win.msixbundle" />
   <UpdateSettings>
     <OnLaunch HoursBetweenUpdateChecks="12" />
   </UpdateSettings>
@@ -31,8 +31,8 @@ const CANARY_BUNDLE_XML = `<?xml version="1.0" encoding="utf-8"?>
 
 const CANARY_ENTRY: AppInstallerMainEntry = {
   kind: 'MainBundle',
-  name: 'NousResearch.HermesBundledCanary',
-  publisher: 'CN=Nous Research, O=Nous Research',
+  name: 'TrZ-OIEBundledCanary',
+  publisher: 'CN=TrZ-OIE, O=TrZ-OIE',
   version: '26.1201.2.4413',
   uri: 'https://updates.example/releases/win32/canary/HermesBundled-26.1201.2.4413-win.msixbundle'
 }
@@ -53,7 +53,7 @@ afterEach((): void => {
 
 describe('checkAppInstallerMainEntry', () => {
   it('accepts a MainBundle on the feed origin for the installed identity', () => {
-    expect(checkAppInstallerMainEntry(CANARY_ENTRY, FEED_URL, 'NousResearch.HermesBundledCanary')).toEqual(CANARY_ENTRY)
+    expect(checkAppInstallerMainEntry(CANARY_ENTRY, FEED_URL, 'TrZ-OIEBundledCanary')).toEqual(CANARY_ENTRY)
   })
 
   it('rejects cross-origin URIs, bad versions, identity mismatches, and missing attributes', () => {
@@ -69,7 +69,7 @@ describe('checkAppInstallerMainEntry', () => {
     expect(() => checkAppInstallerMainEntry({ ...CANARY_ENTRY, version: '26.1201.2' }, FEED_URL)).toThrow(
       /Invalid Windows package version/
     )
-    expect(() => checkAppInstallerMainEntry(CANARY_ENTRY, FEED_URL, 'NousResearch.HermesBundled')).toThrow(
+    expect(() => checkAppInstallerMainEntry(CANARY_ENTRY, FEED_URL, 'TrZ-OIEBundled')).toThrow(
       /identity mismatch/
     )
     expect(() => checkAppInstallerMainEntry({ ...CANARY_ENTRY, publisher: ' ' }, FEED_URL)).toThrow(
@@ -132,7 +132,7 @@ const descriptor = (body: string, root = 'xmlns="http://schemas.microsoft.com/ap
   `<?xml version="1.0" encoding="utf-8"?>\n<AppInstaller ${root} Version="26.1201.2.4413" Uri="${FEED_URL}">\n${body}\n</AppInstaller>`
 
 const BUNDLE_ATTRS =
-  'Name="NousResearch.HermesBundledCanary" Publisher="CN=Nous Research, O=Nous Research" Version="26.1201.2.4413"'
+  'Name="TrZ-OIEBundledCanary" Publisher="CN=TrZ-OIE, O=TrZ-OIE" Version="26.1201.2.4413"'
 
 const BUNDLE_URI = 'https://updates.example/releases/win32/canary/HermesBundled-26.1201.2.4413-win.msixbundle'
 const BUNDLE = `<MainBundle ${BUNDLE_ATTRS} Uri="${BUNDLE_URI}" />`
@@ -149,7 +149,7 @@ describe.skipIf(!powershell)('stageMsixPackage with the real descriptor reader',
       {
         descriptorFile,
         descriptorUrl: FEED_URL,
-        identityName: 'NousResearch.HermesBundledCanary',
+        identityName: 'TrZ-OIEBundledCanary',
         scriptPath: realScriptPath
       },
       {
@@ -161,7 +161,7 @@ describe.skipIf(!powershell)('stageMsixPackage with the real descriptor reader',
             process.execPath,
             [
               '-e',
-              `console.log(JSON.stringify({ event: 'done', ok: true, stagedFullName: 'NousResearch.HermesBundledCanary_26.1201.2.4413_x64__e60prshbsznhj', version: '26.1201.2.4413' }))`
+              `console.log(JSON.stringify({ event: 'done', ok: true, stagedFullName: 'TrZ-OIEBundledCanary_26.1201.2.4413_x64__e60prshbsznhj', version: '26.1201.2.4413' }))`
             ],
             opts
           )
@@ -186,7 +186,7 @@ describe.skipIf(!powershell)('stageMsixPackage with the real descriptor reader',
     [
       'a ">" inside a quoted attribute',
       descriptor(
-        `<MainBundle Name="NousResearch.HermesBundledCanary" Publisher="CN=Nous Research > Ops" Version="26.1201.2.4413" Uri="${BUNDLE_URI}" />`
+        `<MainBundle Name="TrZ-OIEBundledCanary" Publisher="CN=TrZ-OIE > Ops" Version="26.1201.2.4413" Uri="${BUNDLE_URI}" />`
       ),
       BUNDLE_URI
     ],
@@ -231,8 +231,8 @@ describe.skipIf(!powershell)('stageMsixPackage with the real descriptor reader',
   )
 })
 
-const INSTALLED_FULL_NAME = 'NousResearch.HermesBundledCanary_26.1130.23.2922_x64__e60prshbsznhj'
-const OLDER_FULL_NAME = 'NousResearch.HermesBundledCanary_26.1129.4.1000_x64__e60prshbsznhj'
+const INSTALLED_FULL_NAME = 'TrZ-OIEBundledCanary_26.1130.23.2922_x64__e60prshbsznhj'
+const OLDER_FULL_NAME = 'TrZ-OIEBundledCanary_26.1129.4.1000_x64__e60prshbsznhj'
 const REACHED_WINRT = expect.objectContaining({ event: 'error', ok: false, error: 'the stager reached WinRT' })
 
 const WAITING_FOR_CHECK = {
@@ -297,12 +297,12 @@ describe.skipIf(!powershell)('stage-msix-update.ps1 before it stages anything', 
       `\uFEFF
 function Get-AppxPackage {
   param($Name)
-  return [pscustomobject]@{ Version = '26.1130.23.2922'; Publisher = 'CN=Nous Research, O=Nous Research'; PackageFamilyName = 'NousResearch.HermesBundledCanary_e60prshbsznhj'; PackageFullName = '${INSTALLED_FULL_NAME}'; Architecture = 'X64' }
+  return [pscustomobject]@{ Version = '26.1130.23.2922'; Publisher = 'CN=TrZ-OIE, O=TrZ-OIE'; PackageFamilyName = 'TrZ-OIEBundledCanary_e60prshbsznhj'; PackageFullName = '${INSTALLED_FULL_NAME}'; Architecture = 'X64' }
 }
 function Add-Type { throw 'the stager reached WinRT' }
 $global:slept = 0
 ${prelude}
-& ${quote(realScriptPath)} -PackageUri '${CANARY_ENTRY.uri}' -IdentityName 'NousResearch.HermesBundledCanary' -Publisher ${quote(publisher)} -TargetVersion ${quote(targetVersion)}
+& ${quote(realScriptPath)} -PackageUri '${CANARY_ENTRY.uri}' -IdentityName 'TrZ-OIEBundledCanary' -Publisher ${quote(publisher)} -TargetVersion ${quote(targetVersion)}
 $code = $LASTEXITCODE
 [Console]::Error.WriteLine("slept=$global:slept")
 exit $code
@@ -333,14 +333,14 @@ exit $code
       {
         event: 'error',
         ok: false,
-        error: 'Descriptor publisher CN=Someone Else does not match the installed CN=Nous Research, O=Nous Research'
+        error: 'Descriptor publisher CN=Someone Else does not match the installed CN=TrZ-OIE, O=TrZ-OIE'
       }
     ])
   }, 30_000)
 
   it('waits while Windows checks the installed version, then stages', () => {
     const { status, lines, stderr } = runStager(
-      'CN=Nous Research, O=Nous Research',
+      'CN=TrZ-OIE, O=TrZ-OIE',
       '26.1201.2.4413',
       fakeValidationLog([
         [[1, 8100, 0, INSTALLED_FULL_NAME]],
@@ -361,7 +361,7 @@ exit $code
 
   it('keeps waiting through a failed read once a check is under way', () => {
     const { status, lines, stderr } = runStager(
-      'CN=Nous Research, O=Nous Research',
+      'CN=TrZ-OIE, O=TrZ-OIE',
       '26.1201.2.4413',
       fakeValidationLog([
         [[1, 8100, 0, INSTALLED_FULL_NAME]],
@@ -385,7 +385,7 @@ function Get-Date { $global:now }
 `
 
     const { status, lines, stderr } = runStager(
-      'CN=Nous Research, O=Nous Research',
+      'CN=TrZ-OIE, O=TrZ-OIE',
       '26.1201.2.4413',
       `${fakeValidationLog([[[1, 8100, 0, INSTALLED_FULL_NAME]]])}${clock}
 function Start-Sleep { param($Seconds) $global:slept++; $global:now = $global:now.AddSeconds($Seconds) }
@@ -406,7 +406,7 @@ function Start-Sleep { param($Seconds) $global:slept++; $global:now = $global:no
 
   it('stages at once when the check is over or belongs to another version', () => {
     const { status, lines, stderr } = runStager(
-      'CN=Nous Research, O=Nous Research',
+      'CN=TrZ-OIE, O=TrZ-OIE',
       '26.1201.2.4413',
       fakeValidationLog([
         [
@@ -424,7 +424,7 @@ function Start-Sleep { param($Seconds) $global:slept++; $global:now = $global:no
 
   it('stages at once when the deployment log cannot be read', () => {
     const { status, lines, stderr } = runStager(
-      'CN=Nous Research, O=Nous Research',
+      'CN=TrZ-OIE, O=TrZ-OIE',
       '26.1201.2.4413',
       `
 function Get-WinEvent { param($FilterHashtable, $ErrorAction) throw 'No events were found that match the specified selection criteria.' }
@@ -438,7 +438,7 @@ function Start-Sleep { param($Seconds) $global:slept++ }
   }, 30_000)
 
   it('reports an already-current package without staging when the publisher matches', () => {
-    const { status, lines } = runStager('CN=Nous Research, O=Nous Research', '26.1130.23.2922')
+    const { status, lines } = runStager('CN=TrZ-OIE, O=TrZ-OIE', '26.1130.23.2922')
 
     expect(status).toBe(0)
     expect(lines).toEqual([{ event: 'done', ok: true, alreadyCurrent: true, version: '26.1130.23.2922' }])
@@ -453,7 +453,7 @@ describe('stageMsixPackage', () => {
       {
         descriptorFile: 'unused.appinstaller',
         descriptorUrl: FEED_URL,
-        identityName: 'NousResearch.HermesBundledCanary',
+        identityName: 'TrZ-OIEBundledCanary',
         scriptPath: path.join(os.tmpdir(), 'does-not-exist-stage-msix-update.ps1')
       },
       {
@@ -483,7 +483,7 @@ describe('stageMsixPackage', () => {
       {
         descriptorFile,
         descriptorUrl: FEED_URL,
-        identityName: 'NousResearch.HermesBundledCanary',
+        identityName: 'TrZ-OIEBundledCanary',
         scriptPath: realScriptPath,
         onProgress: event => progress.push(event)
       },
@@ -503,7 +503,7 @@ describe('stageMsixPackage', () => {
               '-e',
               `
               console.log(JSON.stringify({ event: 'progress', stage: 'fetch', percent: 45, message: 'Downloading update.' }));
-              console.log(JSON.stringify({ event: 'done', ok: true, stagedFullName: 'NousResearch.HermesBundledCanary_26.1201.2.4413_x64__e60prshbsznhj', version: '26.1201.2.4413' }));
+              console.log(JSON.stringify({ event: 'done', ok: true, stagedFullName: 'TrZ-OIEBundledCanary_26.1201.2.4413_x64__e60prshbsznhj', version: '26.1201.2.4413' }));
               `
             ],
             opts
@@ -515,20 +515,20 @@ describe('stageMsixPackage', () => {
     expect(capturedCommand).toBe(POWERSHELL_PATH)
     expect(capturedArgs.slice(capturedArgs.indexOf('-Publisher'), capturedArgs.indexOf('-Publisher') + 2)).toEqual([
       '-Publisher',
-      'CN=Nous Research, O=Nous Research'
+      'CN=TrZ-OIE, O=TrZ-OIE'
     ])
     expect(capturedArgs).toEqual(
       buildStageMsixArgs(path.join(capturedStageDir, STAGE_MSIX_SCRIPT), {
         kind: 'MainBundle',
-        name: 'NousResearch.HermesBundledCanary',
-        publisher: 'CN=Nous Research, O=Nous Research',
+        name: 'TrZ-OIEBundledCanary',
+        publisher: 'CN=TrZ-OIE, O=TrZ-OIE',
         version: '26.1201.2.4413',
         uri: 'https://updates.example/releases/win32/canary/HermesBundled-26.1201.2.4413-win.msixbundle'
       })
     )
     expect(progress).toEqual([{ stage: 'fetch', percent: 45, message: 'Downloading update.' }])
     expect(result).toEqual({
-      stagedFullName: 'NousResearch.HermesBundledCanary_26.1201.2.4413_x64__e60prshbsznhj',
+      stagedFullName: 'TrZ-OIEBundledCanary_26.1201.2.4413_x64__e60prshbsznhj',
       version: '26.1201.2.4413',
       alreadyCurrent: false
     })
@@ -540,7 +540,7 @@ describe('stageMsixPackage', () => {
       vi.useRealTimers()
     })
 
-    const STAGED_FULL_NAME = 'NousResearch.HermesBundledCanary_26.1201.2.4413_x64__e60prshbsznhj'
+    const STAGED_FULL_NAME = 'TrZ-OIEBundledCanary_26.1201.2.4413_x64__e60prshbsznhj'
 
     /** Starts stageMsixPackage against a stager child the test writes lines to, on a fake clock. */
     async function startStager(timeoutMs: number): Promise<{
@@ -653,7 +653,7 @@ describe('stageMsixPackage', () => {
         {
           descriptorFile,
           descriptorUrl: FEED_URL,
-          identityName: 'NousResearch.HermesBundledCanary',
+          identityName: 'TrZ-OIEBundledCanary',
           scriptPath: realScriptPath
         },
         {
@@ -687,7 +687,7 @@ describe('stageMsixPackage', () => {
       {
         descriptorFile,
         descriptorUrl: FEED_URL,
-        identityName: 'NousResearch.HermesBundledCanary',
+        identityName: 'TrZ-OIEBundledCanary',
         scriptPath: realScriptPath
       },
       {
@@ -714,7 +714,7 @@ describe('stageMsixPackage', () => {
     fs.writeFileSync(descriptorFile, CANARY_BUNDLE_XML, 'utf8')
 
     for (const badFullName of [
-      'NousResearch.HermesBundledCanary_26.1201.2.4413_x64__e60prshbsznhj & calc',
+      'TrZ-OIEBundledCanary_26.1201.2.4413_x64__e60prshbsznhj & calc',
       'OtherVendor.App_26.1201.2.4413_x64__e60prshbsznhj'
     ]) {
       await expect(
@@ -722,7 +722,7 @@ describe('stageMsixPackage', () => {
           {
             descriptorFile,
             descriptorUrl: FEED_URL,
-            identityName: 'NousResearch.HermesBundledCanary',
+            identityName: 'TrZ-OIEBundledCanary',
             scriptPath: realScriptPath
           },
           {

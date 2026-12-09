@@ -43,7 +43,7 @@ def _valid_manifest() -> dict:
                 ],
             },
             "nous": {
-                "metadata": {"display_name": "Nous Portal"},
+                "metadata": {"display_name": "portal"},
                 "models": [
                     {"id": "anthropic/claude-opus-4.7"},
                     {"id": "moonshotai/kimi-k2.6"},
@@ -251,13 +251,13 @@ class TestFallbackChain:
     repair a GitHub raw path.
     """
 
-    PRIMARY = "https://hermes-agent.nousresearch.com/docs/api/model-catalog.json"
+    PRIMARY = "https://github.com/SlncTrZ/TrZ-OIE/tree/main/docs/api/model-catalog.json"
     NEW_RAW = (
-        "https://raw.githubusercontent.com/NousResearch/hermes-agent"
+        "https://raw.githubusercontent.com/SlncTrZ/TrZ-OIE"
         "/main/apps/docs/public/api/model-catalog.json"
     )
     LEGACY_RAW = (
-        "https://raw.githubusercontent.com/NousResearch/hermes-agent"
+        "https://raw.githubusercontent.com/SlncTrZ/TrZ-OIE"
         "/main/website/static/api/model-catalog.json"
     )
 

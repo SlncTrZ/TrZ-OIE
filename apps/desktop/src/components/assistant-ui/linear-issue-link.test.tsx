@@ -20,7 +20,7 @@ import {
 import { MarkdownTextContent } from './markdown-text'
 
 const URL_455 = 'https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews'
-const PR_URL = 'https://github.com/NousResearch/hermes-agent/pull/164443'
+const PR_URL = 'https://github.com/SlncTrZ/TrZ-OIE/pull/164443'
 
 const STATES: Record<string, [LinearIssuePreview['stateType'], string]> = {
   'HADESK-1': ['backlog', 'Backlog'],
@@ -50,7 +50,7 @@ function preview(identifier: string, extra: Partial<LinearIssuePreview> = {}): L
     stateName,
     stateType,
     teamKey: 'HADESK',
-    teamName: 'Hermes Desktop',
+    teamName: 'TrZ-OIE Desktop',
     title: `${identifier} title`,
     updatedAt: '2026-12-05T08:00:44Z',
     url: `https://linear.app/hermes/issue/${identifier}`,
@@ -77,7 +77,7 @@ function defaultAnswer(path: string): unknown {
       isPrivate: false,
       merged: true,
       number: Number(params.get('number')),
-      owner: 'NousResearch',
+      owner: 'SlncTrZ/TrZ-OIE',
       repo: 'hermes-agent',
       state: 'merged',
       title: 'PR title',

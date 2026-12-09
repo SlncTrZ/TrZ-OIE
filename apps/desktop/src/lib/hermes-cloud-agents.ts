@@ -1,5 +1,5 @@
 /**
- * Hermes Cloud for Settings ▸ Backup & Transfer: the Nous sign-in, the agent list, and a silent
+ * TrZ-OIE Cloud for Settings ▸ Backup & Transfer: the Nous sign-in, the agent list, and a silent
  * sign-in to one agent saved as a gateway connection. All through `window.hermesDesktop.cloud`
  * (native: the portal browser session in Electron; Webapp: `lib/browser-cloud.ts`) and
  * `window.hermesDesktop.connections`, so a test rig stubs those bridge methods.
@@ -10,7 +10,7 @@ import type { DesktopCloudAgent, DesktopCloudDiscoverResult, DesktopCloudStatus 
 import { runBackup, type TransferEndpoint, type TransferRequestFn } from '@/lib/agent-transfer'
 import { servedByHermesCloud } from '@/lib/hermes-cloud-host'
 
-export const PORTAL_AGENTS_URL = 'https://portal.nousresearch.com/agents'
+export const PORTAL_AGENTS_URL = '/agents'
 
 export const transferRequest: TransferRequestFn = (owner, req) => hermesApiAs(owner, req)
 
@@ -31,7 +31,7 @@ function bridge() {
   return desktop
 }
 
-/** Transfer is offered everywhere except a Webapp Hermes Cloud itself serves: that tab IS a cloud
+/** Transfer is offered everywhere except a Webapp TrZ-OIE Cloud itself serves: that tab IS a cloud
  *  agent. */
 export const transferAvailable = (): boolean => !servedByHermesCloud()
 
@@ -77,7 +77,7 @@ export async function connectCloudAgent(agent: DesktopCloudAgent, org?: string):
   const signIn = await desktop.cloud.agentSignIn(url)
 
   if (!signIn.connected) {
-    throw new Error('Sign-in to this agent did not finish. Sign in to Hermes Cloud again.')
+    throw new Error('Sign-in to this agent did not finish. Sign in to TrZ-OIE Cloud again.')
   }
 
   if (signIn.connectionId) {

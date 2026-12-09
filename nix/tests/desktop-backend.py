@@ -82,7 +82,7 @@ with tempfile.TemporaryDirectory(prefix="hermes-desktop-backend-") as temporary:
                 # Desktop attaches to `hermes gateway ensure` (the daemon serves the dashboard), so
                 # readiness is Desktop's own attach line, not a spawned `hermes serve` sentinel.
                 if "[backend] Hermes gateway is ready" in output:
-                    assert f"[backend] using existing Hermes CLI at {expected}" in output, output
+                    assert f"[backend] using existing TrZ-OIE CLI at {expected}" in output, output
                     print("PASS: packaged desktop selected its pinned backend over the mutable install")
                     break
                 time.sleep(0.1)

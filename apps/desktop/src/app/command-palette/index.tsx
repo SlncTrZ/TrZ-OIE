@@ -1097,7 +1097,7 @@ function CommandPaletteBody({ onExited }: { onExited: () => void }) {
             label: cc.restartGateway,
             run: () => void runGatewayRestart(undefined, { confirm: true })
           },
-          // Hermes Cloud updates its agents itself.
+          // TrZ-OIE Cloud updates its agents itself.
           ...(updateVersionLabel === null
             ? []
             : [

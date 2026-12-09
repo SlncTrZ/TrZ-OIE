@@ -390,13 +390,13 @@ def _sticky_notice(text: str, level: str, key: str) -> AgentNotice:
 
 
 def is_nous_route(agent) -> bool:
-    """True for the Nous provider (or a route to a nousresearch.com host): the route whose account the credits
+    """True for the Nous provider (or a route to a  host): the route whose account the credits
     lines describe."""
     if (getattr(agent, "provider", "") or "").strip().lower() == "nous":
         return True
     from utils import base_url_host_matches
     base_url = str(getattr(agent, "base_url", "") or "")
-    return bool(base_url) and base_url_host_matches(base_url, "nousresearch.com")
+    return bool(base_url) and base_url_host_matches(base_url, "")
 
 
 def _is_nous_welcome_route(base_url: str) -> bool:

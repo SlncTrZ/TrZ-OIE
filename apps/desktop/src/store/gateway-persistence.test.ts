@@ -283,7 +283,7 @@ it('drops a This device dial still waiting on its probe once the primary route i
   expect(dialedRoutes()).not.toContainEqual(['local', 'default'])
 })
 
-it('never keeps a synced Hermes Cloud machine the roster defers (asleep), and keeps it once the roster finds it awake', () => {
+it('never keeps a synced TrZ-OIE Cloud machine the roster defers (asleep), and keeps it once the roster finds it awake', () => {
   const cloud = (id: string) => ({
     id,
     kind: 'cloud' as const,

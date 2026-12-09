@@ -1,4 +1,4 @@
-# Hermes CLI Reference
+# TrZ-OIE CLI Reference
 
 Live sources when anything looks stale: `hermes --help`, `hermes <command> --help`,
 https://hermesagent.com/docs/reference/cli-commands
@@ -119,7 +119,7 @@ Multiple credentials per provider form a pool that rotates automatically and ski
 hermes desktop / gui        Native desktop app
 hermes dashboard            Web admin panel + embedded chat (--stop / --status)
 hermes proxy                OpenAI-compatible local proxy backed by an OAuth provider
-hermes portal               Quick setup / sign in via Nous Portal
+hermes portal               Quick setup / sign in via portal
 hermes kanban <verb>        Multi-agent work-queue board
 hermes project              Named multi-folder workspaces (see references/projects-and-folders.md)
 hermes skin list|use|set    Switch/tweak skins (see references/themes.md)

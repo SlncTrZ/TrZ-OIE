@@ -35,8 +35,8 @@ it("parks only a Cloud primary's cold start; a real failure keeps its reason and
   cloudPrimary()
 
   for (const real of [
-    'Hermes Cloud agent access lost',
-    'This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again.',
+    'TrZ-OIE Cloud agent access lost',
+    'This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again.',
     'This Hermes needs an update',
     'The local Hermes gateway failed to start'
   ]) {
@@ -52,7 +52,7 @@ it("parks only a Cloud primary's cold start; a real failure keeps its reason and
 
   // The user's own dial met a real failure: the machine reads as failed, not Connected.
   notePrimaryDialOutcome(
-    new Error('This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again.'),
+    new Error('This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again.'),
     'night-owl'
   )
   const failed = Boolean($cloudDialFailures.get()['night-owl'])
@@ -70,7 +70,7 @@ it("parks only a Cloud primary's cold start; a real failure keeps its reason and
 it("a stale route's failure is never recorded against the current machine", () => {
   cloudPrimary()
   notePrimaryDialOutcome(
-    new Error('This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again.'),
+    new Error('This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again.'),
     null
   )
   expect($cloudDialFailures.get()['night-owl']).toBeUndefined()
@@ -88,7 +88,7 @@ it("a primary attempt's failure lands on the row it dialed, not the foreground s
   } as never)
   $connection.set({ connectionId: 'lark' } as never)
   notePrimaryDialOutcome(
-    new Error('This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again.'),
+    new Error('This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again.'),
     'night-owl'
   )
 

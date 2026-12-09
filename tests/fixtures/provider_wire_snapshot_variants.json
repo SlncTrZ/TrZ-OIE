@@ -1338,7 +1338,7 @@
  },
  "aux:nous": {
   "aux_options": {},
-  "base_url": "https://inference-api.nousresearch.com/v1",
+  "base_url": "",
   "high": {
    "extra_body": {
     "reasoning": {

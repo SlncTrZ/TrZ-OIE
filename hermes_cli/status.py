@@ -128,7 +128,7 @@ def _banner(lines, *styles) -> None:
 
 def _render_header(ctx):
     _banner(("┌─────────────────────────────────────────────────────────┐",
-             "│                 ☤ Hermes Agent Status                  │",
+             "│                 ☤ TrZ-OIE Status                  │",
              "└─────────────────────────────────────────────────────────┘"), Colors.CYAN)
     paused = _estop_status_line()
     if paused:
@@ -252,7 +252,7 @@ def _render_gateway(ctx):
 
 def _render_web_row(ctx) -> None:
     """``Web:`` row on who owns this home's sessions, only where there is something to say (a Webapp, a
-    standalone serve/dashboard, ``dashboard.sessions: legacy``); never on Hermes Cloud. Read-only."""
+    standalone serve/dashboard, ``dashboard.sessions: legacy``); never on TrZ-OIE Cloud. Read-only."""
     from hermes_cli import serve_cutover
     if line := serve_cutover.status_line(serve_cutover.collect(thorough=False)):
         _kv("Web:", line)

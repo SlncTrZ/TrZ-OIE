@@ -70,7 +70,7 @@ def test_validate_windows_arch_bundle_enforces_exact_single_architecture(tmp_pat
     """A single-arch .msixbundle must match package identity/version and carry ONLY its arch."""
     from scripts.bundles.release_artifacts import validate_windows_arch_bundle
 
-    row = {"identity": "NousResearch.HermesBundled", "publisher": "CN=Test",
+    row = {"identity": "TrZ-OIEBundled", "publisher": "CN=Test",
            "version": "2026.7988.2224.0", "arch": "x64"}
     good = tmp_path / "HermesBundled-0.23.6-win-x64.msixbundle"
     _write_bundle(good, name=row["identity"], publisher=row["publisher"],
@@ -184,7 +184,7 @@ def test_downloads_page_prefers_single_arch_msixbundle_over_bare_msix_regardless
     assert assets["HermesBundled"][("win", "arm64")] == (
         "releases/tag/rc.1-v0.23.6/HermesBundled-0.23.6-win-arm64.msixbundle", "msixbundle",
     )
-    rows = dict(dp.table_rows(assets))["Hermes Desktop"]
+    rows = dict(dp.table_rows(assets))["TrZ-OIE Desktop"]
     win_rows = [row for row in rows if row[0] == "Windows"]
     assert win_rows and all("MSIXBUNDLE" in row[2] and "manual" in row[2] for row in win_rows)
     assert not any("in-app" in row[2] for row in win_rows)
@@ -216,7 +216,7 @@ def test_channel_artifacts_assemble_validates_per_arch_bundles_and_rejects_incom
         "version": "2.0.0",
         "windowsVersion": "2.0.0.0",
         "releaseTag": "v2.0.0",
-        "repository": "NousResearch/hermes-agent",
+        "repository": "SlncTrZ/TrZ-OIE",
         "publicBase": "https://cdn.example",
         "identity": identity,
         "bundleEnv": {},

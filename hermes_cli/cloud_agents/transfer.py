@@ -1,4 +1,4 @@
-"""Transfer this Hermes into a Hermes Cloud agent without Desktop: ``hermes cloud transfer``.
+"""Transfer this Hermes into a TrZ-OIE Cloud agent without Desktop: ``hermes cloud transfer``.
 
 The same steps Settings ▸ Backup & Transfer runs (``apps/desktop/src/lib/agent-transfer.ts``), with
 this machine as the source: ``hermes backup`` of the whole Hermes home, its bytes posted to the
@@ -167,7 +167,7 @@ def wait_ready(agent_id: str, progress: Progress, *, sleep: Callable[[float], No
             last_status = status
         if time.monotonic() > deadline:
             raise TransferError(f"{agent['name']} is still {status.lower()} after {int(timeout_s // 60)} minutes. "
-                                "It stays in your Hermes Cloud agents; run the transfer again once it is running.")
+                                "It stays in your TrZ-OIE Cloud agents; run the transfer again once it is running.")
         sleep(_READY_POLL_S)
 
 

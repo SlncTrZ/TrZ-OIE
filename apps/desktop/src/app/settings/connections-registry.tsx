@@ -252,7 +252,7 @@ function ComposeCard({ dialogs, fields }: { dialogs: ReactNode; fields: ReactNod
 
 /**
  * The connections registry section of Settings → Gateways: manage the named
- * agent sources (local runtime + any number of remote gateways / Hermes Cloud
+ * agent sources (local runtime + any number of remote gateways / TrZ-OIE Cloud
  * machines / SSH hosts). Storage-level management — the active/primary
  * switchover UX is the connection-mode controls above this section.
  */
@@ -583,7 +583,7 @@ export function ConnectionsRegistrySection({
     // led to when the dialog drew. A machine added meanwhile is not in the plan, and a listed id
     // pointed elsewhere meanwhile is refused, so nothing is updated without being named.
     const listed = registry?.connections ?? []
-    // A Hermes Cloud machine (by its machine link: an adopted `remote` row too) is updated by the platform.
+    // A TrZ-OIE Cloud machine (by its machine link: an adopted `remote` row too) is updated by the platform.
     const targets = listed.filter(connection => connection.kind !== 'cloud' && !cloudMachineLink(connection))
 
     const confirmed = await confirm({

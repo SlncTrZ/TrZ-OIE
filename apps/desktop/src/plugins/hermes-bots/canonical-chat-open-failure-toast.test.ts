@@ -194,7 +194,7 @@ describe('notifyBotOpenFailure', () => {
 
   it("a Cloud machine's refused Nous login adds no toast: the host's Sign in again prompt is the one notice", async () => {
     const { notifyBotOpenFailure } = await load()
-    const refusal = Object.assign(new Error('This sign-in predates Hermes Cloud access.'), {
+    const refusal = Object.assign(new Error('This sign-in predates TrZ-OIE Cloud access.'), {
       name: 'CloudSignInRequiredError'
     })
 

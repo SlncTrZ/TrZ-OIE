@@ -38,19 +38,17 @@ def machine_marker_files() -> tuple[str, ...]:
     The first entry is the one written; the rest are read too (Windows: MSIX builds that ran with
     filesystem virtualisation wrote under the package's LocalCache)."""
     if _WIN:
-        return ("%LOCALAPPDATA%/Nous Research/.machine",
-                "%LOCALAPPDATA%/Packages/NousResearch*_*/LocalCache/Local/Nous Research/.machine")
+        return ("%LOCALAPPDATA%/TrZ-OIE/.machine",)
     if sys.platform == "darwin":
-        return ("~/Library/Application Support/Nous Research/.machine",)
-    return ("$XDG_STATE_HOME/nous-research/.machine", "~/.local/state/nous-research/.machine")
+        return ("~/Library/Application Support/TrZ-OIE/.machine",)
+    return ("$XDG_STATE_HOME/trz-oie/.machine", "~/.local/state/trz-oie/.machine")
 
 
 def hermes_home_globs() -> tuple[str, ...]:
     """Every place a Hermes data root can sit by default: suffixed channel roots, the legacy Windows
     root, and the per-package roots of MSIX builds that ran with filesystem virtualisation."""
     if _WIN:
-        return ("%LOCALAPPDATA%/hermes*", "%USERPROFILE%/.hermes",
-                "%LOCALAPPDATA%/Packages/NousResearch*_*/LocalCache/Local/hermes*")
+        return ("%LOCALAPPDATA%/hermes*", "%USERPROFILE%/.hermes")
     return ("~/.hermes*",)
 
 

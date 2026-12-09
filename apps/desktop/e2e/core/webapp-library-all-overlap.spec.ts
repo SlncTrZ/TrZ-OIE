@@ -466,7 +466,7 @@ test('HADESK-423: Library All tab sections keep full content height without File
     provider.script('U1-liboverlap', [
       {
         text: [
-          `${mediaLines}\n\nReferences: https://hermes-agent.nousresearch.com/docs and https://portal.nousresearch.com/ds\n\nLIBRARY_OVERLAP_SEED_OK`
+          `${mediaLines}\n\nReferences: https://github.com/SlncTrZ/TrZ-OIE/tree/main/docs and /ds\n\nLIBRARY_OVERLAP_SEED_OK`
         ]
       }
     ])

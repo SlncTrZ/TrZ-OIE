@@ -772,7 +772,7 @@ const isPrimaryInstance: boolean = acquireSingleInstanceLock()
 const relauncher = createAppRelauncher(app)
 
 if (!isPrimaryInstance) {
-  console.error('[hermes] another Hermes Desktop instance holds the single-instance lock; exiting')
+  console.error('[hermes] another TrZ-OIE Desktop instance holds the single-instance lock; exiting')
   app.exit(0)
 }
 
@@ -1768,12 +1768,12 @@ Menu.setApplicationMenu(null)
 // Windows toast notifications silently no-op unless an AppUserModelID is set:
 // `new Notification().show()` returns without error and nothing appears. The
 // AUMID must match the installed Start Menu shortcut's AUMID, which
-// electron-builder derives from the build `appId` (com.nousresearch.hermes) —
+// electron-builder derives from the build `appId` (com.slnctrz.trz-oie) —
 // keep this string in sync with package.json `build.appId`. macOS/Linux don't
 // need this, so gate it on Windows. (Fixes: desktop approval/turn notifications
 // never firing on Windows.)
 if (IS_WINDOWS) {
-  app.setAppUserModelId(IDENTITY_APP_NAME ? PRODUCT_IDENTITY.appId : 'com.nousresearch.hermes')
+  app.setAppUserModelId(IDENTITY_APP_NAME ? PRODUCT_IDENTITY.appId : 'com.slnctrz.trz-oie')
 }
 
 // Seed the native About panel with the best-known Hermes version. This is
@@ -1785,7 +1785,7 @@ if (IS_WINDOWS) {
 app.setAboutPanelOptions({
   applicationName: APP_NAME,
   applicationVersion: nativeAboutVersion(appVersionInfo(INSTALL_STAMP, '', app.getVersion())),
-  copyright: 'Copyright © 2026 Nous Research'
+  copyright: 'Copyright © 2026 TrZ-OIE'
 })
 
 // Custom scheme for streaming audio/video into the renderer. Local paths read
@@ -4805,7 +4805,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
 
     if (hermesCommand) {
       if (looksLikeDesktopAppBinary(hermesCommand)) {
-        rememberLog(`Ignoring desktop app executable on PATH while resolving Hermes CLI: ${hermesCommand}`)
+        rememberLog(`Ignoring desktop app executable on PATH while resolving TrZ-OIE CLI: ${hermesCommand}`)
         hermesCommand = null
       } else {
         const unwrapped: Awaited<ReturnType<typeof unwrapWindowsVenvHermesCommand>> =
@@ -4822,7 +4822,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
           (await verifyHermesCli(hermesCommand, { shell: shellForProbe }))
         ) {
           return {
-            label: `existing Hermes CLI at ${hermesCommand}`,
+            label: `existing TrZ-OIE CLI at ${hermesCommand}`,
             command: hermesCommand,
             args: backendArgs,
             bootstrap: false,
@@ -4834,7 +4834,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
         }
 
         rememberLog(
-          `Ignoring existing Hermes CLI at ${hermesCommand}: --version probe failed; falling through to bootstrap.`
+          `Ignoring existing TrZ-OIE CLI at ${hermesCommand}: --version probe failed; falling through to bootstrap.`
         )
       }
     }
@@ -4894,7 +4894,7 @@ async function resolveHermesBackend(backendArgs: string[], progress?: typeof adv
   //    is a recoverable state the GUI can drive through.
   return {
     kind: 'bootstrap-needed',
-    label: 'Hermes Agent not installed yet; bootstrap required',
+    label: 'TrZ-OIE not installed yet; bootstrap required',
     command: null,
     args: backendArgs,
     bootstrap: true,
@@ -4957,7 +4957,7 @@ async function ensureRuntime(
     rememberLog('[bootstrap] REFUSING installer on a bundled install; payload missing or damaged — reinstall the app')
 
     const bundledError: Error & { isBootstrapFailure?: boolean } = new Error(
-      'This app bundles its own Hermes runtime, but the runtime files are missing or damaged. Reinstall Hermes Desktop to restore it.'
+      'This app bundles its own Hermes runtime, but the runtime files are missing or damaged. Reinstall TrZ-OIE Desktop to restore it.'
     )
 
     bundledError.isBootstrapFailure = true
@@ -5871,7 +5871,7 @@ async function buildReadinessHealthProbe(baseUrl, authMode, token) {
   return { probeHealth: fetchPublicJson, probeIsCredentialed: false }
 }
 
-// Boot-time readiness for a remote connection object. For a Hermes Cloud agent
+// Boot-time readiness for a remote connection object. For a TrZ-OIE Cloud agent
 // whose bearer the gateway rejected, `waitForHermes` ends in the terminal
 // reauth error even though the portal session that can mint a fresh one is
 // still live. Run one silent per-agent sign-in (a token exchange whose
@@ -6657,7 +6657,7 @@ function installMediaPermissions() {
 // OAuth remote-gateway auth.
 //
 // Hosted Hermes gateways gate the dashboard behind an OAuth provider (e.g.
-// Nous Research) instead of a static session token. The auth model is
+// TrZ-OIE) instead of a static session token. The auth model is
 // fundamentally different from the token path:
 //
 //   * REST is authed by HttpOnly session cookies (``hermes_session_at``),
@@ -6670,7 +6670,7 @@ function installMediaPermissions() {
 //   * WebSocket upgrades require a single-use ``?ticket=`` minted at
 //     ``POST /api/auth/ws-ticket`` (cookie-authed). The legacy ``?token=``
 //     path is unconditionally rejected by gated gateways.
-//   * Nous Portal now issues a 24h ROTATING, reuse-detected refresh token
+//   * portal now issues a 24h ROTATING, reuse-detected refresh token
 //     alongside the ~15-min access token (Portal NAS #293 / hermes #37247).
 //     Both are set as HttpOnly cookies (``hermes_session_at`` ~15 min,
 //     ``hermes_session_rt`` 24h). When the AT cookie lapses but the RT cookie
@@ -6950,7 +6950,7 @@ async function clearOauthSession(baseUrl): Promise<boolean> {
 // background request is never a user gesture, so `background` (or a
 // withoutInteractiveOauthLogin scope) keeps the window hidden; only a
 // user-driven caller may show one. oauth-login-flights.ts keeps one flow per
-// cookie jar, so a burst of callers shares one window. Hermes Cloud agents
+// cookie jar, so a burst of callers shares one window. TrZ-OIE Cloud agents
 // never come here: they sign in through the system browser and the portal's
 // token exchange (portal-session.ts, cloud-agent-auth.ts).
 const oauthLoginFlights = new OauthLoginFlights()
@@ -7134,7 +7134,7 @@ function fetchJsonViaOauthSession(url, options: any = {}) {
 
   return requestWithSessionCookieRecovery(url, options, {
     attempt,
-    // Hermes Cloud agents authenticate with exchanged bearers only; a cookie
+    // TrZ-OIE Cloud agents authenticate with exchanged bearers only; a cookie
     // re-login there would open the portal's login page in an app window.
     cookieLoginAllowed: !isHermesCloudAgentRequestUrl(url),
     log: rememberLog,
@@ -7214,13 +7214,13 @@ function postJsonNoAuth(url: string, body: unknown, opts: any = {}) {
 // All explicit mutations go through the coordinator; only its refresh/store
 // dependencies may call the raw persistence helpers above.
 //
-// The refresh strategy is per connection and decided ONLY by the Hermes Cloud
+// The refresh strategy is per connection and decided ONLY by the TrZ-OIE Cloud
 // agent registry (written from portal discovery), never by token-set fields a
 // remote gateway can write: a registry-known dashboard renews by re-exchanging
 // the portal session (and lazily exchanges when nothing is stored yet), with
 // the audience always taken from a freshly portal-confirmed binding; every
 // other gateway rotates through its own /auth/native/refresh. See
-// native-token-coordinator-deps.ts. The Hermes Cloud helpers are resolved at
+// native-token-coordinator-deps.ts. The TrZ-OIE Cloud helpers are resolved at
 // call time; they are defined below, long before any request needs a token.
 const nativeAccessTokenCoordinator: ReturnType<typeof createNativeAccessTokenCoordinator> =
   createNativeAccessTokenCoordinator(
@@ -7243,7 +7243,7 @@ const nativeAccessTokenCoordinator: ReturnType<typeof createNativeAccessTokenCoo
     })
   )
 
-// Whether a request URL targets a Hermes Cloud agent dashboard: the Cloud
+// Whether a request URL targets a TrZ-OIE Cloud agent dashboard: the Cloud
 // host suffix, a portal-confirmed registry binding, or a saved Cloud-mode
 // connection. Errs toward "Cloud" — the only consequence is that no embedded
 // cookie login is attempted for it.
@@ -7273,7 +7273,7 @@ function isHermesCloudAgentRequestUrl(url: string): boolean {
 }
 
 // Whether a saved connection (legacy connection.json — global or per-profile —
-// or the v2 registry) points at this URL in Hermes Cloud mode. Only gates the
+// or the v2 registry) points at this URL in TrZ-OIE Cloud mode. Only gates the
 // bootstrap's one throttled portal discovery; the portal's answer decides.
 function isSavedCloudConnectionUrl(baseUrl) {
   const key = normalizeRemoteBaseUrl(baseUrl)
@@ -7427,8 +7427,8 @@ async function readGatewayFileDataUrl(connection: GatewayFileConnection, request
 // Mint a single-use WS ticket for a gated gateway: native bearer first (one
 // forced rotation / re-exchange after a structured 401), OAuth cookie second.
 // Transient ticket POST failures keep their bounded retry; auth rejections,
-// binding changes and Hermes Cloud 429s never retry
-// (oauth-rest-request.mintGatewayWsTicketWithRetries). Hermes Cloud agents
+// binding changes and TrZ-OIE Cloud 429s never retry
+// (oauth-rest-request.mintGatewayWsTicketWithRetries). TrZ-OIE Cloud agents
 // never take a cookie-session recovery: their only credential is the bearer
 // exchanged from the desktop's portal session.
 async function mintGatewayWsTicket(baseUrl: string, headers: Record<string, string> = {}, wake = false): Promise<string> {
@@ -7470,7 +7470,7 @@ async function freshGatewayWsUrl(profile, webContentsId) {
   return connection.wsUrl
 }
 
-// --- Hermes Cloud: system-browser sign-in, discovery, per-agent bearers -----
+// --- TrZ-OIE Cloud: system-browser sign-in, discovery, per-agent bearers -----
 //
 // The "cloud" connection mode signs the desktop in to the Nous portal ONCE as
 // the public OAuth client `hermes-desktop` — in the user's default browser
@@ -7482,7 +7482,7 @@ async function freshGatewayWsUrl(profile, webContentsId) {
 //     the existing bearer transport (REST + ws-ticket) is reused as-is.
 // No embedded window and no partition cookies are involved for cloud.
 
-// Hermes Cloud (hermes-cloud-runtime.ts): the desktop portal session shares the encrypted
+// TrZ-OIE Cloud (hermes-cloud-runtime.ts): the desktop portal session shares the encrypted
 // native token store (and its keychain-optional policy) with gateway tokens; rows the local
 // gateway saved for its Nous accounts mint through that gateway, which is never spawned
 // just to list (null); a Cloud row's own dial starts it (startLocalGateway), even on a remote primary.
@@ -8367,7 +8367,7 @@ async function sanitizeDesktopConnectionConfig(config = readDesktopConnectionCon
     remoteAuthMode: authMode,
     remoteOauthConnected,
     remoteUrl,
-    // The persisted Hermes Cloud org (slug/id) for a cloud connection, or '' for
+    // The persisted TrZ-OIE Cloud org (slug/id) for a cloud connection, or '' for
     // remote/local. Lets Settings → Gateway reopen into the same org.
     cloudOrg: mode === 'cloud' ? String(block.org || '') : '',
     remoteTokenPreview: tokenPreview(remoteToken),
@@ -8403,7 +8403,7 @@ function coerceDesktopConnectionConfig(input: any = {}, existing = readDesktopCo
   // The block being edited: a per-profile entry or the global remote block.
   const rawExistingBlock = key ? existing.profiles?.[key] || {} : existing.remote || {}
   // Leaving a CLOUD connection unselects it: a cloud block's url/org/token
-  // describe a discovered Hermes Cloud instance, NOT a user-owned remote gateway,
+  // describe a discovered TrZ-OIE Cloud instance, NOT a user-owned remote gateway,
   // so switching to local or remote must NOT inherit them (otherwise the stale
   // cloud URL lingers and re-selecting Cloud looks "already connected"). When the
   // saved block was cloud and the new mode is not cloud, start from an empty
@@ -11065,7 +11065,7 @@ async function startHermes(requestedProfile?: string, inheritsPrimary = false) {
   // otherwise SIGTERMs the running instance's live backend (#87295).
   if (!isPrimaryInstance) {
     rememberLog('[boot] non-primary instance: skipping backend machinery')
-    throw new Error('Hermes Desktop is already running in another window.')
+    throw new Error('TrZ-OIE Desktop is already running in another window.')
   }
 
   await reapOrphanedBackendsOnce()
@@ -14199,7 +14199,7 @@ async function enumerateRegistryAgentSources(registry = readDesktopConnectionsRe
             // it is the delegate route (local-primary desktops, unchanged
             // behavior) or a forced-local child is ALREADY pooled (the user
             // opened one).
-            // A sleeping (or not running) Hermes Cloud machine keeps its last-known agents:
+            // A sleeping (or not running) TrZ-OIE Cloud machine keeps its last-known agents:
             // /api/profiles would wake a scale-to-zero machine just to list them.
             if (await rosterSourceDeferred(connection)) {
               const deferred = { profiles: null, error: 'connect-on-demand' }
@@ -14622,9 +14622,9 @@ ipcMain.handle('hermes:connection-config:oauth-logout', async (_event, rawUrl) =
   return { ok: true, connected }
 })
 
-// --- Hermes Cloud ---
+// --- TrZ-OIE Cloud ---
 // One system-browser sign-in (client `hermes-desktop`) powers discovery and the
-// silent per-agent token exchange. See the Hermes Cloud helpers above.
+// silent per-agent token exchange. See the TrZ-OIE Cloud helpers above.
 registerHermesCloudIpc(ipcMain, hermesCloud, {
   portalBaseUrl: resolvePortalBaseUrl,
   clearLegacyPortalCookies,
@@ -16412,7 +16412,7 @@ function showAboutPanelFresh(): void {
     app.setAboutPanelOptions({
       applicationName: APP_NAME,
       applicationVersion: skew.outOfSync ? `${display} — app build out of date, update the desktop app` : display,
-      copyright: 'Copyright © 2026 Nous Research'
+      copyright: 'Copyright © 2026 TrZ-OIE'
     })
     app.showAboutPanel()
   })
@@ -16672,7 +16672,7 @@ async function runDesktopUninstall(mode: string): Promise<DesktopUninstallResult
     return {
       ok: false,
       error: 'agent-missing',
-      message: `Can't run the uninstaller: no Hermes agent venv at ${VENV_ROOT}.`
+      message: `Can't run the uninstaller: no TrZ-OIE venv at ${VENV_ROOT}.`
     }
   }
 
@@ -17056,7 +17056,7 @@ app.whenReady().then(async () => {
   // Settings → Gateway. Must run before createWindow() and the first
   // connection resolution.
   migrateLegacyEncryptedSecretsOnce()
-  // Hermes Cloud no longer signs in inside the OAuth cookie partition; drop
+  // TrZ-OIE Cloud no longer signs in inside the OAuth cookie partition; drop
   // any portal cookies an earlier build left there (one-shot, best-effort).
   void purgeLegacyPortalCookiesAtStartup()
   // After the store's one-time import: drop a stale route to a removed gateway.

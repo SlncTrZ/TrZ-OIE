@@ -1,7 +1,7 @@
 """Per-model reasoning capabilities from OpenRouter-schema ``/v1/models`` catalogs.
 
 Split out of ``hermes_cli.models``. OpenRouter and
-Nous Portal share one implementation parametrized by :class:`_CapsSource`; the per-source module
+portal share one implementation parametrized by :class:`_CapsSource`; the per-source module
 globals (``_openrouter_reasoning_caps_cache``, ``_nous_caps_disk_checked``, ...) stay defined on
 ``hermes_cli.models`` — tests reset them there — and are read/written by attribute name.
 
@@ -170,7 +170,7 @@ def _fetch_reasoning_caps_catalog(url: str, timeout: float) -> Optional[Caps]:
     return _seed_reasoning_caps(url, payload.get("data"))
 
 
-# ── Per-source cache (OpenRouter, Nous Portal) ─────────────────────────
+# ── Per-source cache (OpenRouter, portal) ─────────────────────────
 
 @dataclass(frozen=True)
 class _CapsSource:
@@ -263,7 +263,7 @@ def refresh_reasoning_caps_async(provider: Optional[str]) -> None:
     rejects. Called from the conversation loop's reasoning_mandatory recovery so the profile guard
     is right again on the next request; no-op for providers without a catalog.
     """
-    src = {"nous": _NOUS_CAPS, "nous-portal": _NOUS_CAPS, "nousresearch": _NOUS_CAPS,
+    src = {"nous": _NOUS_CAPS, "nous-portal": _NOUS_CAPS,
            "openrouter": _OPENROUTER_CAPS}.get(str(provider or "").strip().lower())
     if src is not None:
         _warm_reasoning_caps_async(lambda: _fetch_caps(src, force=True))
@@ -276,7 +276,7 @@ _OPENROUTER_CAPS = _CapsSource(
     "_openrouter_caps_disk_checked", "_openrouter_caps_warm_started",
     lambda: _OPENROUTER_CATALOG_URL,
 )
-# Nous Portal serves OpenRouter's catalog schema, so the same parser and contract apply. Its own
+# portal serves OpenRouter's catalog schema, so the same parser and contract apply. Its own
 # cache because the two catalogs list different models (and different capabilities for shared ids).
 _NOUS_CAPS = _CapsSource(
     "_nous_reasoning_caps_cache", "_nous_reasoning_caps_failed_at",
@@ -309,7 +309,7 @@ def openrouter_model_reasoning_capabilities(
 def nous_model_reasoning_capabilities(
     model_id: Optional[str], *, timeout: float = 6.0, allow_fetch: bool = False,
 ) -> Optional[dict[str, Any]]:
-    """Nous Portal counterpart of :func:`openrouter_model_reasoning_capabilities`; warm the cache
+    """portal counterpart of :func:`openrouter_model_reasoning_capabilities`; warm the cache
     with :func:`warm_nous_reasoning_caps_async` from hot paths."""
     return _model_caps(_NOUS_CAPS, model_id, timeout=timeout, allow_fetch=allow_fetch)
 
@@ -398,5 +398,5 @@ def warm_openrouter_reasoning_caps_async() -> None:
 
 
 def warm_nous_reasoning_caps_async() -> None:
-    """Nous Portal counterpart of :func:`warm_openrouter_reasoning_caps_async`."""
+    """portal counterpart of :func:`warm_openrouter_reasoning_caps_async`."""
     _warm_caps_async(_NOUS_CAPS)

@@ -19,7 +19,7 @@ def profile_env(tmp_path, monkeypatch):
 @pytest.mark.platforms("posix")
 @pytest.mark.skipif(getattr(os, "geteuid", lambda: 1)() == 0, reason="root bypasses chmod 0o000")
 def test_clone_all_skips_unreadable_host_managed_root_dirs(profile_env):
-    """Hermes Cloud keeps root-owned files under the Hermes root's portal-recovery/ (and a
+    """TrZ-OIE Cloud keeps root-owned files under the Hermes root's portal-recovery/ (and a
     volume has a root-only lost+found/). The agent cannot read them, so copying them aborted
     the whole clone. They belong to the host: leave them out, at the root only."""
     default_home = profile_env / ".hermes"

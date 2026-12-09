@@ -2801,7 +2801,7 @@ class TestNewEndpoints:
         from hermes_cli import tools_config
         from hermes_cli.nous_account import NousPortalAccountInfo
 
-        # Logged out of Nous Portal → managed subscription rows need sign-in.
+        # Logged out of portal → managed subscription rows need sign-in.
         monkeypatch.setattr(
             "hermes_cli.nous_subscription.get_nous_portal_account_info",
             lambda *a, **k: NousPortalAccountInfo(

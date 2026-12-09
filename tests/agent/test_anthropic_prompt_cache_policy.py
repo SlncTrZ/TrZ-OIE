@@ -640,13 +640,13 @@ class TestQwenAlibabaFamily:
 
 
     def test_qwen_on_nous_portal_caches_with_envelope_layout(self):
-        # Nous Portal Qwen takes the same envelope-layout cache_control
+        # portal Qwen takes the same envelope-layout cache_control
         # path as Portal Claude. Without this, Portal-routed qwen3.6-plus
         # falls through to the alibaba-family check (which only matches
         # provider=opencode/alibaba) and serves 0% cache hits.
         agent = _make_agent(
             provider="nous",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="",
             api_mode="chat_completions",
             model="qwen3.6-plus",
         )
@@ -658,7 +658,7 @@ class TestQwenAlibabaFamily:
         # routed through Portal keep their existing fall-through behavior.
         agent = _make_agent(
             provider="nous",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="",
             api_mode="chat_completions",
             model="openai/gpt-5.4",
         )
@@ -978,7 +978,7 @@ class TestNousPortalAnthropicWire:
     def test_portal_claude_on_the_messages_wire_uses_the_native_layout(self):
         agent = _make_agent(
             provider="nous",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="",
             api_mode="anthropic_messages",
             model="anthropic/claude-opus-4.8",
         )
@@ -989,7 +989,7 @@ class TestNousPortalAnthropicWire:
         /chat/completions must not be flipped to inner-block markers."""
         agent = _make_agent(
             provider="nous",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="",
             api_mode="chat_completions",
             model="anthropic/claude-opus-4.8",
         )

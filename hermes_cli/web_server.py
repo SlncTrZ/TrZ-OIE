@@ -1,4 +1,4 @@
-"""Hermes Agent — Web UI server: FastAPI app assembly, auth/host middleware, ``start_server``.
+"""TrZ-OIE — Web UI server: FastAPI app assembly, auth/host middleware, ``start_server``.
 
 Route handlers live in ``web_routers/``; their helpers live in the sibling
 ``web_server_<concern>`` modules and are re-imported here so ``web_server.<name>``
@@ -214,7 +214,7 @@ def _get_pty_active_session_files(app: FastAPI) -> dict[str, Path]:
     return _app_state_default(app, "pty_active_session_files", dict)
 
 
-app = FastAPI(title="Hermes Agent", version=get_version_info().base_version, lifespan=app_lifespan)
+app = FastAPI(title="TrZ-OIE", version=get_version_info().base_version, lifespan=app_lifespan)
 
 from hermes_cli.dashboard_auth.body_limit import AuthBodyLimitMiddleware
 
@@ -942,7 +942,7 @@ def _no_auth_provider_message(host: str) -> str:
         fix_hint = ""
 
     oauth_hint = (
-        "  • OAuth: run `hermes webapp register` (Nous Portal) or "
+        "  • OAuth: run `hermes webapp register` (portal) or "
         "install a DashboardAuthProvider plugin.\n"
         if own_url is not None
         else "  • OAuth: set dashboard.oauth.client_id / HERMES_DASHBOARD_OAUTH_CLIENT_ID "

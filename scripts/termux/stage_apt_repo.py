@@ -289,7 +289,7 @@ def stage(
                 "Package": fields["Package"],
                 "Version": fields["Version"],
                 "Architecture": arch,
-                "Maintainer": fields.get("Maintainer", "Hermes Agent <noreply@nousresearch.com>"),
+                "Maintainer": fields.get("Maintainer", "Hermes Agent <noreply@>"),
                 "Installed-Size": fields.get("Installed-Size", "0"),
                 "Description": fields.get("Description", "Hermes Agent"),
                 "Filename": filename,
@@ -539,7 +539,7 @@ def main(argv: list | None = None) -> int:
     ap.add_argument("--pool", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     # hermes-nightly is the suite actually published today
-    # (https://hermes-assets.nousresearch.com/releases/termux/nightly/,
+    # (https://github.com/SlncTrZ/TrZ-OIE/releases/releases/termux/nightly/,
     # verified 2026-09-06); hermes-stable/hermes-canary are what CI stages
     # for the stable/canary channels.
     ap.add_argument(

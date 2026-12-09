@@ -725,7 +725,7 @@ def test_the_notice_says_the_moved_address_serves_the_webapp_and_points_at_the_d
     running = BackendItem("manual", True, pid=7, argv=["hermes", "dashboard", "--port", "9119"], this_home=True)
     monkeypatch.setattr(backends, "collect_backends", lambda: [running])
     notice = old_backend_notice(tmp_path)
-    assert ("Moving it to the gateway makes its address serve the Webapp (the browser version of Hermes Desktop); "
+    assert ("Moving it to the gateway makes its address serve the Webapp (the browser version of TrZ-OIE Desktop); "
             "the Web Dashboard's pages are not served at that address. The dry run lists what changes. "
             "To see what moving it") in notice
     assert "no longer" not in notice and "put it back" not in notice

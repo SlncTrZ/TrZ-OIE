@@ -1,4 +1,4 @@
-"""Hermes Agent Uninstaller."""
+"""TrZ-OIE Uninstaller."""
 
 import os
 import shutil
@@ -132,8 +132,8 @@ def remove_path_from_shell_configs():
             skip_next = False
             
             for line in content.split('\n'):
-                # Skip the "# Hermes Agent" comment and following line
-                if '# Hermes Agent' in line or '# hermes-agent' in line:
+                # Skip the "# TrZ-OIE" comment and following line
+                if '# TrZ-OIE' in line or '# hermes-agent' in line:
                     skip_next = True
                     continue
                 if skip_next and ('hermes' in line.lower() and 'PATH' in line):
@@ -298,12 +298,12 @@ def _remove_systemd_gateway() -> bool:
 
 
 # Both gateway LaunchAgent naming schemes: the current ``ai.hermes.gateway*``
-# label and the ``io.nousresearch.hermes-agent.gateway*`` label older builds
+# label and the ``com.slnctrz.trz-oie.gateway*`` label older builds
 # installed. An uninstall must sweep BOTH — a stale agent keeps respawning the
 # gateway after the code tree is gone (#62209).
 _LAUNCHD_GATEWAY_PLIST_PATTERNS = (
     "ai.hermes.gateway*.plist",
-    "io.nousresearch.hermes-agent.gateway*.plist",
+    "com.slnctrz.trz-oie.gateway*.plist",
 )
 
 
@@ -722,7 +722,7 @@ def run_gui_uninstall(args):
         print(f"  Checked: {hermes_home}, and the standard app locations for this OS.")
         return
 
-    print(color("This removes the Chat GUI only. The Hermes agent stays installed.", Colors.CYAN))
+    print(color("This removes the Chat GUI only. The TrZ-OIE stays installed.", Colors.CYAN))
     print()
     print(color("Will remove:", Colors.YELLOW, Colors.BOLD))
     for p in (*summary["source_built_artifacts"], *summary["packaged_app_paths"]):
@@ -734,7 +734,7 @@ def run_gui_uninstall(args):
     print()
     if agent_is_installed(hermes_home):
         print(color("Kept intact:", Colors.GREEN, Colors.BOLD))
-        print(f"  • The Hermes agent at {hermes_home / 'hermes-agent'}")
+        print(f"  • The TrZ-OIE at {hermes_home / 'hermes-agent'}")
         print(f"  • Your config, sessions, and secrets under {hermes_home}")
         if (shared_modules := hermes_home / "hermes-agent" / "node_modules").exists():
             print(f"  • Shared workspace dependencies at {shared_modules}")
@@ -755,7 +755,7 @@ def run_gui_uninstall(args):
     print()
     _print_box("│            ✓ Chat GUI Uninstalled!                      │", Colors.GREEN)
     print()
-    print("The Hermes agent is still installed. Run 'hermes' to use the CLI,")
+    print("The TrZ-OIE is still installed. Run 'hermes' to use the CLI,")
     print("or 'hermes uninstall' to remove the agent too.")
     print()
 
@@ -798,7 +798,7 @@ def run_uninstall(args):
         return
 
     print()
-    _print_box("│            ☤ Hermes Agent Uninstaller                  │", Colors.MAGENTA)
+    _print_box("│            ☤ TrZ-OIE Uninstaller                  │", Colors.MAGENTA)
     print()
 
     # Show what will be affected
@@ -1025,9 +1025,9 @@ def _macos_cache_leftover_dirs() -> list[Path]:
     caches = Path.home() / "Library" / "Caches"
     return [
         caches / "Hermes",
-        caches / "com.nousresearch.hermes",
+        caches / "com.slnctrz.trz-oie",
         caches / "hermes-setup",
-        caches / "com.nousresearch.hermes.setup",
+        caches / "com.slnctrz.trz-oie.setup",
     ]
 
 
@@ -1238,13 +1238,13 @@ def _perform_uninstall(
     for line, col in _RELOAD_HINT[windows]:
         print(color(line, col) if col else line)
     print()
-    print("Thank you for using Hermes Agent! ☤")
+    print("Thank you for using TrZ-OIE! ☤")
     print()
 
 
 _REINSTALL_HINT = {
-    True: "  iex (irm https://hermes-agent.nousresearch.com/install.ps1)",
-    False: "  curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"}
+    True: "  iex (irm https://github.com/SlncTrZ/TrZ-OIE/install.ps1)",
+    False: "  curl -fsSL https://github.com/SlncTrZ/TrZ-OIE/install.sh | bash"}
 # windows -> [(line, color or None)]
 _RELOAD_HINT = {
     True: [("Open a new terminal (PowerShell / Windows Terminal) to pick up", Colors.YELLOW),

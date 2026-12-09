@@ -135,8 +135,8 @@ describe('AboutSettings', (): void => {
     expect(checkBackendUpdates).toHaveBeenCalledTimes(2)
   })
 
-  it('hides the Hermes Cloud backend update card and never checks it', (): void => {
-    $connection.set({ ...connection('remote'), baseUrl: 'https://lab.agents.nousresearch.com', remoteKind: 'cloud' })
+  it('hides the TrZ-OIE Cloud backend update card and never checks it', (): void => {
+    $connection.set({ ...connection('remote'), baseUrl: 'https://lab.', remoteKind: 'cloud' })
     render(<AboutSettings />)
 
     expect(screen.getByText(en.updates.latestBody)).toBeTruthy()
@@ -359,7 +359,7 @@ describe('AboutSettings', (): void => {
       expect(within(details).queryByText(en.updates.versionDetailsBackend)).toBeNull()
     })
 
-    it('names this computer’s Hermes agent when it runs a different build from the app', (): void => {
+    it('names this computer’s TrZ-OIE when it runs a different build from the app', (): void => {
       $desktopVersion.set({ ...$desktopVersion.get()!, appVersion: '0.22.0', backendVersion: '0.25.0' })
       render(<AboutSettings />)
 
@@ -386,7 +386,7 @@ describe('AboutSettings', (): void => {
     it('does not label a Cloud-owned remote backend as this computer', (): void => {
       $connection.set({
         ...connection('remote'),
-        baseUrl: 'https://lab.agents.nousresearch.com',
+        baseUrl: 'https://lab.',
         remoteKind: 'cloud'
       })
       $desktopVersion.set({ ...$desktopVersion.get()!, appVersion: '0.22.0', backendVersion: '0.70.0' })

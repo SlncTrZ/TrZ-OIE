@@ -39,7 +39,7 @@ const status = (overrides: Partial<GatewayServiceStatus> = {}): GatewayServiceSt
   ...overrides
 })
 
-// Exactly what a Hermes CLI without `service-status` prints (exit 2) for `gateway service-status --json`.
+// Exactly what a TrZ-OIE CLI without `service-status` prints (exit 2) for `gateway service-status --json`.
 const OLDER_CLI_STDERR = "usage: hermes gateway [-h] ...\nhermes gateway: 'service-status' is not a `hermes gateway` command.\n"
 
 const ok = (stdout = '') => ({ code: 0, stdout, stderr: '' })

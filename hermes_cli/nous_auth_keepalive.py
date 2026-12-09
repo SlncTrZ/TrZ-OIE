@@ -1,4 +1,4 @@
-"""Background keepalive for long-lived Nous Portal sessions."""
+"""Background keepalive for long-lived portal sessions."""
 
 from __future__ import annotations
 

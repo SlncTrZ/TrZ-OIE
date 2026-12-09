@@ -2844,7 +2844,7 @@
  },
  "base-url:nous": {
   "api_mode": "chat_completions",
-  "base_url": "https://inference-api.nousresearch.com/v1",
+  "base_url": "",
   "high": {
    "extra_body": {
     "reasoning": {
@@ -8193,7 +8193,7 @@
  },
  "nous": {
   "api_mode": "chat_completions",
-  "base_url": "https://inference-api.nousresearch.com/v1",
+  "base_url": "",
   "high": {
    "extra_body": {
     "reasoning": {

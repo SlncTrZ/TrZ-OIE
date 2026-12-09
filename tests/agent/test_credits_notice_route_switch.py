@@ -9,7 +9,7 @@ import pytest
 from agent.credits_tracker import CreditsState
 from tests.agent.test_primary_runtime_restore import _make_agent
 
-NOUS_URL = "https://inference-api.nousresearch.com/v1"
+NOUS_URL = ""
 
 
 @pytest.fixture

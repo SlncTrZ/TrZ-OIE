@@ -203,8 +203,8 @@ def _send_imap_id(imap: imaplib.IMAP4) -> None:
             version = get_version_info().base_version
         except Exception:
             version = "0"
-        imap.xatom("ID", f'("name" "hermes-agent" "version" "{version}" '
-                         '"vendor" "NousResearch" "support-email" "noreply@nousresearch.com")')
+        imap.xatom("ID", f'("name" "trz-oie" "version" "{version}" '
+                         '"vendor" "TrZ-OIE" "support-email" "noreply@truongcongdinh.org")')
     except Exception as e:
         logger.debug("[Email] IMAP ID command not accepted: %s", e)
 
@@ -878,7 +878,7 @@ class EmailAdapter(BasePlatformAdapter):
                    attach_empty_body: bool = False) -> tuple[MIMEMultipart, str, str]:
         """Build a threaded reply skeleton. Returns ``(msg, msg_id, subject)``."""
         msg, ctx = MIMEMultipart(), self._thread_context.get(to_addr, {})
-        subject = ctx.get("subject", "Hermes Agent")
+        subject = ctx.get("subject", "TrZ-OIE")
         if not subject.startswith("Re:"):
             subject = f"Re: {subject}"
         original_msg_id = reply_to_msg_id or ctx.get("message_id")
@@ -1034,7 +1034,7 @@ def register(ctx) -> None:
         standalone_send=StandaloneSendPolicy(text_direct=True),
         name="email", label="Email", adapter_factory=EmailAdapter, check_fn=check_email_requirements, is_connected=_is_connected,
         dashboard_description="Talk to Hermes through an IMAP/SMTP mailbox.",
-        docs_url="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/",
+        docs_url="https://github.com/SlncTrZ/TrZ-OIE/tree/main/docs/user-guide/messaging/",
         dashboard_env_vars=("EMAIL_ADDRESS", "EMAIL_PASSWORD", "EMAIL_IMAP_HOST", "EMAIL_SMTP_HOST"),
         dashboard_required_env=("EMAIL_ADDRESS", "EMAIL_PASSWORD", "EMAIL_IMAP_HOST", "EMAIL_SMTP_HOST"),
         required_env=["EMAIL_ADDRESS", "EMAIL_PASSWORD", "EMAIL_SMTP_HOST"],

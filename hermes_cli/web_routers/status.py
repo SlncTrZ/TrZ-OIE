@@ -550,7 +550,7 @@ _NOUS_CLOUD_HOSTING = "nous_cloud"
 
 
 def _hosted_webapp_move() -> Optional[dict[str, Optional[str]]]:
-    """Where a Hermes Cloud agent's dashboard is moving: the Webapp's ``state`` and, once the
+    """Where a TrZ-OIE Cloud agent's dashboard is moving: the Webapp's ``state`` and, once the
     gateway serves it, its public ``url``. None anywhere else.
 
     ``ready`` is the gateway serving the Webapp its config asks for, ``starting`` one still coming
@@ -590,7 +590,7 @@ def _fts_rebuild_status() -> Optional[dict[str, Any]]:
 #: What the gateway's Webapp answers a caller who has not signed in: liveness, version and the
 #: sign-in shape (the native-app login probe and uptime checks read nothing else). Profile names,
 #: the install id and host figures wait for sign-in, since a Webapp on a wildcard bind is reachable
-#: by everyone on the network. The standalone dashboard keeps its public body: Hermes Cloud reads
+#: by everyone on the network. The standalone dashboard keeps its public body: TrZ-OIE Cloud reads
 #: the profile list there without a session (#60585).
 _WEBAPP_SIGNED_OUT_STATUS_KEYS = frozenset({
     "version", "release_date", "gateway_running", "gateway_state", "overall", "components",
@@ -748,7 +748,7 @@ async def get_status(profile: Optional[str] = None,
                              else "degraded")
         await _advisory_pressure(status, profile_dir if profile_dir else get_hermes_home())
 
-        # Profile NAMES and ``gateway_mode`` are low-sensitivity product surface (Hermes Cloud
+        # Profile NAMES and ``gateway_mode`` are low-sensitivity product surface (TrZ-OIE Cloud
         # renders the profile list over a gated bind) so they survive the auth gate; the
         # per-gateway ``gateways[]`` carries host ports and stays gated below.
         # An operator's `-p <name> serve --isolated` lists only <name>: a listing choice, not a
@@ -768,7 +768,7 @@ async def get_status(profile: Optional[str] = None,
                 "env_path": str(get_env_path()), "gateway_pid": gateway["gateway_pid"],
                 "gateway_health_url": _GATEWAY_HEALTH_URL, "gateways": topology["gateways"]})
 
-        # The standalone dashboard of a Hermes Cloud agent is being replaced by its Webapp: a
+        # The standalone dashboard of a TrZ-OIE Cloud agent is being replaced by its Webapp: a
         # signed-in caller there gets the Webapp's state and, once it serves, the address to move to
         # (the SPA's "dashboard is moving" modal). Never on a loopback bind, and never from the
         # Webapp itself. Asked only for such a caller: it queries the gateway, which the anonymous
@@ -952,7 +952,7 @@ async def update_learning_node(body: LearningNodeEdit, profile: Optional[str] = 
         body.profile or profile, lambda: edit_node(body.id, body.content), 400, "edit failed")
 
 
-# Portal — Nous Portal auth + Tool Gateway routing status (read-only).
+# Portal — portal auth + Tool Gateway routing status (read-only).
 
 
 @router.get("/api/portal")
@@ -964,7 +964,7 @@ async def get_portal_status(profile: Optional[str] = None):
 
 def _feature_state(feat) -> str:
     if getattr(feat, "managed_by_nous", False):
-        return "via Nous Portal"
+        return "via portal"
     if getattr(feat, "active", False):
         return getattr(feat, "current_provider", None) or "active"
     return "not configured"
@@ -998,7 +998,7 @@ def _get_portal_status_sync():
         # Free tier: a token exists, so logged_in stays true for callers that only ask "is there a
         # credential"; surfaces that render an account must branch on free_tier first.
         "free_tier": bool(auth.get("free_tier")), "account_tier": auth.get("account_tier"),
-        "subscription_url": "https://portal.nousresearch.com/manage-subscription",
+        "subscription_url": "/manage-subscription",
         "features": features}
 
 

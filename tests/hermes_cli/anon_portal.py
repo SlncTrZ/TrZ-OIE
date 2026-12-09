@@ -14,7 +14,7 @@ import time
 
 import httpx
 
-WELCOME = "https://welcome-api.nousresearch.com/v1"
+WELCOME = ""
 PORTAL = "https://portal.example.test"
 
 

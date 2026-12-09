@@ -162,7 +162,7 @@ def test_a_config_that_cannot_be_written_is_reported_and_left_as_it_is(world, ca
 def test_hermes_cloud_config_is_not_changed(world, capsys):
     world["monkeypatch"].setenv("HERMES_HOSTING", "nous_cloud")
     assert launcher.cmd_webapp(_args()) == 1
-    assert "Hermes Cloud" in capsys.readouterr().out
+    assert "TrZ-OIE Cloud" in capsys.readouterr().out
     assert world["config"].read_text(encoding="utf-8") == COMMENTED
 
 

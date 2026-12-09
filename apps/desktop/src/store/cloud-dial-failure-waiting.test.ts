@@ -52,12 +52,12 @@ it('asleep, waking, refused and unserved answers never record a failure; a sleep
     noteCloudRowDialOutcome(
       'night-owl',
       new Error(
-        "Error invoking remote method 'hermes:connection:for': Error: This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again."
+        "Error invoking remote method 'hermes:connection:for': Error: This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again."
       )
     )
   ).toBe(true)
   expect($cloudDialFailures.get()['night-owl']).toBe(
-    'This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again.'
+    'This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again.'
   )
 })
 
@@ -67,7 +67,7 @@ it('a background dial of a machine with a recorded real failure is refused with 
   cloudRows()
   setRoster({ sources: [{ connectionId: 'night-owl', kind: 'cloud', label: 'Night owl', reachable: true }] })
   $cloudDialFailures.set({
-    'night-owl': 'This Hermes Cloud machine is stopped. Start it in Hermes Cloud, then try again.'
+    'night-owl': 'This TrZ-OIE Cloud machine is stopped. Start it in TrZ-OIE Cloud, then try again.'
   })
 
   expect(() => assertCloudMachineAwake('night-owl', false)).toThrow(/is stopped/)

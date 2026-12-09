@@ -1,4 +1,4 @@
-"""Streamlined setup flows: the Nous Portal one-shot (`hermes portal`), first-time quick setup,
+"""Streamlined setup flows: the portal one-shot (`hermes portal`), first-time quick setup,
 Blank Slate setup and the `--quick` missing-items pass. Names from setup.py are imported lazily
 per function so test patches on ``hermes_cli.setup`` take effect."""
 
@@ -55,13 +55,13 @@ def _run_nous_flow(config: dict, *, context: str, cancel_exc: tuple, cancel_line
 
 
 def _run_portal_one_shot(config: dict) -> None:
-    """One-shot Nous Portal setup (``hermes setup --portal`` / ``hermes portal``)."""
+    """One-shot portal setup (``hermes setup --portal`` / ``hermes portal``)."""
     from hermes_cli.setup import _info, _print_banner, _record_setup_completed, print_error, print_info, print_success
-    _print_banner("│     ☤ Hermes Setup — Nous Portal (one-shot)             │")
+    _print_banner("│     ☤ Hermes Setup — portal (one-shot)             │")
     _info(None, "  One subscription, 300+ models, plus the Tool Gateway:",
           "    web search, image generation, TTS, browser automation",
-          "    — all routed through your Nous Portal sub.", None,
-          "  Sign up: https://portal.nousresearch.com/manage-subscription", None)
+          "    — all routed through your portal sub.", None,
+          "  Sign up: /manage-subscription", None)
 
     def _on_error(exc: Exception) -> None:
         from hermes_cli.auth_error_copy import provider_setup_failure_lines
@@ -103,12 +103,12 @@ def _imported_model_label(config: dict) -> str:
 
 
 def _quick_setup_nous_portal(config: dict) -> None:
-    """Quick Setup's Nous Portal step: OAuth login + model selection (provider set to "nous" by the save)."""
+    """Quick Setup's portal step: OAuth login + model selection (provider set to "nous" by the save)."""
     from hermes_cli.setup import _info, print_header, print_info, print_warning
-    print_header("Nous Portal", gap=True)
+    print_header("portal", gap=True)
     _info("One subscription, 300+ models, plus the Tool Gateway:",
           "  web search, image generation, TTS, browser automation.",
-          "Sign up: https://portal.nousresearch.com/manage-subscription", None)
+          "Sign up: /manage-subscription", None)
 
     def _on_error(exc: Exception) -> None:
         from hermes_cli.auth_error_copy import provider_setup_failure_lines
@@ -118,7 +118,7 @@ def _quick_setup_nous_portal(config: dict) -> None:
             print_info(line)
 
     _run_nous_flow(config, context="quick setup", cancel_exc=(KeyboardInterrupt, EOFError),
-                   cancel_lines=(None, "Nous Portal setup cancelled."), print_error=_on_error)
+                   cancel_lines=(None, "portal setup cancelled."), print_error=_on_error)
     # The wizard's later save_config(config) must not clobber the login/model save.
     _reload_config_into(config)
 
@@ -157,7 +157,7 @@ def _own_provider(config: dict) -> None:
 _POWER_ROWS: tuple[tuple[str, str], ...] = (
     ("imported", "Keep my imported model ({label})"),
     ("free", "Free, start now — no account, no API key"),
-    ("portal", "Sign in to Nous Portal — 300+ models + web, image, browser tools"),
+    ("portal", "Sign in to portal — 300+ models + web, image, browser tools"),
     ("own", "Use my own API key or a subscription (ChatGPT, OpenCode Go, …)"),
 )
 _POWER_FLOWS = {

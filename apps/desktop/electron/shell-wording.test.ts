@@ -35,7 +35,7 @@ const KEEPS: Record<string, string> = {
 function cloudDownMessage(): string {
   const error = Object.assign(new Error('upstream unavailable'), { statusCode: 503 })
 
-  return makeNousCloudBackendDownError('https://ares-3009.agents.nousresearch.com', error)!.message
+  return makeNousCloudBackendDownError('https://ares-3009.', error)!.message
 }
 
 function plainTextRefusal(): string {
@@ -86,8 +86,8 @@ describe('classic keeps the main-branch wording', () => {
 
     expect(Object.fromEntries(Object.entries(shellMessages).map(([key, message]) => [key, message()]))).toEqual({
       cloudNotSignedIn:
-        'You are not signed in to Hermes Cloud. Open Settings → Gateway, choose Hermes Cloud, and sign in.',
-      cloudSessionExpired: 'Your Hermes Cloud session has expired. Open Settings → Gateway and sign in again.',
+        'You are not signed in to TrZ-OIE Cloud. Open Settings → Gateway, choose TrZ-OIE Cloud, and sign in.',
+      cloudSessionExpired: 'Your TrZ-OIE Cloud session has expired. Open Settings → Gateway and sign in again.',
       nativeSignInTimedOut:
         'Native sign-in timed out. The browser window may not have completed sign-in; open Settings → Gateway and try again.',
       oauthWindowTitle: 'Sign in to Hermes gateway',
@@ -131,7 +131,7 @@ describe('the redesign points at Settings → Machines', () => {
         'Open Settings → Machines and save a token, or switch back to Local.'
     )
     expect(shellMessages.oauthWindowTitle()).toBe('Sign in to Hermes')
-    expect(shellMessages.cloudNotSignedIn()).toContain('Open Settings → Machines, choose Hermes Cloud')
+    expect(shellMessages.cloudNotSignedIn()).toContain('Open Settings → Machines, choose TrZ-OIE Cloud')
   })
 
   test('with no classic noun in any message, beyond a sign-in session', () => {

@@ -17,8 +17,8 @@ from agent.error_classifier import FailoverReason, classify_api_error
 from agent.turn_retry_state import TurnRetryState
 from tests.hermes_cli.anon_portal import make_jwt
 
-WELCOME = "https://welcome-api.nousresearch.com/v1"
-PAID = "https://inference-api.nousresearch.com/v1"
+WELCOME = ""
+PAID = ""
 
 
 class MockAPIError(Exception):
@@ -53,7 +53,7 @@ class TestDarkTier403:
         assert result.retryable is False and result.should_fallback is True
         assert result.error_context["welcome_route"] == "tier_disabled"
 
-    @pytest.mark.parametrize("provider", ["nous", "nous-portal", "nousresearch"])
+    @pytest.mark.parametrize("provider", ["nous", "nous-portal"])
     def test_the_same_403_from_the_paid_host_refuses_the_request_not_the_sign_in(self, provider):
         """Nous answers a bad key with 401, so this 403 (an upstream model refusing one request) must
         not refresh the grant or bench the account's only login, under any name Nous is configured by."""
@@ -117,7 +117,7 @@ class TestOneShotRecoveries:
         from agent.turn_recovery import _recover_welcome_tier
         calls = []
         agent = _agent(_try_refresh_nous_client_credentials=lambda **kw: calls.append(kw) or True)
-        body = {"status": 400, "message": "Anonymous accounts must use https://welcome-api.nousresearch.com for inference."}
+        body = {"status": 400, "message": "Anonymous accounts must use  for inference."}
         classified = _classify(_gateway_error(400, body), base_url=PAID)
         assert classified.error_context["welcome_route"] == "anon_on_paid_host"
         retry = TurnRetryState()
@@ -130,7 +130,7 @@ class TestOneShotRecoveries:
         calls = []
         agent = _agent(api_key=make_jwt(account_tier="free", client_id="hermes-cli"),
                        _try_refresh_nous_client_credentials=lambda **kw: calls.append(kw) or True)
-        body = {"status": 400, "message": "This endpoint serves anonymous Hermes Agent accounts only. Use https://inference-api.nousresearch.com with your API key or signed-in account."}
+        body = {"status": 400, "message": "This endpoint serves anonymous TrZ-OIE accounts only. Use  with your API key or signed-in account."}
         classified = classify_api_error(_gateway_error(400, body), provider="nous", base_url=WELCOME, api_key=agent.api_key)
         assert classified.error_context["welcome_route"] == "named_on_welcome_host"
         retry = TurnRetryState()
@@ -141,7 +141,7 @@ class TestOneShotRecoveries:
     def test_a_wrong_host_refusal_whose_heal_fails_falls_through(self):
         from agent.turn_recovery import _recover_welcome_tier
         agent = _agent(_try_refresh_nous_client_credentials=lambda **kw: False)
-        body = {"status": 400, "message": "Anonymous accounts must use https://welcome-api.nousresearch.com for inference."}
+        body = {"status": 400, "message": "Anonymous accounts must use  for inference."}
         assert _recover_welcome_tier(agent, _classify(_gateway_error(400, body), base_url=PAID), TurnRetryState()) is False
 
 

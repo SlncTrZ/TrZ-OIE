@@ -18,7 +18,7 @@ from typing import Callable
 #: starts for itself) and in --help. The one place to change their wording; the docs and the dashboard's banner
 #: say the same.
 DASHBOARD_DEPRECATION = (
-    "`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and Hermes Desktop replace it. "
+    "`hermes dashboard` is deprecated: the gateway's Webapp (`hermes webapp`) and TrZ-OIE Desktop replace it. "
     "See what a move would do with `hermes gateway migrate --backends --apply --dry-run`.")
 SERVE_DEPRECATION = (
     "`hermes serve` is deprecated as a way to host chats: the gateway is the supported backend for Hermes "
@@ -107,7 +107,7 @@ def build_dashboard_parser(
     """Attach ``dashboard`` (browser UI) and ``serve`` (headless backend the desktop spawns)."""
     dashboard_parser = subparsers.add_parser(
         "dashboard", help="Start the web UI dashboard (deprecated)",
-        description="Launch the Hermes Agent web dashboard for managing config, API keys, and sessions",
+        description="Launch the TrZ-OIE web dashboard for managing config, API keys, and sessions",
         epilog=DASHBOARD_DEPRECATION,
     )
     _add_server_runtime_args(dashboard_parser)
@@ -138,7 +138,7 @@ def build_dashboard_parser(
     dashboard_subparsers = dashboard_parser.add_subparsers(dest="dashboard_subcommand")
     dashboard_register_parser = dashboard_subparsers.add_parser(
         "register",
-        help="Register a self-hosted dashboard with Nous Portal (writes the OAuth client ID to .env)",
+        help="Register a self-hosted dashboard with portal (writes the OAuth client ID to .env)",
         description="Register this install as a self-hosted dashboard with your Nous "
             "Portal account. Creates an OAuth client, writes "
             "HERMES_DASHBOARD_OAUTH_CLIENT_ID into ~/.hermes/.env, and prints "
@@ -152,7 +152,7 @@ def build_dashboard_parser(
             "https://hermes.example.com/auth/callback. Omit for localhost-only use.")
     dashboard_register_parser.add_argument(
         "--portal-url", dest="portal_url", default=None,
-        help="Override the Nous Portal base URL for registration (default: the "
+        help="Override the portal base URL for registration (default: the "
             "portal you logged into). The access token must be valid at this "
             "portal. Also settable via HERMES_DASHBOARD_PORTAL_URL. Mainly for "
             "testing against a staging/preview portal.")

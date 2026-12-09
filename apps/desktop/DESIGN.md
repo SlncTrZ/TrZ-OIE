@@ -47,7 +47,7 @@ generated from the same CSS, so neither needs a hand edit. `scripts/check` fails
 are stale or a redesign stylesheet restates a value a token owns, and the page's coverage tests fail
 when a file in `src/components/ui/` is neither shown nor listed as not shown with a reason.
 
-The Nous portal design system (https://portal.nousresearch.com/ds) is the brand's reference for the
+The Nous portal design system (/ds) is the brand's reference for the
 portal; this app's language shares its spirit (the navy family, one brand blue, a display face for
 names over a plain sans) but is the web app's own reference, with its own names and values. No
 token-for-token parity with the portal is claimed or checked.
@@ -208,7 +208,7 @@ the **Redesigned interface** preference off restores exactly what `main` ships.
 |---|---|
 | Sessions | Chats |
 | Artifacts | Library |
-| Profiles / bots (Hermes agents) | Agents |
+| Profiles / bots (TrZ-OIEs) | Agents |
 | Cron / cron jobs / scheduled jobs | Routines |
 | Gateways (and "host" meaning a Hermes machine) | Machines |
 
@@ -329,7 +329,7 @@ page's sidebar panel), never closer to its edges than `--portal-frame-inset`, an
 agent's routines in the shared page sidebar panel like Agents (see Routines below).
 Workspace pages (Capabilities, Library, …) and the overlay pages lie in the same
 workspace frame as the chat. Without an explicit skin pick, the redesign paints the
-Hermes Portal skin and classic paints Nous (`defaultSkinName`); flipping the
+TrZ-OIE Portal skin and classic paints Nous (`defaultSkinName`); flipping the
 shell never writes a pick.
 
 Redesigned surfaces use neutral foreground-derived fills and strokes, not
@@ -355,7 +355,7 @@ rails share their rows (the lights sit in the 60px band above either way): 30px 
 brighter tile with its glyph in full ink; the foot (notifications, usage, Settings) carries 20px glyphs 40px off the
 floor, and Routines draws a clock. The rail never moves between states and has no edge of its own. The redesigned chat sidebar
 (340px, "Prod - Desktop" Panel 16292:15497) opens with its header (Top 16292:15498): the "Hermes"
-wordmark in Oswald Light 30 over a mono "// NOUS RESEARCH" caption (brand marks, never translated),
+wordmark in Oswald Light 30 over a mono "// TRZ-OIE" caption (brand marks, never translated),
 and at its end a 30px search button. Search lives behind that button: it brings out a rimmed field
 under New chat with the session-search shortcut's keycaps (hidden on touch), and the shortcut or the
 command palette bring it out too; Escape on an empty field or the button again puts it away and ends
@@ -409,7 +409,7 @@ The global Agents icon uses the Figma robot silhouette tinted by `currentColor`,
 sharing its peers' inactive, hover, and selected tones in both light and dark themes;
 rail destinations rest at .4 ink on navy tiles and the open one takes the brighter tile with its glyph in
 full ink.
-The Hermes Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
+The TrZ-OIE Portal skin supplies only the seeds the roles read (`--ui-base`, `--ui-bg-chrome`, the
 floating `--ui-bg-elevated`, the canvas `--portal-skin-window`: navy `#0a0a1a` / `#07071a` /
 `#0d0d1e` on dark); the shell's panels derive from them. Custom theme choices and classic styling
 stay available.
@@ -429,7 +429,7 @@ one bar, Send as its glyph). `$portalPreferred`, the
 window-independent preference, is only for behaviour every window must agree on
 (setup flow, metrics, session scope, the plugin SDK). Brand marks, floating
 surfaces (`app/redesign/portal-floating.css`) and the control scale (`portal-controls.css`, 36px
-inside pages and dialogs) belong to the redesign, not to the Hermes Portal theme, which carries
+inside pages and dialogs) belong to the redesign, not to the TrZ-OIE Portal theme, which carries
 palette and typography only.
 Turning it off restores classic onboarding and all classic agent rows without
 migrating conversations or destroying the redesign's saved visibility.
@@ -1505,7 +1505,7 @@ notes (or changelog) as numbered rows, Update now and Maybe later, the release n
 installing, each updater stage reached as a row, done or under way, over the real progress. Every
 other view of the dialog is classic's.
 
-The **first-time splash** ("Welcome to Hermes", Figma "Prod - Desktop" › Onboarding 18695:17147) is
+The **first-time splash** ("Welcome to TrZ-OIE", Figma "Prod - Desktop" › Onboarding 18695:17147) is
 the second splash, for a new install (the verdict the rename splash records as `not_applicable`). It
 is not a card on the stage but the stage itself (its veil over the art, edge to edge). The navigation
 stays as it is while the splash is up, as under the rename splash: a sidebar that came and went with
@@ -1535,7 +1535,7 @@ the composer card, the sidebar's agent slabs) and the skin's own primary (`--dt-
 shared component's default button outside pages and dialogs still paints) stay as they are. Every
 accent keeps the blue's AA duties in both modes (`tokens/portal-accent-contrast.test.ts`).
 
-A newcomer's empty chat is headed in two lines ("Welcome to Hermes Agent" over "What would you like
+A newcomer's empty chat is headed in two lines ("Welcome to TrZ-OIE" over "What would you like
 your agent to work on?", Figma 18695:18388; the heading names the hosted Portal where sign up is
 required) and the composer asks for a task instead of rotating starters
 (`app/discovery/starter-ideas.tsx`). The
@@ -2110,11 +2110,11 @@ ink beside the brand pixel.
   (`Gateway`: the classic globe, the redesign's `server`). Directional glyphs
   mirror in RTL from `RTL_MIRRORED`, not per component.
 - **`BrandMark`** (`src/components/brand-mark.tsx`) is the brand glyph — the
-  `nous-girl` mark on a fixed tile, theme-aware: black girl on white in light
+  `trz-mark` mark on a fixed tile, theme-aware: black girl on white in light
   mode, white girl on the `#0d1117` dark tile in dark mode (keyed off
   `renderedMode` so bright surfaces in dark skins stay on the light mark).
   The marks are generated by `scripts/generate_icons.py` from the girl SVGs
-  - squircle backgrounds (`assets/nous-girl-*.svg` × `assets/backgrounds/`).
+  - squircle backgrounds (`assets/trz-mark-*.svg` × `assets/backgrounds/`).
     It replaced scattered Sparkles glyphs in updates / onboarding / about. Use it
     for hero/brand moments; don't reintroduce decorative star/sparkle icons.
 

@@ -458,7 +458,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     desktopOutOfDateMessage: string
     updateDesktopApp: string
     installMethodUnsupportedTitle: string
-    updateHermes: string
+    updateTrZ-OIE: string
     updateReadyTitle: string
     updateReadyMessage: (count: number) => string
     updateReadyMessageUnknown: string
@@ -492,10 +492,10 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       openaiTtsNeedsKey: string
       codeSkewRestartRequired: string
       rpcOutOfSync: string
-      restartHermesFailed: string
+      restartTrZ-OIEFailed: string
     }
     actions: {
-      restartHermes: string
+      restartTrZ-OIE: string
       openKeys: string
       openGateways: string
       openMaintenance: string
@@ -1286,9 +1286,9 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       sshPortDesc: string
       sshKeyTitle: string
       sshKeyDesc: string
-      sshHermesPathTitle: string
-      sshHermesPathDesc: string
-      sshHermesPathPlaceholder: string
+      sshTrZ-OIEPathTitle: string
+      sshTrZ-OIEPathDesc: string
+      sshTrZ-OIEPathPlaceholder: string
       sshTestConnection: string
       sshConnect: string
       sshButtonsHint: string
@@ -1890,7 +1890,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
         disabledTitle: string
         disabledMessage: string
         failedSave: string
-        /** Shown, with the switch off, when the machine running Hermes has no default Chromium. */
+        /** Shown, with the switch off, when the machine running TrZ-OIE has no default Chromium. */
         unavailable: string
         /** Shown instead when that machine's default Chromium has never been launched (no profile yet). */
         unavailableNoProfile: string
@@ -2283,7 +2283,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     sharedGatewayRestartDescription: (bots: string) => string
     sharedGatewayRestartConfirm: string
     sharedGatewayRestarted: (count: number) => string
-    updateHermes: string
+    updateTrZ-OIE: string
     reloadWindow: string
     actionRunning: string
     actionDone: string
@@ -3622,7 +3622,7 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
     }
     // First-launch set-up failure notice: the free tier could not be created at boot.
     // One sentence per backend code (`hermes_cli/anon_auth.py::ANON_*`); the copy never says
-    // the free MODEL is off — what is unavailable is using Hermes without signing in.
+    // the free MODEL is off — what is unavailable is using TrZ-OIE without signing in.
     setupFailed: {
       gateClosed: string
       paused: string
@@ -4225,8 +4225,8 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       /** Error card body when a Nous account is out of credits (its button opens Settings → Billing). */
       errorCompressConversation: string
       errorCompressFailed: string
-      errorOpenHermesFolder: string
-      errorOpenHermesFolderFailed: string
+      errorOpenTrZ-OIEFolder: string
+      errorOpenTrZ-OIEFolderFailed: string
       errorUpdateApiKey: string
       /** One-click recovery for an expired/revoked OAuth grant: re-runs that
        *  provider's sign-in flow (auth layer, authKind 'oauth'). */

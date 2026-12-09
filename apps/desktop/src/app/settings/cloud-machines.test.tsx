@@ -154,7 +154,7 @@ afterEach(() => {
   vi.clearAllMocks()
 })
 
-describe('Hermes Cloud on the Machines page', () => {
+describe('TrZ-OIE Cloud on the Machines page', () => {
   it('says how to sign in with no account, and offers neither Create machine nor another account', async () => {
     install(snap([]))
     renderPanel()
@@ -351,7 +351,7 @@ describe('Hermes Cloud on the Machines page', () => {
     expect(screen.queryByLabelText(copy.loading)).toBeNull()
   })
 
-  it('disconnects a single connected Cloud machine after confirmation without signing out of Hermes Cloud', async () => {
+  it('disconnects a single connected Cloud machine after confirmation without signing out of TrZ-OIE Cloud', async () => {
     const betaRow: DesktopRegistryConnection = {
       ...alphaRow,
       cloudMachineId: 'm2',
@@ -573,7 +573,7 @@ describe('Hermes Cloud on the Machines page', () => {
   })
 })
 
-describe('Hermes Cloud in Saved connections', () => {
+describe('TrZ-OIE Cloud in Saved connections', () => {
   const renderRegistry = () =>
     render(
       <StrictMode>
@@ -586,7 +586,7 @@ describe('Hermes Cloud in Saved connections', () => {
     renderRegistry()
 
     fireEvent.click(await screen.findByText('Add connection'))
-    fireEvent.click(await screen.findByRole('button', { name: 'Hermes Cloud' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'TrZ-OIE Cloud' }))
 
     expect(screen.queryByText(/^Extra .* headers$/)).toBeNull()
     expect(screen.queryByRole('button', { name: 'Save connection' })).toBeNull()

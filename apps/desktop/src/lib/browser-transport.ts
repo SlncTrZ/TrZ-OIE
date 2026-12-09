@@ -36,7 +36,7 @@ export class BrowserApiError extends Error {
 }
 
 /**
- * The serving gateway's relay refused a Hermes Cloud machine because this Hermes's Nous login
+ * The serving gateway's relay refused a TrZ-OIE Cloud machine because this Hermes's Nous login
  * cannot open it (409 `cloud_signin_required`): only a new Nous sign-in helps. Still an HTTP error
  * (callers that read a 409 keep reading it), worded for its cause instead of the raw body.
  */
@@ -489,14 +489,14 @@ export async function browserFetchBlob(bootstrap: BrowserBootstrap, request: Bro
   return (await browserFetchBlobResponse(bootstrap, request)).blob
 }
 
-/** An automatic dial refused because its Hermes Cloud machine sleeps: nothing was sent, so it was
+/** An automatic dial refused because its TrZ-OIE Cloud machine sleeps: nothing was sent, so it was
  *  not woken. The dial parks until the user's own open, which wakes it. */
 export class CloudMachineAsleepError extends Error {
   constructor(
     readonly connectionId: string,
     label: string
   ) {
-    super(`The Hermes Cloud machine "${label}" is asleep; open it to wake it.`)
+    super(`The TrZ-OIE Cloud machine "${label}" is asleep; open it to wake it.`)
     this.name = 'CloudMachineAsleepError'
   }
 }
@@ -504,7 +504,7 @@ export class CloudMachineAsleepError extends Error {
 /** Marks a background read; the relay answers `machine_asleep` instead of waking a sleeping machine. */
 export const BACKGROUND_HEADER = 'X-Hermes-Background'
 
-/** The relay's answer to a background read of a sleeping Hermes Cloud machine (nothing was sent). */
+/** The relay's answer to a background read of a sleeping TrZ-OIE Cloud machine (nothing was sent). */
 export function isMachineAsleep(error: unknown): boolean {
   if (!(error instanceof BrowserApiError) || error.status !== 409) {
     return false
@@ -540,7 +540,7 @@ export async function browserApi<T>(
   }
 
   // A background read (no user asked for it): the serving gateway's relay does not wake a sleeping
-  // Hermes Cloud machine for it (`webapp_relay_proxy.BACKGROUND_HEADER`).
+  // TrZ-OIE Cloud machine for it (`webapp_relay_proxy.BACKGROUND_HEADER`).
   if (request.passive) {
     const parked = parkedSignIns.get(bootstrap.basePath)
 

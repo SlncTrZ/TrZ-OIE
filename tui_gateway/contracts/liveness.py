@@ -41,7 +41,7 @@ _DeviceText = Annotated[str, Field(max_length=512)]
 
 
 class UserDeviceDescriptor(Params):
-    """The user's own computer, declared by the Hermes Desktop app (Electron only, never the Webapp) when
+    """The user's own computer, declared by the TrZ-OIE Desktop app (Electron only, never the Webapp) when
     its "Execution on this computer" setting is on and the connection reaches a backend on ANOTHER
     machine. The backend offers ``device="user"`` on its device-capable tools and describes this computer
     in the system prompt; every action then crosses the ``device.*`` server requests to this connection

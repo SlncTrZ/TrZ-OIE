@@ -109,8 +109,8 @@ def _stage_full_release_with_per_arch_bundles(
     built = tmp_path / f"built-{archive}-{salt or 'a'}"
     built.mkdir(parents=True, exist_ok=True)
 
-    mac_id = "com.nousresearch.hermes-bundled" if channel == "stable" else "com.nousresearch.hermes-bundled-canary"
-    win_id = "NousResearch.HermesBundled" if channel == "stable" else "NousResearch.HermesBundledCanary"
+    mac_id = "com.slnctrz.trz-oie-bundled" if channel == "stable" else "com.slnctrz.trz-oie-bundled-canary"
+    win_id = "TrZ-OIEBundled" if channel == "stable" else "TrZ-OIEBundledCanary"
     mac_feed_leg = f"arm64-{channel}-mac.yml"
 
     zip_name = f"HermesBundled-{file_version}-mac-arm64.zip"

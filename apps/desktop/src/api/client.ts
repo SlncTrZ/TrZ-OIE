@@ -133,7 +133,7 @@ export type GatewaySessionWire = 'canonical' | 'legacy'
 /** The resolved connection a dial is for: where its backend runs. */
 export type GatewayDialTarget = Pick<HermesConnection, 'launcher' | 'mode'>
 
-/** Only a remote connection (URL, SSH, Hermes Cloud) reaches another machine; a plugin-launched
+/** Only a remote connection (URL, SSH, TrZ-OIE Cloud) reaches another machine; a plugin-launched
  *  profile backend runs on this one. */
 export const reachesOtherMachine = (target: GatewayDialTarget) => target.mode === 'remote' && !target.launcher
 
@@ -867,7 +867,7 @@ export class HermesGateway extends JsonRpcGatewayClient {
         console.error(`[gateway] error frame with no request id (code ${error.code ?? 'none'}): ${error.message}`),
       // The channel already answered -32601; note the missing registry in devtools.
       onUnhandledRequest: request =>
-        console.warn(`[gateway] Hermes Desktop has no server-request registry for ${request.method} (${request.id})`),
+        console.warn(`[gateway] TrZ-OIE Desktop has no server-request registry for ${request.method} (${request.id})`),
       requestTimeoutMs: DEFAULT_GATEWAY_REQUEST_TIMEOUT_MS,
       socketFactory: openGatewaySocket
     })
@@ -987,7 +987,7 @@ export function resolveOwnerNow(owner?: OwnerScope): ResolvedOwner {
  *  priority `profileScoped` gives explicit profiles (voice is user-driven). */
 const inFlightGetsByTransport = new WeakMap<object, Map<string, Promise<unknown>>>()
 
-/** Hermes Cloud machines whose socket is open now, as the gateway store reports them: one that is
+/** TrZ-OIE Cloud machines whose socket is open now, as the gateway store reports them: one that is
  *  answering is not woken by a request. */
 const answeringCloudMachines = new Set<string>()
 
@@ -1005,7 +1005,7 @@ export function setConnectionAnswering(connectionId: null | string, answering: b
 }
 
 /**
- * The one place a renderer REST call is decided to be the user's or automatic, for a Hermes Cloud
+ * The one place a renderer REST call is decided to be the user's or automatic, for a TrZ-OIE Cloud
  * machine (INTENT: user requests wake, background never does). It is the user's under the browser's
  * own user activation (a click or key press just now) or while that machine's socket is open (it
  * is answering, so nothing wakes); anything else — a hydrate after a gateway restart or reconnect,
@@ -1158,7 +1158,7 @@ export function hermesApi<T>(request: HermesApiRequest): Promise<T> {
 //     primary as global-remote, so the explicit pin is the ONLY way back to
 //     this machine (see apiRequestRegistryConnectionId in Electron main).
 //   `authHost` pins `local`/`default` to THIS machine's own default profile even under a remote
-//   override for `default`: the Nous auth host that mints Hermes Cloud passes, so the Cloud sign-in
+//   override for `default`: the Nous auth host that mints TrZ-OIE Cloud passes, so the Cloud sign-in
 //   lands on the same login the mint reads (Electron main's nousAuthHostRequest).
 export type ProfileScope =
   | undefined

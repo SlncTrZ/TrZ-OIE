@@ -76,7 +76,7 @@ test.describe('waitForChatReady discovery-splash contract', () => {
 
             const layer = document.createElement('div')
             layer.setAttribute('data-slot', 'discovery-splash-layer')
-            layer.innerHTML = '<section data-slot="discovery-splash" data-splash="first-time">Welcome to Hermes</section>'
+            layer.innerHTML = '<section data-slot="discovery-splash" data-splash="first-time">Welcome to TrZ-OIE</section>'
             document.body.appendChild(layer)
 
             const onKeyDown = (event: KeyboardEvent) => {

@@ -1230,8 +1230,8 @@ def _own_cgroup_inside(plan: BackendPlan) -> bool:
     return _inside(_pid_cgroup(), plan.rec.get("control_group"))
 
 
-#: Why an agent the Hermes Cloud Portal runs is never moved (``hosting.hosted_by_nous_cloud``).
-HERMES_CLOUD_REFUSAL = ("This agent is run by Hermes Cloud, whose Portal uses its dashboard, so it is not moved to "
+#: Why an agent the TrZ-OIE Cloud Portal runs is never moved (``hosting.hosted_by_nous_cloud``).
+HERMES_CLOUD_REFUSAL = ("This agent is run by TrZ-OIE Cloud, whose Portal uses its dashboard, so it is not moved to "
                         "the gateway here.")
 
 

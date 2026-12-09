@@ -461,7 +461,7 @@ _SSH_HINT_LOOPBACK = (
     "         ssh -N -L {port}:127.0.0.1:{port} <user>@<this-host>\n"
     "       then open the URL above and let it redirect normally.\n"
     "\n"
-    "  See: https://hermes-agent.nousresearch.com/docs/guides/oauth-over-ssh\n")
+    "  See: https://github.com/SlncTrZ/TrZ-OIE/tree/main/docs/guides/oauth-over-ssh\n")
 
 
 def _announce_authorization_url(
@@ -625,7 +625,7 @@ def _make_callback_waiter(port: int, cimd_url: str | None = None, timeout: float
 
     return _wait
 
-_CIMD_CLIENT_METADATA_URL = "https://nousresearch.github.io/hermes-agent/docs/oauth/client-metadata.json"
+_CIMD_CLIENT_METADATA_URL = "https://slnctrz.github.io/hermes-agent/docs/oauth/client-metadata.json"
 # Loopback ports/hosts declared in that document (exact match, so no ephemeral port under CIMD);
 # below Linux's 32768 ephemeral floor. tests/tools/mcp/test_mcp_cimd.py keeps them in sync.
 _CIMD_PORTS = (27890, 27891, 27892, 27893, 27894)
@@ -807,7 +807,7 @@ def _build_client_metadata(cfg: dict) -> OAuthClientMetadata:
         raise RuntimeError("pydantic.AnyUrl is required to build OAuthClientMetadata")
     auth_method = cfg.get("token_endpoint_auth_method") or ("client_secret_post" if cfg.get("client_secret") else "none")
     metadata_kwargs: dict[str, Any] = {
-        "client_name": cfg.get("client_name", "Hermes Agent"),
+        "client_name": cfg.get("client_name", "TrZ-OIE"),
         "redirect_uris": [AnyUrl(_resolve_redirect_uri(cfg, port))],
         "grant_types": ["authorization_code", "refresh_token"],
         "response_types": ["code"],

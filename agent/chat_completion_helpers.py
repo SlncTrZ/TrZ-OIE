@@ -491,7 +491,7 @@ def _prompt_cache_scope_for_agent(agent) -> str | None:
 
 def _merge_nous_portal_messages_extra_body(agent, anthropic_kwargs: dict, api_messages: list) -> dict:
     """The Nous profile body on the Messages wire (the profile hook never reaches it); no ``provider_preferences`` (Portal 400s)."""
-    if getattr(agent, "provider", None) not in {"nous", "nous-portal", "nousresearch"}:
+    if getattr(agent, "provider", None) not in {"nous", "nous-portal"}:
         return anthropic_kwargs
     data_use = data_use_requirement(api_messages)
     try:
@@ -503,7 +503,7 @@ def _merge_nous_portal_messages_extra_body(agent, anthropic_kwargs: dict, api_me
     except Exception as exc:
         if data_use:
             raise
-        logger.debug("Nous Portal extra_body merge failed: %s", exc)
+        logger.debug("portal extra_body merge failed: %s", exc)
     return anthropic_kwargs
 
 
@@ -1792,7 +1792,7 @@ def _fallback_api_mode_resolved(agent, fb_provider: str, fb_model: str, fb_base_
         # (minimax, qwen) and chat_completions models behind one provider; the primary /model path
         # already re-derives per model — the fallback wire must agree (#102148).
         return opencode_model_api_mode(opencode_family, fb_model)
-    if fb_provider in {"nous", "nous-portal", "nousresearch"}:
+    if fb_provider in {"nous", "nous-portal"}:
         # Portal is dual-wire: anthropic/* must land on /v1/messages (the swap rebuilds the native client).
         from hermes_cli.providers import nous_api_mode
         return nous_api_mode(fb_model)
@@ -2849,7 +2849,7 @@ class _StreamingCall(StreamingWaitMonitor):
             body = _provider_error_body(
                 {"code": _err_type or "provider_in_stream_error", "message": str(_err_msg or chunk)}, _status)
             raise ProviderStreamError(status_code=_status, body=body, raw_text=f"{_err_type}: {_err_msg}")
-        # Nous Portal usage frames (choices=[] + lastOne=true, no [DONE]) are a
+        # portal usage frames (choices=[] + lastOne=true, no [DONE]) are a
         # clean terminal, not a drop; relabelled upstreams send 1 / "true".
         # See #90848.
         last_one = getattr(chunk, "lastOne", None)

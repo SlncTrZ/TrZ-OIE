@@ -1,4 +1,4 @@
-# nix/desktop.nix — Hermes Desktop (Electron) app build + wrapper
+# nix/desktop.nix — TrZ-OIE Desktop (Electron) app build + wrapper
 #
 # `hermesAgent` is the fully-built `.#default` package — it ships the
 # `hermes` binary with the venv, runtime PATH, bundled skills/plugins, etc.
@@ -227,8 +227,8 @@ stdenv.mkDerivation {
   };
 
   meta = with lib; {
-    description = "Native Electron desktop shell for Hermes Agent";
-    homepage = "https://github.com/NousResearch/hermes-agent";
+    description = "Native Electron desktop shell for TrZ-OIE";
+    homepage = "https://github.com/SlncTrZ/TrZ-OIE";
     license = licenses.mit;
     platforms = platforms.unix;
     mainProgram = "hermes-desktop";

@@ -369,7 +369,7 @@ def test_labs_provider_is_installed_once_with_the_unsupported_notice(tmp_path, m
     monkeypatch.setattr(mig, "_attempted", set())  # the next process start
     assert mig.recover_at_startup(name, say=said.append) is False
     assert installs == [(name, True)]
-    assert len(said) == 1 and f"{label} is now a Hermes Labs plugin: built by Nous Research, not supported" in said[0]
+    assert len(said) == 1 and f"{label} is now a Hermes Labs plugin: built by TrZ-OIE, not supported" in said[0]
     assert (tmp_path / "config.yaml").read_text(encoding="utf-8") == config
 
 
@@ -423,7 +423,7 @@ def test_labs_notice_reaches_startup_whether_or_not_lazy_installs_are_allowed(tm
     finally:
         reset_hermes_home_override(token)
     assert len(said) == 1
-    assert "ByteRover is now a Hermes Labs plugin: built by Nous Research, not supported" in said[0]
+    assert "ByteRover is now a Hermes Labs plugin: built by TrZ-OIE, not supported" in said[0]
     assert "`hermes -p work plugins install byterover`" in said[0]
 
 

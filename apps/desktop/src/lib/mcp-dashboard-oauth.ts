@@ -86,7 +86,7 @@ export function isLoopbackCallbackUri(redirectUri: string | null): boolean {
 function missingMcpBridgeMessage(): string {
   return hostHas('webappCopy')
     ? 'MCP sign-in from a browser on another device is not supported yet. Open Hermes on the computer that runs it, or use the desktop app.'
-    : 'Update Hermes Desktop to support MCP OAuth callbacks.'
+    : 'Update TrZ-OIE Desktop to support MCP OAuth callbacks.'
 }
 
 /** Remote gateways require the Desktop callback bridge. An explicitly local

@@ -235,7 +235,7 @@ export function impactLines(
       ? same
         ? `The web app stays on ${plan.new_address} and ${PAGES} are not served there.`
         : `This dashboard's address stops answering: ${PAGES} are not served at the web app's address either.`
-      : `${plan.old_address ?? "This address"} then serves the Hermes web app (the browser version of Hermes Desktop), `
+      : `${plan.old_address ?? "This address"} then serves the Hermes web app (the browser version of TrZ-OIE Desktop), `
         + `not this dashboard: ${PAGES} are not served there.`,
   );
   const access = accessAfterMove(plan);

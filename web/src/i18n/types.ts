@@ -139,7 +139,7 @@ export interface Translations {
     sharedMetricsOff?: string;
     sharedMetricsDetails?: string;
     sharedMetricsSaveFailed?: string;
-    /** Hermes Cloud "dashboard is moving" modal — optional, English fallback. */
+    /** TrZ-OIE Cloud "dashboard is moving" modal — optional, English fallback. */
     dashboardMovingMeta?: string;
     dashboardMovingNotice?: string;
     dashboardMovingTitle?: string;
@@ -198,11 +198,11 @@ export interface Translations {
     starting: string;
     startedInBackground: string;
     stopped: string;
-    updateHermes: string;
-    updateHermesConfirmMessage?: string;
-    updateHermesConfirmNow?: string;
-    updateHermesConfirmTitle?: string;
-    updatingHermes: string;
+    updateTrZ-OIE: string;
+    updateTrZ-OIEConfirmMessage?: string;
+    updateTrZ-OIEConfirmNow?: string;
+    updateTrZ-OIEConfirmTitle?: string;
+    updatingTrZ-OIE: string;
     waitingForOutput: string;
   };
 

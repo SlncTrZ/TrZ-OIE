@@ -91,7 +91,7 @@ def _stage_stable_release(
                 "arch": "arm64",
                 "tag": tag,
                 "commit": commit,
-                "identity": "com.nousresearch.hermes-bundled",
+                "identity": "com.slnctrz.trz-oie-bundled",
                 "version": version,
                 "teamId": "ABCDEFGHIJ",
                 "filename": zip_name,
@@ -111,7 +111,7 @@ def _stage_stable_release(
                     "arch": arch,
                     "tag": tag,
                     "commit": commit,
-                    "identity": "NousResearch.HermesBundled",
+                    "identity": "TrZ-OIEBundled",
                     "publisher": "CN=Test",
                     "applicationId": "HermesBundled",
                     "version": windows_version,
@@ -126,7 +126,7 @@ def _stage_stable_release(
     with zipfile.ZipFile(built / bundle_name, "w") as archive:
         archive.writestr(
             "AppxMetadata/AppxBundleManifest.xml",
-            f'<Bundle><Identity Name="NousResearch.HermesBundled" Publisher="CN=Test" '
+            f'<Bundle><Identity Name="TrZ-OIEBundled" Publisher="CN=Test" '
             f'Version="{windows_version}"/><Packages>'
             '<Package Type="application" Architecture="arm64"/>'
             '<Package Type="application" Architecture="x64"/></Packages></Bundle>',

@@ -25,10 +25,10 @@ const builderConfig = require(path.join(desktopDir, 'electron-builder.config.cjs
 
 const IDENTITY_HASH = '0123456789ABCDEF0123456789ABCDEF01234567'
 const SECOND_IDENTITY_HASH = 'FEDCBA9876543210FEDCBA9876543210FEDCBA98'
-const IDENTITY_LIST = `  1) ${IDENTITY_HASH} "Developer ID Application: Nous Research (TEAM123456)"\n  1 valid identities found\n`
+const IDENTITY_LIST = `  1) ${IDENTITY_HASH} "Developer ID Application: TrZ-OIE (TEAM123456)"\n  1 valid identities found\n`
 const TWO_IDENTITY_LIST =
   `  1) ${IDENTITY_HASH} "Developer ID Application: Other Org (OTHER12345)"\n` +
-  `  2) ${SECOND_IDENTITY_HASH} "Developer ID Application: Nous Research (TEAM123456)"\n` +
+  `  2) ${SECOND_IDENTITY_HASH} "Developer ID Application: TrZ-OIE (TEAM123456)"\n` +
   '  2 valid identities found\n'
 const SUBMISSION_ID = '00000000-0000-4000-8000-000000000042'
 const DMG_SUBMISSION_ID = '00000000-0000-4000-8000-000000000043'

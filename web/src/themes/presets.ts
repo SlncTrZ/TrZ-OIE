@@ -200,11 +200,11 @@ export const roseTheme: DashboardTheme = {
   },
 };
 
-/** Light mode — vivid Nous-blue accents on a cream canvas. */
-export const nousBlueTheme: DashboardTheme = {
-  name: "nous-blue",
-  label: "Nous Blue",
-  description: "Light mode — vivid Nous-blue accents on cream canvas",
+/** Light mode — vivid ocean-blue accents on a cream canvas. */
+export const oceanBlueTheme: DashboardTheme = {
+  name: "ocean-blue",
+  label: "Ocean Blue",
+  description: "Light mode — vivid ocean-blue accents on cream canvas",
   palette: {
     background: { hex: "#E8F2FD", alpha: 1 },
     midground: { hex: "#0053FD", alpha: 1 },
@@ -247,7 +247,7 @@ export const defaultLargeTheme: DashboardTheme = {
 export const BUILTIN_THEMES: Record<string, DashboardTheme> = {
   default: defaultTheme,
   "default-large": defaultLargeTheme,
-  "nous-blue": nousBlueTheme,
+  "ocean-blue": oceanBlueTheme,
   midnight: midnightTheme,
   ember: emberTheme,
   mono: monoTheme,

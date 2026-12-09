@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The update store's own entry points refuse a Cloud-owned target, so no button,
-// toast or flow left anywhere can start an update Hermes Cloud owns.
+// toast or flow left anywhere can start an update TrZ-OIE Cloud owns.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { HermesConnection } from '@/global'
@@ -49,11 +49,11 @@ afterEach(() => {
   document.documentElement.removeAttribute('data-hermes-desktop-host')
 })
 
-describe('update entry points under Hermes Cloud', () => {
+describe('update entry points under TrZ-OIE Cloud', () => {
   it('a Webapp tab served by a Cloud agent checks, applies and opens nothing', async () => {
     document.documentElement.dataset.hermesDesktopHost = 'browser'
-    vi.stubGlobal('location', new URL('https://lab--app.agents.nousresearch.com/'))
-    setConnection(remote('https://lab--app.agents.nousresearch.com'))
+    vi.stubGlobal('location', new URL('https://lab--app./'))
+    setConnection(remote('https://lab--app.'))
 
     await updates.checkUpdates({ force: true })
     await updates.checkBackendUpdates({ force: true })
@@ -71,7 +71,7 @@ describe('update entry points under Hermes Cloud', () => {
   })
 
   it('native Desktop connected to a Cloud agent still updates its own app, never the agent', async () => {
-    setConnection(remote('https://lab.agents.nousresearch.com'))
+    setConnection(remote('https://lab.'))
 
     await updates.checkBackendUpdates({ force: true })
     expect(await updates.applyBackendUpdate()).toMatchObject({ ok: false, error: 'cloud-managed' })
@@ -85,7 +85,7 @@ describe('update entry points under Hermes Cloud', () => {
   })
 
   it('the generic Update command on Desktop connected to Cloud updates this app and skips the agent', async () => {
-    setConnection(remote('https://lab.agents.nousresearch.com'))
+    setConnection(remote('https://lab.'))
     updates.$updateStatus.set({ supported: true, behind: 2, targetSha: 'a' })
 
     updates.startActiveUpdate()
@@ -98,7 +98,7 @@ describe('update entry points under Hermes Cloud', () => {
   it('a Cloud-served tab running older code than its agent offers Reload, not an updater', () => {
     document.documentElement.dataset.hermesDesktopHost = 'browser'
     const reload = vi.fn()
-    vi.stubGlobal('location', Object.assign(new URL('https://lab--app.agents.nousresearch.com/'), { reload }))
+    vi.stubGlobal('location', Object.assign(new URL('https://lab--app./'), { reload }))
 
     updates.reportBackendContract(updates.REQUIRED_BACKEND_CONTRACT + 1)
     const toast = notifySpy.mock.calls.at(-1)?.[0] as { action: { onClick: () => void } }

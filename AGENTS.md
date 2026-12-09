@@ -1,9 +1,9 @@
-# Hermes Agent - Development Guide
+# TrZ-OIE - Development Guide
 
 This root file is a hub: what applies everywhere, then a routing table. Each area's `AGENTS.md`
 loads automatically when you work in that directory; read it before editing there.
 `python scripts/check` caps this file at 12k chars and every root-to-area chain at 30k: long form
-goes in `apps/docs/content/en/developer-guide/`.
+goes in `docs/`.
 
 **Never give up on the right solution.**
 
@@ -25,14 +25,14 @@ Two invariants shape almost every design decision and are the lens for reviewing
 
 A change to the stock system prompt or `tools[]` fails `tests/ci/test_prompt_surface.py` until
 `scripts/ci/prompt_surface.py render` is committed with it, and that snapshot
-(`tests/fixtures/prompt_surface/`) needs a hermes-agent-core approval to merge.
+(`tests/fixtures/prompt_surface/`) is reviewed with the change.
 
 ## Contribution rubric
 
 The project's intent layer, for contributors and for the triage sweeper (which may only close on
 `implemented_on_main`, `cannot_reproduce` or `incoherent`; taste-based closes are a maintainer's
 call, and when in doubt a PR stays open). Long form with examples:
-`apps/docs/content/en/developer-guide/contributing.md` § Contribution rubric.
+`docs/` § Contribution rubric.
 
 **Wanted:** real bug fixes (repro on `main`, the exact line, the whole class incl. sibling paths);
 reach at the edges (adapters, providers, models, UI features) wired into the existing setup UX;
@@ -52,7 +52,7 @@ isolation is often the design (profiles are islands on purpose), an absence can 
 and a fix that cannot point to the line where the bug manifests has an unverified premise.
 
 **Security:** `SECURITY.md` is the scope authority. A §3.1 finding goes private (GitHub Security
-Advisories or security@nousresearch.com), never into a public issue, PR, commit or comment; §3.2
+Advisories on this repository), never into a public issue, PR, commit or comment; §3.2
 hardening is ordinary public work. Name the §2 boundary crossed, with a repro on `main`.
 
 **Footprint ladder** (take the highest rung that solves it): extend existing code → CLI command +
@@ -63,7 +63,7 @@ otherwise).
 ## Development Environment
 
 `source ./activate` (`activate.fish`, `activate.ps1`) provisions and activates the PM environment; pick an isolated `HERMES_HOME`/`HERMES_RUNTIME_DIR` first
-(`apps/docs/content/en/reference/package-management.md#developer-workflow`). Tests need the separate test
+(`docs/quickstart.md`). Tests need the separate test
 environment in `CONTRIBUTING.md`. **`python scripts/check`** (`just check`) runs every blocking
 lint check CI runs, with CI's pinned tools; `--install-hook pre-push` runs it on every push (re-run
 after pulling to refresh the hook). `just` lists every developer command (lefthook calls the same
@@ -82,8 +82,7 @@ hermes-agent/
 ├── persistence/          # storage interface and its sqlite/ backend
 ├── hermes_constants.py   # get_hermes_home(), display_hermes_home() — profile-aware paths
 ├── scripts/              # check, run_tests.sh, code_health/, ci/
-├── evals/                # live-model A/B and probe harnesses
-└── apps/docs/            # Fumadocs docs app
+└── docs/                 # product docs (quickstart, configuration, SME playbook)
 ```
 
 **User state:** `~/.hermes/config.yaml` (settings), `.env` (secrets only), `logs/` (`hermes logs`);
@@ -111,7 +110,7 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
   dispatch by table, not `if name ==` ladders; collaborators are objects, not mixins; no module
   constant kept only for tests to patch.
 - **No re-export shims for internal moves;** internal paths are not API. Moving a symbol means
-  fixing its docs in the same PR (search `apps/docs`, `skills/`, every `AGENTS.md`).
+  fixing its docs in the same PR (search `docs/`, `skills/`, every `AGENTS.md`).
 
 ## Rules that apply everywhere
 
@@ -155,7 +154,6 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
 | `plugins/platforms/` new adapter | `gateway/platforms/ADDING_A_PLATFORM.md` | step-by-step adapter guide |
 | `tools/` | `tools/AGENTS.md` | adding tools, registry, toolsets, delegation, session-scoped surface tools |
 | `plugins/`, `hermes_cli/plugins*.py` | `plugins/AGENTS.md` | plugin kinds, native compat contract, in-tree policy, boundary lint |
-| `plugin-catalog/` | `plugin-catalog/README.md` | catalog admission rules (mirrored in the developer guide; keep identical) |
 | `tui_gateway/`, `ui-tui/` | `tui_gateway/AGENTS.md` | process model, JSON-RPC transport, slash flow |
 | `web/`, `hermes_cli/web_routers/` | `web/AGENTS.md` | dashboard embeds the real TUI |
 | `apps/desktop/` | `apps/desktop/AGENTS.md`, `apps/desktop/src/AGENTS.md` | state authority, gateway backend contract, slash palette, Bot Mode |
@@ -164,7 +162,7 @@ per variant and a name → variant table (`terminal_backends/`, its table still 
 | `tests/` | `tests/AGENTS.md` | runner, placement, OS markers, `wine2e`, banned test shapes |
 | `pm/`, `pyproject.toml` | `pm/AGENTS.md` | pinning policy, PM-owned environments, release-age rule |
 | `hermes_platform/` | `hermes_platform/AGENTS.md` | host facts, resolvers |
-| `acp_adapter/` | `apps/docs/content/en/developer-guide/acp-internals.md` | ACP server for editors |
+| `acp_adapter/` | the adapter modules themselves | ACP server for editors |
 | `providers/` | `providers/README.md` | `ProviderProfile` registry and ABC |
 
 PR workflow: `CONTRIBUTING.md` (maintainers: the `hermes-agent-dev` skill, not shipped here).

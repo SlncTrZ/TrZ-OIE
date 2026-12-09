@@ -339,7 +339,7 @@ export function createBrowserSavedConnections({
   const serves = (connectionId: string, profile?: null | string) =>
     !profile?.trim() || (served.get(servedKey(connectionId))?.serves(profile) ?? true)
 
-  // `background`: the roster's poll, which must not wake a sleeping Hermes Cloud machine.
+  // `background`: the roster's poll, which must not wake a sleeping TrZ-OIE Cloud machine.
   const installedProfiles = async (connectionId: string, timeoutMs: number, background = false) => {
     const result = await browserApi<{ profiles?: { name?: string }[] }>(bootstrapFor(connectionId), {
       path: '/api/profiles',

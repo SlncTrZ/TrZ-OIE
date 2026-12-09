@@ -7,7 +7,7 @@ from pathlib import Path
 # Dependency generations, downloaded tools, and partial transfers belong to this machine.
 PM_RUNTIME_ROOT_DIRS = frozenset({"installs", "tools", "cache"})
 
-# Owned by the host, not the agent, and only at the Hermes root: Hermes Cloud's recovery state (which the agent
+# Owned by the host, not the agent, and only at the Hermes root: TrZ-OIE Cloud's recovery state (which the agent
 # may not be able to read) and a volume's lost+found/. Backups and clone-all leave them out; imports skip them.
 HOST_MANAGED_ROOT_DIRS = frozenset({"portal-recovery", "lost+found"})
 

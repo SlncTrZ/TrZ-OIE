@@ -8,7 +8,7 @@ streamed both ways. Cookies, the browser's own credentials and forwarding header
 headers that describe the body come back, under a sandboxing content policy, and a redirect only
 within the gateway: what it serves never acts on this gateway's origin. A 401 from the gateway means
 the saved credential no longer works there, so the browser gets a 409 ``relay_reconnect`` instead of
-being sent to this gateway's sign-in. A Hermes Cloud row whose machine pass the portal refuses to
+being sent to this gateway's sign-in. A TrZ-OIE Cloud row whose machine pass the portal refuses to
 this install's Nous login (a login without the Cloud scope) answers 409 ``cloud_signin_required``:
 only a new Nous sign-in here helps, and the browser offers it.
 

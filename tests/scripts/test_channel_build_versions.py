@@ -21,10 +21,10 @@ def channel_request(commit: str, sequence: int = 65536) -> dict:
         "windowsVersion": f"0.{sequence // 65536}.{sequence % 65536}.0",
         "identity": {
             "token": token, "displayName": "Hermes unregistered-preview",
-            "appId": f"com.nousresearch.hermes-channel-{token}",
+            "appId": f"com.slnctrz.trz-oie-channel-{token}",
             "appNamePascal": f"HermesChannel{token}", "artifactNamePascal": "HermesBundled",
             "cliName": "hermes-unregistered-preview", "windowsExecutableName": "hermes-unregistered-preview",
-            "msixAppIdWithOrg": f"NousResearch.HermesChannel{token}",
+            "msixAppIdWithOrg": f"TrZ-OIEChannel{token}",
         },
         "bundleEnv": {"HERMES_PREVIEW_FULL_CONNECTORS": "1", "HERMES_HOME": None},
         "publicBase": "https://builds.example.test",

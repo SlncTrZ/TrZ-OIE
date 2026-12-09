@@ -1,4 +1,4 @@
-"""``hermes cloud``: list your Hermes Cloud agents, move this Hermes into one, and undo that.
+"""``hermes cloud``: list your TrZ-OIE Cloud agents, move this Hermes into one, and undo that.
 
 ``transfer`` replaces an existing cloud agent (``--agent``) or creates a new one (``--new``) and
 moves this Hermes into it, as Settings ▸ Backup & Transfer does in Desktop
@@ -17,17 +17,17 @@ from hermes_cli.cloud_agents import accounts, portal, transfer
 from hermes_cli.cloud_agents.portal import CloudAgentsError
 from hermes_cli.cloud_agents.state import SCOPE_REFUSED
 
-_SIGN_IN = ("Run `hermes auth add nous` and keep \"Open, create and start your Hermes Cloud machines\" "
+_SIGN_IN = ("Run `hermes auth add nous` and keep \"Open, create and start your TrZ-OIE Cloud machines\" "
             "ticked on the Connect screen, then try again.")
 _SIGN_IN_CODES = frozenset({SCOPE_REFUSED, "portal_signin_required", "invalid_grant", "org_access_denied",
                             "org_not_found", "org_selection_required", "exchange_unsupported"})
 _BLOCKED = {
-    "rollout_capacity": "Hermes Cloud is not taking new agents right now. Join the waitlist on Nous Portal.",
-    "insufficient_balance": "Your team needs at least ${min:g} of credit on Nous Portal to create an agent.",
+    "rollout_capacity": "TrZ-OIE Cloud is not taking new agents right now. Join the waitlist on portal.",
+    "insufficient_balance": "Your team needs at least ${min:g} of credit on portal to create an agent.",
 }
 _REPLACES = ("This replaces {name} with this Hermes: its memory, persona, skills, conversations, scheduled "
-             "jobs, agents, settings and API keys become this machine's. {name} keeps its Nous Portal "
-             "sign-in, model and provider, Hermes Cloud tools, dashboard sign-in and scheduler settings, "
+             "jobs, agents, settings and API keys become this machine's. {name} keeps its portal "
+             "sign-in, model and provider, TrZ-OIE Cloud tools, dashboard sign-in and scheduler settings, "
              "and takes a backup of itself first, so you can undo it.")
 _NEW_NAME_MAX = 64
 
@@ -69,7 +69,7 @@ def _pick(agents: list[dict[str, Any]]) -> Optional[dict[str, Any]]:
     from hermes_cli.curses_ui import curses_single_select
 
     labels = [f"Replace {_label(a)}" for a in agents] + ["Create a new cloud agent"]
-    picked = curses_single_select("Move this Hermes into which Hermes Cloud agent?", labels)
+    picked = curses_single_select("Move this Hermes into which TrZ-OIE Cloud agent?", labels)
     if picked is None:
         return None
     return agents[picked] if picked < len(agents) else {}
@@ -105,9 +105,9 @@ def _new_agent(args) -> Optional[dict[str, Any]]:
     eligible = portal.eligibility(accounts.session_for(None)[1])
     if not eligible.get("canCreate"):
         reason = eligible.get("blockedReason") or ""
-        text = _BLOCKED.get(reason, f"Nous Portal cannot create a cloud agent right now ({reason or 'no reason given'}).")
+        text = _BLOCKED.get(reason, f"portal cannot create a cloud agent right now ({reason or 'no reason given'}).")
         raise transfer.TransferError(text.format(min=float(eligible.get("minBalanceUsd") or 0)))
-    if not _confirm(f"Create a new Hermes Cloud agent named {name} and move this Hermes into it?{_price(eligible)}",
+    if not _confirm(f"Create a new TrZ-OIE Cloud agent named {name} and move this Hermes into it?{_price(eligible)}",
                     args):
         return None
     return transfer.create_and_wait(name, _say)
@@ -147,7 +147,7 @@ def _report(agent: dict[str, Any], result: transfer.TransferResult) -> None:
         _say(f"{result.routines_paused} scheduled job(s) came over paused, so they keep running only here. Pause "
              "each here and resume it on the cloud agent when you are ready.")
     if result.gateway_down:
-        _say("The files arrived but the cloud agent's gateway did not start again: restart it from Nous Portal.")
+        _say("The files arrived but the cloud agent's gateway did not start again: restart it from portal.")
     _say(f"To undo: hermes cloud undo --agent {agent['id']} --archive {result.undo_archive}")
 
 
@@ -181,7 +181,7 @@ def _run_undo(args) -> int:
 def _run_list(_args) -> int:
     agents = _agents()
     if not agents:
-        _say("You have no Hermes Cloud agents. Create one with: hermes cloud transfer --new")
+        _say("You have no TrZ-OIE Cloud agents. Create one with: hermes cloud transfer --new")
     for agent in agents:
         _say(_label(agent))
     return 0

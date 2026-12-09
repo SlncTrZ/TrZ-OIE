@@ -11,7 +11,7 @@ A consecutive pair (call k, k+1) in one session is classified:
   collapse  cache_read(k+1) <  50% of cache_read(k) the whole conversation was re-written
   (pairs whose system sha changed are compaction/aux calls and are excluded)
 
-Results that motivated hermes-agent #104284 / #104421 and NousResearch/api#227 (2026-09-05/06,
+Results that motivated hermes-agent #104284 / #104421 and upstream api#227 (2026-09-05/06,
 Fable 5.1, 20 sessions x 6 calls unless noted):
   nous, native /v1/messages         13.9% stuck (4 runs 14-20%)     -> chat is the Nous default
   nous, /v1/chat/completions         0 / 320 pairs
@@ -177,7 +177,7 @@ def creds():
         return dict(api_key=key, base_url="https://api.anthropic.com", provider="anthropic")
     from hermes_cli.auth_nous import resolve_nous_runtime_credentials
     c = resolve_nous_runtime_credentials()
-    return dict(api_key=c["api_key"], base_url=c.get("base_url") or "https://inference-api.nousresearch.com/v1", provider="nous")
+    return dict(api_key=c["api_key"], base_url=c.get("base_url") or "", provider="nous")
 CRED = creds()
 WORKDIR = tempfile.mkdtemp(prefix="cacheprobe-")
 # seed ~35K tokens of file content so the loop's context grows fast and realistically (tool results, not user text)

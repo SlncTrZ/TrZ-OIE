@@ -1,4 +1,4 @@
-"""Shared constants for Hermes Agent.
+"""Shared constants for TrZ-OIE.
 
 Import-safe, stdlib-only — importable from anywhere without circular-import risk.
 """
@@ -1714,7 +1714,7 @@ def partial_update_hint(exc: BaseException) -> list[str]:
         "and a related one was not.",
         "Re-run the update to bring the whole tree to the same version:",
         "    hermes update",
-        "If that also fails, reinstall: https://hermes-agent.nousresearch.com",
+        "If that also fails, reinstall: https://github.com/SlncTrZ/TrZ-OIE",
     ]
 
 

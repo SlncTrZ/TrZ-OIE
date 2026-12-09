@@ -46,13 +46,13 @@ export const shellMessages = {
     ),
   cloudNotSignedIn: () =>
     pick(
-      'You are not signed in to Hermes Cloud. Open Settings → Gateway, choose Hermes Cloud, and sign in.',
-      'You are not signed in to Hermes Cloud. Open Settings → Machines, choose Hermes Cloud, and sign in.'
+      'You are not signed in to TrZ-OIE Cloud. Open Settings → Gateway, choose TrZ-OIE Cloud, and sign in.',
+      'You are not signed in to TrZ-OIE Cloud. Open Settings → Machines, choose TrZ-OIE Cloud, and sign in.'
     ),
   cloudSessionExpired: () =>
     pick(
-      'Your Hermes Cloud session has expired. Open Settings → Gateway and sign in again.',
-      'Your Hermes Cloud session has expired. Open Settings → Machines and sign in again.'
+      'Your TrZ-OIE Cloud session has expired. Open Settings → Gateway and sign in again.',
+      'Your TrZ-OIE Cloud session has expired. Open Settings → Machines and sign in again.'
     ),
   remoteTokenMissing: () =>
     pick(

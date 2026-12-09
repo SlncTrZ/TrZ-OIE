@@ -1,7 +1,7 @@
 """``hermes import --keep-host``: the backup replaces the agent, the host's own setup stays.
 
 Real ``hermes backup`` of a source home, real ``hermes import --keep-host`` into a destination home
-that looks like a Hermes Cloud agent (Nous sign-in, platform config, NOUS_* keys), then the undo.
+that looks like a TrZ-OIE Cloud agent (Nous sign-in, platform config, NOUS_* keys), then the undo.
 """
 
 import hashlib
@@ -40,7 +40,7 @@ def _write(root: Path, rel: str, text: str) -> None:
     (root / rel).write_text(text)
 
 
-DST_CONFIG = ("# Provisioned by Hermes Cloud\nmodel:\n  provider: nous  # host routing\n  default: Hermes-4\n"
+DST_CONFIG = ("# Provisioned by TrZ-OIE Cloud\nmodel:\n  provider: nous  # host routing\n  default: Hermes-4\n"
               "nous:\n  guest: false\ncron:\n  preflight: true\ndashboard:\n  oauth:\n    client_id: agent:abc\n"
               "display:\n  skin: mono  # my pick\n")
 
@@ -306,7 +306,7 @@ def test_a_transfer_brings_the_bots_switched_off_and_its_undo_brings_the_cloud_b
 
 
 def test_a_transfer_leaves_what_no_backup_carries_when_home_is_the_hermes_home(homes, monkeypatch):
-    """Hermes Cloud runs with HOME set to the Hermes home: the agent's workspace and the container's
+    """TrZ-OIE Cloud runs with HOME set to the Hermes home: the agent's workspace and the container's
     dotfiles sit beside the agent's files, and a backup from another machine never carries them."""
     src, dst, tmp = homes
     monkeypatch.setattr(Path, "home", lambda: dst)
@@ -739,7 +739,7 @@ def test_full_backup_excludes_portal_recovery_and_lost_and_found_at_the_hermes_r
 
 def test_plain_import_of_an_older_archive_leaves_the_hosts_portal_recovery_alone(homes, monkeypatch):
     """Archives made before the backup exclusion still carry portal-recovery/: a plain import must not
-    write it (on Hermes Cloud the folder is root-owned, so the write fails and the import reports incomplete)."""
+    write it (on TrZ-OIE Cloud the folder is root-owned, so the write fails and the import reports incomplete)."""
     src, dst, tmp = homes
     archive = _backup(monkeypatch, src, tmp / "src.zip")
     with zipfile.ZipFile(archive, "a") as zf:

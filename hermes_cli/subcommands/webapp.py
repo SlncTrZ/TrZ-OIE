@@ -26,9 +26,9 @@ def build_webapp_parser(
 ) -> None:
     parser = subparsers.add_parser(
         "webapp",
-        help="Open the Hermes Desktop workspace in a browser",
+        help="Open the TrZ-OIE Desktop workspace in a browser",
         description=(
-            "Open the Hermes Desktop workspace in a browser. The gateway serves it when "
+            "Open the TrZ-OIE Desktop workspace in a browser. The gateway serves it when "
             "webapp.enabled is true in config.yaml; this command turns that on when it is off, builds "
             "the bundle when needed, starts the gateway (restarting it once when it runs from before the "
             "change) and opens a one-use sign-in link."
@@ -54,11 +54,11 @@ def build_webapp_parser(
 
     register_parser = webapp_subparsers.add_parser(
         "register",
-        help="Register the gateway Webapp with Nous Portal for OAuth sign-in",
+        help="Register the gateway Webapp with portal for OAuth sign-in",
         description=(
-            "Register a Nous Portal OAuth client for the gateway-served Webapp and save its "
+            "Register a portal OAuth client for the gateway-served Webapp and save its "
             "registration under the gateway home (webapp/sign-in-registration.json). Never overwrites "
-            "HERMES_DASHBOARD_OAUTH_CLIENT_ID in .env. Requires being logged into Nous Portal "
+            "HERMES_DASHBOARD_OAUTH_CLIENT_ID in .env. Requires being logged into portal "
             "(hermes setup or hermes auth add nous)."
         ),
     )
@@ -93,7 +93,7 @@ def build_webapp_parser(
         dest="portal_url",
         default=None,
         metavar="URL",
-        help="Override the Nous Portal base URL (default: the portal you logged into or HERMES_DASHBOARD_PORTAL_URL)",
+        help="Override the portal base URL (default: the portal you logged into or HERMES_DASHBOARD_PORTAL_URL)",
     )
     register_parser.set_defaults(func=cmd_webapp_register or _cmd_webapp_register)
 

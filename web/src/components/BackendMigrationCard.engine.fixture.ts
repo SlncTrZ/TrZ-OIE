@@ -980,7 +980,7 @@ export const planWhileRunning = {
       "    7. verify 127.0.0.1:9119: /api/status 200 from the gateway and the Webapp page served, within 300 s",
       "  Any failure after step 1 undoes what was changed and verifies the old backend answers again.",
       "  After a move, in the browser:",
-      "    • 0.0.0.0:9119 serves the Webapp (the browser version of Hermes Desktop); the Web Dashboard's pages (Sessions, Analytics, Logs, Cron, Skills, Plugins, MCP, Channels, Pairing, Config, Keys, System and its other pages) are not served at that address.",
+      "    • 0.0.0.0:9119 serves the Webapp (the browser version of TrZ-OIE Desktop); the Web Dashboard's pages (Sessions, Analytics, Logs, Cron, Skills, Plugins, MCP, Channels, Pairing, Config, Keys, System and its other pages) are not served at that address.",
       "    • Each browser signs in once more (new cookies).",
       "    • Old-protocol WebSocket clients and loopback page-token clients stop working.",
       "    • To keep the Web Dashboard at this address, do not move it. After a finished move, `hermes -p default gateway migrate --backends --restore` puts the old backend back on its address."

@@ -16,14 +16,14 @@ import pytest
 
 pytestmark = pytest.mark.real_release_channels
 
-_OFFICIAL_URL = "https://github.com/NousResearch/hermes-agent.git"
+_OFFICIAL_URL = "https://github.com/SlncTrZ/TrZ-OIE.git"
 _STABLE_CHANNEL = "/releases/channels/stable.json"
 _MAIN_CHANNEL = "/releases/channels/main.json"
 
 
 def _source_main_record() -> dict:
     return {
-        "schema": 1, "name": "main", "repository": "NousResearch/hermes-agent",
+        "schema": 1, "name": "main", "repository": "SlncTrZ/TrZ-OIE",
         "policy": "source-branch", "state": "active", "revision": 1, "nextSequence": 1,
         "identity": None, "head": None, "delivery": {"kind": "source-branch", "branch": "main"},
     }
@@ -31,7 +31,7 @@ def _source_main_record() -> dict:
 
 def _stable_release_record(commit: str, version: str = "0.23.6") -> dict:
     return {
-        "schema": 1, "name": "stable", "repository": "NousResearch/hermes-agent",
+        "schema": 1, "name": "stable", "repository": "SlncTrZ/TrZ-OIE",
         "policy": "release", "state": "active", "revision": 1, "nextSequence": 1,
         "identity": {"version": version, "tag": f"v{version}", "commit": commit, "buildId": "a" * 32},
         "head": {"version": version, "tag": f"v{version}", "commit": commit, "buildId": "a" * 32},
@@ -109,14 +109,14 @@ def official_checkout(tmp_path, isolated_profile_env, monkeypatch):
     responses = {
         _STABLE_CHANNEL: (200, _stable_release_record(release_sha, "0.23.6")),
         _MAIN_CHANNEL: (200, _source_main_record()),
-        "/repos/NousResearch/hermes-agent/releases/latest": (
+        "/repos/SlncTrZ/TrZ-OIE/releases/latest": (
             200, {"tag_name": "v0.23.6", "draft": False, "prerelease": False},
         ),
-        "/repos/NousResearch/hermes-agent/commits/v0.23.6": (
+        "/repos/SlncTrZ/TrZ-OIE/commits/v0.23.6": (
             200, {"sha": release_sha},
         ),
-        "/repos/NousResearch/hermes-agent/commits/main": (200, upstream_sha),
-        f"/repos/NousResearch/hermes-agent/compare/{installed_sha}...{upstream_sha}": (
+        "/repos/SlncTrZ/TrZ-OIE/commits/main": (200, upstream_sha),
+        f"/repos/SlncTrZ/TrZ-OIE/compare/{installed_sha}...{upstream_sha}": (
             200,
             {
                 "ahead_by": 1,
@@ -152,7 +152,7 @@ def official_checkout(tmp_path, isolated_profile_env, monkeypatch):
 
     def local(request, *args, **kwargs):
         url = urlsplit(request.full_url)
-        assert url.hostname in {"api.github.com", "hermes-assets.nousresearch.com", "raw.githubusercontent.com"}
+        assert url.hostname in {"api.github.com", "hermes-assets.", "raw.githubusercontent.com"}
         rewritten = urllib.request.Request(
             f"http://127.0.0.1:{server.server_port}{url.path}" + (f"?{url.query}" if url.query else ""),
             headers=dict(request.header_items()),
@@ -384,7 +384,7 @@ def test_malformed_root_config_fails_closed_and_banner_omits_false_channel(offic
 
     # Banner must return plain base version without fabricating "· stable" or "· main".
     label = banner.format_banner_version_label()
-    assert label.startswith("Hermes Agent v")
+    assert label.startswith("TrZ-OIE v")
     assert "· stable" not in label
     assert "· main" not in label
 
@@ -415,7 +415,7 @@ def test_root_config_outage_only_drops_the_channel_from_display_reads(official_c
     monkeypatch.setattr(shared_metrics_install, "_project_root", lambda: env.repo)
 
     label = banner.format_banner_version_label()
-    assert label.startswith("Hermes Agent v") and "·" not in label
+    assert label.startswith("TrZ-OIE v") and "·" not in label
     assert shared_metrics_install.install_v4_snapshot_fields({})["release_channel"] == "unknown"
     _check_channel_record_hygiene()
     assert "Channel-record hygiene unreadable" in capsys.readouterr().out

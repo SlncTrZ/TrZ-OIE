@@ -908,7 +908,7 @@ export interface ModelCapabilities {
   can_disable_reasoning?: boolean | null
   reasoning_efforts?: string[] | null
 }
-/** ``hermes_cli/inventory.py::_apply_pricing`` — formatted $/Mtok strings (``""`` unknown, ``"free"``); the sale fields are Nous Portal-only. */
+/** ``hermes_cli/inventory.py::_apply_pricing`` — formatted $/Mtok strings (``""`` unknown, ``"free"``); the sale fields are portal-only. */
 export interface ModelPricing {
   input: string
   output: string
@@ -2102,7 +2102,7 @@ export interface CanonicalClientIdentity {
   version?: string | null
   kind?: string | null
 }
-/** The user's own computer, declared by the Hermes Desktop app (Electron only, never the Webapp) when its "Execution on this computer" setting is on and the connection reaches a backend on ANOTHER machine. The backend offers ``device="user"`` on its device-capable tools and describes this computer in the system prompt; every action then crosses the ``device.*`` server requests to this connection only. Electron is the authority: it refuses ``device.exec`` without a grant it minted itself. */
+/** The user's own computer, declared by the TrZ-OIE Desktop app (Electron only, never the Webapp) when its "Execution on this computer" setting is on and the connection reaches a backend on ANOTHER machine. The backend offers ``device="user"`` on its device-capable tools and describes this computer in the system prompt; every action then crosses the ``device.*`` server requests to this connection only. Electron is the authority: it refuses ``device.exec`` without a grant it minted itself. */
 export interface UserDeviceDescriptor {
   device_id: string
   mode: 'ask' | 'always'

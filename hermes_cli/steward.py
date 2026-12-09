@@ -41,7 +41,7 @@ STEWARD_UPDATE_MESSAGES = {
         "\n"
         "Manage updates from within the desktop app.\n"
         "Prefer a self-managed source install? See:\n"
-        "  https://hermes-agent.nousresearch.com/docs/user-guide/switching-to-source"
+        "  https://github.com/SlncTrZ/TrZ-OIE/tree/main/docs/user-guide/switching-to-source"
     ),
     STEWARD_NIX: (
         "✗ This Hermes runs from the Nix store.\n"
@@ -83,14 +83,14 @@ _STEWARD_UPDATE_FALLBACK = (
 # differently.
 _STEWARD_DELETE_DATA_PREAMBLE = "To delete your Hermes data (chats, configuration, etc),\n"
 _STEWARD_DELETE_DATA_CLI = "run:\n$ hermes uninstall --data\n"
-_STEWARD_DELETE_DATA_DESKTOP = "Open Hermes Desktop, go to Settings -> About, and delete your data from there.\n"
+_STEWARD_DELETE_DATA_DESKTOP = "Open TrZ-OIE Desktop, go to Settings -> About, and delete your data from there.\n"
 
 _STEWARD_UNINSTALL_MESSAGES = {
     STEWARD_DOCKER: (
         "✗ This Hermes runs from a Docker image.\n"
         "\n"
         "There is no code to uninstall — remove the container and image:\n"
-        "  docker rm <container> && docker rmi nousresearch/hermes-agent\n"
+        "  docker rm <container> && docker rmi slnctrz/trz-oie\n"
         "\n" +
         _STEWARD_DELETE_DATA_PREAMBLE +
         _STEWARD_DELETE_DATA_CLI

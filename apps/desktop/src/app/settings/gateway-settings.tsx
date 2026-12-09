@@ -327,7 +327,7 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
   // so confirm resumes the right one.
   const [plainTextConfirm, setPlainTextConfirm] = useState<null | { apply: boolean }>(null)
 
-  // --- Hermes Cloud (cloud mode) state ---
+  // --- TrZ-OIE Cloud (cloud mode) state ---
   // Accounts and machines live on the gateway (CloudModePanel); this page keeps only the saved-row
   // switch and its re-auth: a pending browser sign-in and which row is mid-connect.
   const [cloudBrowserPending, setCloudBrowserPending] = useState(false)
@@ -742,7 +742,7 @@ function GatewayConnectionSettings({ embedded, standalone }: { embedded: boolean
           onSelect={mode => setState(current => ({ ...current, mode }))}
         />
 
-        {/* Hermes Cloud: the Nous account the gateway holds, its machines and the saved Cloud rows.
+        {/* TrZ-OIE Cloud: the Nous account the gateway holds, its machines and the saved Cloud rows.
           Replaces the URL/token form while in cloud mode. */}
         {state.mode === 'cloud' && !state.envOverride ? (
           <CloudModePanel

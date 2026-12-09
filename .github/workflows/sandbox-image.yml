@@ -1,6 +1,6 @@
 name: Sandbox desktop image
 
-# nousresearch/hermes-sandbox:desktop is the terminal-backend sandbox base
+# slnctrz/trz-oie-sandbox:desktop is the terminal-backend sandbox base
 # (nikolaik/python-nodejs) plus a display stack; Bot Screen, computer_use and
 # the bot's browser run inside it when terminal.backend is docker/ssh/etc.
 # It contains NO Hermes code, so it does not need to track main.
@@ -45,13 +45,13 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE_NAME: nousresearch/hermes-sandbox
+  IMAGE_NAME: slnctrz/trz-oie-sandbox
 
 jobs:
   # PR code: secret-free build + smoke per arch.
   build:
     if: >-
-      github.repository == 'NousResearch/hermes-agent' &&
+      github.repository == 'SlncTrZ/TrZ-OIE' &&
       (github.event_name != 'workflow_run' ||
        (github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
@@ -101,7 +101,7 @@ jobs:
   # Trusted source only; the sole Docker Hub credential boundary.
   publish:
     # Every non-PR event publishes, except a dispatch without publish=true.
-    if: github.repository == 'NousResearch/hermes-agent' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.publish)
+    if: github.repository == 'SlncTrZ/TrZ-OIE' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.publish)
     needs: [build]
     environment: container-publish
     strategy:

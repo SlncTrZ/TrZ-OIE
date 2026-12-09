@@ -887,7 +887,7 @@ describe("BackendMigrationCard says what the browser gets before the move is con
       [{ ...none, state: "done", started_at: 100, new_address: "127.0.0.1:9119" }]);
     await render(planWith(loopback));
     expect(container.textContent).toContain(
-      "127.0.0.1:9119 then serves the Hermes web app (the browser version of Hermes Desktop), not this dashboard: "
+      "127.0.0.1:9119 then serves the Hermes web app (the browser version of TrZ-OIE Desktop), not this dashboard: "
       + "this dashboard's pages (Sessions, Analytics, Logs, Cron, Skills, Plugins, MCP, Channels, Pairing, Config, Keys, "
       + "System and its other pages) are not served there.",
     );

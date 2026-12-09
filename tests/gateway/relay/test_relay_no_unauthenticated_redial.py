@@ -1,7 +1,7 @@
 """A relay without credentials must not keep dialing a connector that requires them.
 
 Field report: hosted agents whose boot provision was refused (a revoked gatewayId, a
-binding owned by another tenant, a logged-out Nous Portal session) kept dialing the
+binding owned by another tenant, a logged-out portal session) kept dialing the
 relay WebSocket with no bearer. The connector closed every upgrade 4401, so each agent
 produced hundreds of rejected upgrades an hour, never recovered on its own, and its
 status said nothing more specific than "unauthorized".

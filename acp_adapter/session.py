@@ -186,7 +186,7 @@ def _stamp_rows(history: list[dict[str, Any]], rows: Any) -> None:
 
 @dataclass
 class SessionState:
-    """Tracks per-session state for an ACP-managed Hermes agent."""
+    """Tracks per-session state for an ACP-managed TrZ-OIE."""
 
     session_id: str
     agent: Any  # AIAgent instance

@@ -807,7 +807,7 @@ export function startManualProviderOAuth(providerId: string, profile?: ProfileSc
   startManualOnboarding(null, profile)
 }
 
-/** Where a Hermes Cloud sign-in lands: the Nous login is the install's (one grant every profile
+/** Where a TrZ-OIE Cloud sign-in lands: the Nous login is the install's (one grant every profile
  *  shares), held by the gateway that owns Cloud machines -- this computer's on Desktop, the serving
  *  one in the Webapp -- under its default profile, whichever connection the window shows. `authHost`:
  *  that default is this machine's own even under a remote override for it, the one the pass mint reads. */
@@ -817,7 +817,7 @@ export const CLOUD_NOUS_SIGN_IN_SCOPE = {
   profile: 'default'
 } as const
 
-/** Sign in to Nous again for Hermes Cloud (a login the portal refuses machines to). Its success is
+/** Sign in to Nous again for TrZ-OIE Cloud (a login the portal refuses machines to). Its success is
  *  heard like every Nous sign-in's (lib/cloud-signin.ts). */
 export function startCloudNousSignIn() {
   startManualProviderOAuth('nous', CLOUD_NOUS_SIGN_IN_SCOPE)
@@ -956,7 +956,7 @@ export async function refreshOnboarding(ctx: OnboardingContext, stillWanted?: ()
         kind: 'info',
         title: 'Runtime not ready',
         message:
-          'Hermes Desktop could not verify the running backend on startup. Some features may be unavailable until the gateway is reachable.'
+          'TrZ-OIE Desktop could not verify the running backend on startup. Some features may be unavailable until the gateway is reachable.'
       })
     }
 

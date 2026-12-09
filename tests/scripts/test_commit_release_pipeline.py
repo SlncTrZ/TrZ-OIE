@@ -31,7 +31,7 @@ COMMIT = "0123456" + "a" * 33
 COMMIT_TAG = "commit.20261026T180000Z-v0.33.0"
 # What a pre-claim tree's tagless --commit Termux build stamps (build_deb.sh).
 LEGACY_DEB_VERSION = f"0.33.0+commit{COMMIT[:12]}"
-PUBLIC_BASE = "https://hermes-assets.nousresearch.com"
+PUBLIC_BASE = "https://github.com/SlncTrZ/TrZ-OIE/releases"
 
 
 def _load_render_module():
@@ -47,7 +47,7 @@ def _write_msix(path: Path, *, arch: str, version: str, identity: str, stamp: di
     manifest = (
         '<?xml version="1.0" encoding="utf-8"?>'
         '<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
-        f'<Identity Name="{identity}" Publisher="CN=Nous Research" Version="{version}" '
+        f'<Identity Name="{identity}" Publisher="CN=TrZ-OIE" Version="{version}" '
         f'ProcessorArchitecture="{arch}" />'
         '<Applications><Application Id="HermesBundled" Executable="app\\Hermes.exe" /></Applications>'
         '</Package>'
@@ -171,7 +171,7 @@ def test_legacy_commit_record_and_candidate_validation_round_trip(tmp_path):
     }
     msix = tmp_path / "HermesBundled-0.33.0-win-x64.msix"
     _write_msix(msix, arch="x64", version="0.33.0.0",
-                identity=f"NousResearch.HermesBundledCommit{COMMIT[:7]}", stamp=stamp)
+                identity=f"TrZ-OIEBundledCommit{COMMIT[:7]}", stamp=stamp)
     (tmp_path / "version-info-x64.json").write_text(json.dumps({"productVersion": "0.33.0"}), encoding="utf-8")
     out = tmp_path / "metadata-windows-x64.json"
 
@@ -181,7 +181,7 @@ def test_legacy_commit_record_and_candidate_validation_round_trip(tmp_path):
     assert row["legacyCommitBuild"] is True
     assert row["version"] == "0.33.0.0"
     assert row["executableVersion"] == "0.33.0"
-    assert row["identity"] == f"NousResearch.HermesBundledCommit{COMMIT[:7]}"
+    assert row["identity"] == f"TrZ-OIEBundledCommit{COMMIT[:7]}"
 
     # Stable or canary tags may never use legacy_commit_build.
     with pytest.raises(ValueError, match="Legacy commit build"):
@@ -201,7 +201,7 @@ def test_legacy_commit_record_and_candidate_validation_round_trip(tmp_path):
             },
             {
                 "platform": "macos", "arch": "arm64", "tag": COMMIT_TAG, "commit": COMMIT,
-                "identity": f"com.nousresearch.hermes.bundled.commit.{COMMIT[:7]}",
+                "identity": f"com.slnctrz.trz-oie.bundled.commit.{COMMIT[:7]}",
                 "teamId": "ABCDE12345", "version": "0.33.0", "legacyCommitBuild": True,
                 "artifact": {
                     "url": f"{PUBLIC_BASE}/releases/tag/{COMMIT_TAG}/HermesBundled-0.33.0-mac-arm64.zip",
@@ -251,10 +251,10 @@ def test_commit_claim_page_lists_all_downloadable_assets_commit_link_and_bundle_
     ]
     bundle_env = {"HERMES_PREVIEW_FULL_CONNECTORS": "1", "HERMES_HOME": None}
     page = render.render_page(
-        COMMIT_TAG, {}, PUBLIC_BASE, repo="NousResearch/hermes-agent",
+        COMMIT_TAG, {}, PUBLIC_BASE, repo="SlncTrZ/TrZ-OIE",
         commit=COMMIT, bundle_env=bundle_env, commit_files=files,
     )
-    assert f'href="https://github.com/NousResearch/hermes-agent/commit/{COMMIT}"' in page
+    assert f'href="https://github.com/SlncTrZ/TrZ-OIE/commit/{COMMIT}"' in page
     assert "Bundle environment" in page and "HERMES_PREVIEW_FULL_CONNECTORS" in page and "Unset" in page
     for expected in (".msixbundle", "-win-x64.msix", "-win-arm64.msix",
                      "-mac-arm64.dmg", "-mac-arm64.zip", ".deb"):

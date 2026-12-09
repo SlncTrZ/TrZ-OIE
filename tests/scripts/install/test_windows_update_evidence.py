@@ -16,7 +16,7 @@ import pytest
 
 pytestmark = pytest.mark.platforms("windows")
 COLLECTOR = Path(__file__).resolve().parents[3] / "tests" / "install" / "e2e-assets" / "windows-update-evidence.ps1"
-IDENTITY = "NousResearch.Hermes.EvidenceTest"
+IDENTITY = "TrZ-OIE.EvidenceTest"
 LOGS = ("AppxPackaging_Operational", "AppXDeploymentServer_Operational",
         "AppXDeployment_Operational", "AppModel-Runtime_Admin")
 
@@ -163,13 +163,13 @@ def test_keeps_app_installer_diagnostics_written_since_the_leg_began(tmp_path):
 
 
 def test_saves_matching_process_snapshot_with_full_identity(tmp_path):
-    old_loc = r"C:\Program Files\WindowsApps\NousResearch.Hermes.EvidenceTest_0.22.0.0_x64"
+    old_loc = r"C:\Program Files\WindowsApps\TrZ-OIE.EvidenceTest_0.22.0.0_x64"
     fakes = FAKE_HOST + rf"""
 function Get-CimInstance {{ [CmdletBinding()] param([string]$ClassName)
     if ($ClassName -eq 'Win32_Process') {{
         @(
             [pscustomobject]@{{ ProcessId = 101; ParentProcessId = 50; Name = 'python.exe'; CreationDate = $at; ExecutablePath = '{old_loc}\app\resources\agent-payload\tools\python\python.exe'; CommandLine = 'python.exe -m hermes_cli.main gateway run' }}
-            [pscustomobject]@{{ ProcessId = 202; ParentProcessId = 1; Name = 'Hermes Agent.exe'; CreationDate = $at.AddMinutes(4); ExecutablePath = 'C:\Program Files\WindowsApps\{IDENTITY}\app\Hermes Agent.exe'; CommandLine = '"Hermes Agent.exe"' }}
+            [pscustomobject]@{{ ProcessId = 202; ParentProcessId = 1; Name = 'TrZ-OIE.exe'; CreationDate = $at.AddMinutes(4); ExecutablePath = 'C:\Program Files\WindowsApps\{IDENTITY}\app\TrZ-OIE.exe'; CommandLine = '"TrZ-OIE.exe"' }}
             [pscustomobject]@{{ ProcessId = 303; ParentProcessId = 1; Name = 'notepad.exe'; CreationDate = $at; ExecutablePath = 'C:\Windows\System32\notepad.exe'; CommandLine = 'notepad.exe notes.txt' }}
         )
     }}

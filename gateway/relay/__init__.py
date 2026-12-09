@@ -98,7 +98,7 @@ def _launch_profile_scope():
     """The launch profile's runtime scope once the gateway multiplexes, ``nullcontext`` before.
 
     Self-provision runs at startup, before any turn binds a profile, and under multiplexing the
-    Nous Portal and inference routing overrides only resolve inside a profile scope. The scope is
+    portal and inference routing overrides only resolve inside a profile scope. The scope is
     built from the profile's files like a turn's (``gateway.run._profile_runtime_scope``), not via
     ``launch_profile_scope_if_multiplexed``, whose first entry freezes the launch env snapshot
     before startup has written ``GATEWAY_RELAY_*`` into ``os.environ``.
@@ -280,10 +280,10 @@ def relay_display_name() -> Optional[str]:
         except Exception:
             value = ""
         # The stock brand is identical on every default install: forwarding it would
-        # prefix every reply "**Hermes Agent:**" and shadow the connector's
+        # prefix every reply "**TrZ-OIE:**" and shadow the connector's
         # linked-owner fallback, which actually disambiguates. Only a customized
         # name is forwarded.
-        if value == "Hermes Agent":
+        if value == "TrZ-OIE":
             value = ""
     # Mirror the connector's ingest sanitization (trim + 64-char cap).
     return value[:64] or None
@@ -473,7 +473,7 @@ def _resolve_relay_identity_token() -> str:
           ``$DOMINO_API_PROXY/access-token``): a plain GET whose body IS the token,
           raw JWT or a JSON envelope with ``access_token``. Possession of the
           (typically loopback) endpoint is the credential.
-      2.  Nous Portal (default): ``resolve_nous_access_token()``.
+      2.  portal (default): ``resolve_nous_access_token()``.
 
     Raises on failure; callers decide whether that's fatal (enroll CLI) or a graceful
     boot no-op (self-provision).

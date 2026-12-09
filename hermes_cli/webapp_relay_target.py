@@ -39,7 +39,7 @@ class Unreachable(LookupError):
 
 
 class Asleep(Unreachable):
-    """A background request to a sleeping Hermes Cloud machine: not sent, so it is not woken."""
+    """A background request to a sleeping TrZ-OIE Cloud machine: not sent, so it is not woken."""
 
 
 class SignInRequired(Unreachable):

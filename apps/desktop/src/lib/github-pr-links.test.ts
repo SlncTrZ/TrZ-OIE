@@ -26,48 +26,48 @@ const PREVIEW = {
   isPrivate: false,
   merged: true,
   number: 164443,
-  owner: 'NousResearch',
+  owner: 'SlncTrZ/TrZ-OIE',
   repo: 'hermes-agent',
   state: 'merged',
   title: 'fix(serve): ensure profile gateway on relayed cron Run now',
   updatedAt: '2026-12-05T08:00:44Z',
-  url: 'https://github.com/NousResearch/hermes-agent/pull/164443'
+  url: 'https://github.com/SlncTrZ/TrZ-OIE/pull/164443'
 }
 
 describe('parseGithubPrUrl', () => {
   it.each([
-    ['https://github.com/NousResearch/hermes-agent/pull/164443', '', ''],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443/', '', ''],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443/files', 'files', ''],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443/commits', 'commits', ''],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443/checks', 'checks', ''],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443#discussion_r4809715896', '', 'discussion_r4809715896'],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443#pullrequestreview-123', '', 'pullrequestreview-123'],
-    ['https://github.com/NousResearch/hermes-agent/pull/164443/files#issuecomment-9', 'files', 'issuecomment-9'],
-    ['https://www.github.com/NousResearch/hermes-agent/pull/164443?w=1', '', '']
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443', '', ''],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443/', '', ''],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443/files', 'files', ''],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443/commits', 'commits', ''],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443/checks', 'checks', ''],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443#discussion_r4809715896', '', 'discussion_r4809715896'],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443#pullrequestreview-123', '', 'pullrequestreview-123'],
+    ['https://github.com/SlncTrZ/TrZ-OIE/pull/164443/files#issuecomment-9', 'files', 'issuecomment-9'],
+    ['https://www.github.com/SlncTrZ/TrZ-OIE/pull/164443?w=1', '', '']
   ])('parses %s', (href, subpath, fragment) => {
     expect(parseGithubPrUrl(href)).toEqual({
       fragment,
       number: 164443,
-      owner: 'NousResearch',
+      owner: 'SlncTrZ/TrZ-OIE',
       repo: 'hermes-agent',
       subpath
     })
   })
 
   it.each([
-    'https://github.com/NousResearch/hermes-agent/issues/1',
-    'https://github.com/NousResearch/hermes-agent/pulls',
-    'https://github.com/NousResearch/hermes-agent/pull/0',
-    'https://github.com/NousResearch/hermes-agent/pull/012',
-    'https://github.com/NousResearch/hermes-agent/pull/abc',
+    'https://github.com/SlncTrZ/TrZ-OIE/issues/1',
+    'https://github.com/SlncTrZ/TrZ-OIE/pulls',
+    'https://github.com/SlncTrZ/TrZ-OIE/pull/0',
+    'https://github.com/SlncTrZ/TrZ-OIE/pull/012',
+    'https://github.com/SlncTrZ/TrZ-OIE/pull/abc',
     'https://github.com/-bad/hermes-agent/pull/1',
-    'https://gist.github.com/NousResearch/hermes-agent/pull/1',
-    'https://github.com.evil.example/NousResearch/hermes-agent/pull/1',
-    'https://user:pw@github.com/NousResearch/hermes-agent/pull/1',
-    'https://github.com:8443/NousResearch/hermes-agent/pull/1',
-    'ftp://github.com/NousResearch/hermes-agent/pull/1',
-    'github.com/NousResearch/hermes-agent/pull/1',
+    'https://gist.github.com/SlncTrZ/TrZ-OIE/pull/1',
+    'https://github.com.evil.example/SlncTrZ/TrZ-OIE/pull/1',
+    'https://user:pw@github.com/SlncTrZ/TrZ-OIE/pull/1',
+    'https://github.com:8443/SlncTrZ/TrZ-OIE/pull/1',
+    'ftp://github.com/SlncTrZ/TrZ-OIE/pull/1',
+    'github.com/SlncTrZ/TrZ-OIE/pull/1',
     '',
     null
   ])('rejects %s', href => {
@@ -76,12 +76,12 @@ describe('parseGithubPrUrl', () => {
 })
 
 describe('isRestatedPrLabel', () => {
-  const ref = parseGithubPrUrl('https://github.com/NousResearch/hermes-agent/pull/164443')!
+  const ref = parseGithubPrUrl('https://github.com/SlncTrZ/TrZ-OIE/pull/164443')!
 
   it.each([
     '',
-    'https://github.com/NousResearch/hermes-agent/pull/164443',
-    'github.com/NousResearch/hermes-agent/pull/164443/files',
+    'https://github.com/SlncTrZ/TrZ-OIE/pull/164443',
+    'github.com/SlncTrZ/TrZ-OIE/pull/164443/files',
     '#164443',
     'PR #164443',
     'pr#164443'
@@ -94,7 +94,7 @@ describe('isRestatedPrLabel', () => {
     'discussion_r4809715896',
     'my fix',
     'other/repo#164443',
-    'NousResearch/hermes-agent#164443',
+    'SlncTrZ/TrZ-OIE#164443',
     'nousresearch/Hermes-Agent#164443',
     '#12',
     'PR #1644430'
@@ -111,7 +111,7 @@ describe('isRestatedPrLabel', () => {
 })
 
 describe('loadGithubPrPreview', () => {
-  const ref = { number: 164443, owner: 'NousResearch', repo: 'hermes-agent' }
+  const ref = { number: 164443, owner: 'SlncTrZ/TrZ-OIE', repo: 'hermes-agent' }
   let api: Mock
 
   beforeEach(() => {

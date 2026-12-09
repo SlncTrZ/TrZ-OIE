@@ -1,6 +1,6 @@
 """Regression tests for the ``auto`` → main-model-first policy.
 
-Prior to this change, aggregator users (OpenRouter / Nous Portal) had aux
+Prior to this change, aggregator users (OpenRouter / portal) had aux
 tasks routed through a cheap provider-side default (Gemini Flash) while
 non-aggregator users got their main model.  This made behavior inconsistent
 and surprising — users picked Claude but got Gemini Flash summaries.
@@ -274,7 +274,7 @@ class TestResolveVisionMainFirst:
         """
         nous_client = MagicMock()
         nous_client.api_key = "jwt-test"
-        nous_client.base_url = "https://inference-api.nousresearch.com/v1"
+        nous_client.base_url = ""
 
         def fake_try_nous(vision=False):
             seen["vision"] = vision

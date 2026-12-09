@@ -1,5 +1,5 @@
 /**
- * Gateway-saved Hermes Cloud rows through the production coordinator wiring: the bearer
+ * Gateway-saved TrZ-OIE Cloud rows through the production coordinator wiring: the bearer
  * comes from the local gateway's token route only for a machine that account's listing
  * names at the row's URL, is re-minted before expiry and once on a 401; the roster never
  * enumerates a sleeping or stopped machine; without a local gateway the desktop sign-in
@@ -365,7 +365,7 @@ test('the roster defers when the gateway listing is errored or stale after a fai
 
   // Gateway reports a failed portal re-list while keeping the previous awake machines.
   h.listing.state = 'error'
-  h.listing.error = 'Nous Portal answered 502.'
+  h.listing.error = 'portal answered 502.'
   h.clock.ms += 60_000
   await expect(h.machines.shouldDeferRoster(row)).resolves.toBe(true)
   await expect(h.machines.confirmedMachineId(URL_A)).resolves.toBe('m1')

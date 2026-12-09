@@ -3,11 +3,11 @@ label: Signal
 kind: platform
 version: 1.0.0
 description: >
-  Signal gateway adapter for Hermes Agent via a signal-cli daemon in HTTP
+  Signal gateway adapter for TrZ-OIE via a signal-cli daemon in HTTP
   mode (SSE inbound, JSON-RPC 2.0 outbound). Supports DMs, allowlisted
   groups, attachments, reactions and home-channel cron delivery. Phone
   numbers are treated as PII in logs.
-author: NousResearch
+author: TrZ-OIE
 # ``requires_env`` / ``optional_env`` entries are surfaced in the ``hermes config`` UI via the
 # platform-plugin env var injector in ``hermes_cli/config.py``.
 requires_env:

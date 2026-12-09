@@ -1,6 +1,6 @@
 """``hermes import --keep-host``: restore a backup over an agent whose host set part of it up.
 
-A Hermes Cloud agent is provisioned by its platform: it is signed in to Nous Portal, its model and
+A TrZ-OIE Cloud agent is provisioned by its platform: it is signed in to portal, its model and
 tools route through Nous, its dashboard is gated by the portal's OAuth client, and its scheduler is
 tuned for the container. Replacing that agent with someone's local backup must bring over
 everything that makes the agent theirs (memory, persona, skills, conversations, jobs, settings, and
@@ -14,7 +14,7 @@ included), under the same ``exclusive_maintenance`` reservation, so nothing here
   destination's value (or stay absent); every other key comes from the archive. Written with the
   comment-preserving config writer onto the archive's own document.
 * The root home's ``.env``: names :func:`host_env_key` matches keep the destination's line.
-* ``auth.json`` at the root and at each ``profiles/<name>/``: the destination's Nous Portal rows
+* ``auth.json`` at the root and at each ``profiles/<name>/``: the destination's portal rows
   (``providers.nous``, the ``nous`` pool rows, ``active_provider`` when either side used ``nous``);
   every other provider comes from the archive. Merged under the auth-store lock against the live
   store, so a token refresh racing the restore is never rolled back.
@@ -33,7 +33,7 @@ included), under the same ``exclusive_maintenance`` reservation, so nothing here
   state), ``install_id`` and lock files.
 * Replace, not merge: in the root home and in every profile the archive carries, a file the archive
   lacks is removed (except the root's ``workspace/``, ``home/`` and non-Hermes dot-entries: HOME's,
-  on Hermes Cloud), and the root's ``config.yaml``/``.env``/``auth.json`` keep only their host-owned
+  on TrZ-OIE Cloud), and the root's ``config.yaml``/``.env``/``auth.json`` keep only their host-owned
   part. Kept: databases (restored page by page, never unlinked under a live reader), logs and the
   host's runtime records. A profile only the destination has is left exactly as it is, except on
   an undo: the undo point lists the profiles the agent had, and one the transfer brought is removed.
@@ -45,7 +45,7 @@ finish leaves a marker naming its undo point, and the next keep-host import (a r
 instead of backing up a half-restored agent. ``hermes import <undo point> --force --keep-host`` puts
 the agent back.
 
-In an s6 container (the image Hermes Cloud runs) the gateway owns the profile, and ``hermes import``
+In an s6 container (the image TrZ-OIE Cloud runs) the gateway owns the profile, and ``hermes import``
 refuses ``state.db`` while it does. :func:`gateway_paused` asks the gateway to drain and exit through
 its control socket (the ``pause-for-update`` verb ``hermes update`` uses) with its s6 slot marked
 run-once so the supervisor does not bring it back mid-restore, then starts the slot again.
@@ -69,7 +69,7 @@ from hermes_cli.home_data_layout import HOME_ENV_FILES
 
 logger = logging.getLogger(__name__)
 
-# Top-level config.yaml sections the hosting platform provisions. Hermes Cloud seeds the model and
+# Top-level config.yaml sections the hosting platform provisions. TrZ-OIE Cloud seeds the model and
 # provider (Nous), the Nous tool gateway routing (web/image_gen/video_gen/tts/stt), the dashboard's
 # portal OAuth client (``dashboard.oauth``) and Web Access listener, and the container's scheduler and
 # session caps. Keep this ONE list: the import, its docs and the Desktop confirmation name this set.
@@ -100,7 +100,7 @@ _RUNTIME_FILES = frozenset({("cron", "ticker_last_success"), ("cron", "ticker_he
 # other processes hold, never restored or removed.
 _CONTENT_TREES = frozenset({"skills", "plugins"})
 _ROOT_HOST_FILES = frozenset({("config.yaml",), (".env",), ("auth.json",)})
-# Hermes Cloud runs with HOME set to the Hermes home, so the agent's workspace and the container's
+# TrZ-OIE Cloud runs with HOME set to the Hermes home, so the agent's workspace and the container's
 # dotfiles (.ssh, .gitconfig, .config) sit in the root home, and no backup from another machine
 # carries them. A replace never removes these root entries; the archive's own copies still land.
 # Hermes' own root dot-files (credentials, CLI history) are agent files and are replaced as usual.
@@ -177,7 +177,7 @@ def merge_config(archive_cfg: dict[str, Any], host_cfg: dict[str, Any]) -> dict[
 
 
 def merge_auth(archive_store: dict[str, Any], host_store: dict[str, Any]) -> dict[str, Any]:
-    """The archive's auth store with the destination's Nous Portal sign-in in place of its own."""
+    """The archive's auth store with the destination's portal sign-in in place of its own."""
     merged = copy.deepcopy(archive_store)
     for section in ("providers", "credential_pool"):
         raw_ours = host_store.get(section)
@@ -308,7 +308,7 @@ def kept_summary(root: Path) -> list[str]:
     signed_in = _NOUS in (store.get("providers") or {})
     return [f"  config.yaml: {', '.join(k for k in HOST_CONFIG_KEYS if k in cfg) or '(none set here)'}",
             f"  .env: {', '.join(names) or '(none set here)'}",
-            f"  auth.json: {'its Nous Portal sign-in' if signed_in else '(not signed in to Nous Portal)'}"]
+            f"  auth.json: {'its portal sign-in' if signed_in else '(not signed in to portal)'}"]
 
 
 def create_undo_point(root: Path, external_members: tuple[str, ...] = ()) -> Optional[Path]:

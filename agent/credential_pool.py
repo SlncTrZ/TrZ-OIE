@@ -1343,7 +1343,7 @@ class CredentialPool(CredentialPoolSelectionMixin, CredentialPoolAdminMixin, Cre
 
         Another process refreshing via ``resolve_nous_runtime_credentials``
         writes fresh tokens under ``_auth_store_lock``; adopting them avoids a
-        "refresh token reuse" revocation on the Nous Portal.
+        "refresh token reuse" revocation on the portal.
         """
         if self.provider != "nous" or entry.source != "device_code":
             return entry

@@ -1,4 +1,4 @@
-"""Hermes CLI - Unified command-line interface for Hermes Agent."""
+"""TrZ-OIE CLI - Unified command-line interface for TrZ-OIE."""
 
 import sys
 

@@ -1,10 +1,10 @@
-"""Hermes Cloud machines held by this gateway: this install's Nous login, its machine listing, the
+"""TrZ-OIE Cloud machines held by this gateway: this install's Nous login, its machine listing, the
 auto-saved connection rows, and the machine passes the Webapp relay dials Cloud rows with.
 
 Native Desktop and the Webapp render the same Machines view over the ``/api/cloud/*`` routes
 (``hermes_cli/web_routers/cloud.py``); the gateway is the only writer of auto-saved Cloud rows.
 
-- ``portal``: Nous Portal's agent API for one bearer (list, start, the RFC 8693
+- ``portal``: portal's agent API for one bearer (list, start, the RFC 8693
   machine-pass exchange) and :class:`CloudAgentsError`.
 - ``accounts``: the install account (this install's Nous login) and the per-profile record of
   which account each profile's install login was last.

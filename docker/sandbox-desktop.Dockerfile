@@ -5,9 +5,9 @@
 # Bot Screen, computer_use and the browser can live INSIDE the sandbox instead of
 # on the gateway host. No Hermes runtime in here; the gateway shells in.
 #
-#   docker build -f docker/sandbox-desktop.Dockerfile -t nousresearch/hermes-sandbox:desktop .
+#   docker build -f docker/sandbox-desktop.Dockerfile -t slnctrz/trz-oie-sandbox:desktop .
 #
-# Published as nousresearch/hermes-sandbox:desktop by .github/workflows/sandbox-image.yml
+# Published as slnctrz/trz-oie-sandbox:desktop by .github/workflows/sandbox-image.yml
 # after each stable release, weekly, and on manual dispatch: it carries no Hermes code, so it
 # does not track main, but the weekly rebuild picks up base-image and apt security fixes.
 # The tag lives in the ARG so CI and a local build read one place; hadolint cannot

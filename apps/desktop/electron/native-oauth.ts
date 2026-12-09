@@ -11,7 +11,7 @@
  * safeStorage keychain writes) and calls these helpers for the pure logic.
  *
  * Why the gateway brokers the flow (not a direct desktop→IDP client): the
- * upstream IDP (Nous Portal) issues a per-gateway-instance client_id and only
+ * upstream IDP (portal) issues a per-gateway-instance client_id and only
  * accepts a redirect_uri on the gateway's own origin, so a desktop loopback
  * redirect can't be a direct Portal client. Instead the gateway exposes
  * /auth/native/{authorize,token,refresh}: it is the authorization server to
@@ -158,7 +158,7 @@ export function nativeRefreshUrl(baseUrl: string): string {
  * The user backed out of a loopback sign-in: pressed Deny on the
  * authorization server's page (RFC 6749 §4.1.2.1 `error=access_denied`) or
  * cancelled the pending flow from the app. A clean cancel, not a failure —
- * both the Hermes Cloud login and the gateway `oauth-login` IPC report
+ * both the TrZ-OIE Cloud login and the gateway `oauth-login` IPC report
  * "not signed in" without an error toast.
  */
 export class NativeLoginCancelledError extends Error {

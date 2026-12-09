@@ -104,7 +104,7 @@ test('resolveLoginStrategy returns embedded for all-password even without native
 
 test('resolveLoginStrategy returns native for native_pkce gateway with non-password provider', () => {
   const statusBody = { auth_required: true, auth_flows: ['cookie', 'native_pkce'] }
-  const providers = [{ name: 'nous', displayName: 'Nous Research', supportsPassword: false }]
+  const providers = [{ name: 'nous', displayName: 'TrZ-OIE', supportsPassword: false }]
 
   assert.equal(resolveLoginStrategy(statusBody, { providers }), 'native')
 })
@@ -236,7 +236,7 @@ test('parseTokenResponse maps a well-formed body', () => {
 
 test('parseTokenResponse never lets a gateway claim a desktop-reserved provider marker', () => {
   // A remote gateway is untrusted: `hermes-cloud-agent` would route its token
-  // set into the Hermes Cloud re-exchange, `hermes-desktop` is the portal
+  // set into the TrZ-OIE Cloud re-exchange, `hermes-desktop` is the portal
   // session's marker. Neither may be minted by a gateway response.
   for (const provider of ['hermes-cloud-agent', 'hermes-desktop']) {
     const t = parseTokenResponse({ access_token: 'AT', provider, user_id: 'victim-agent' })

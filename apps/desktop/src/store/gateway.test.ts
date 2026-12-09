@@ -541,7 +541,7 @@ describe('one saved connection, several profile scopes (ws-ticket mint rate)', (
   })
 })
 
-describe('a sleeping Hermes Cloud machine', () => {
+describe('a sleeping TrZ-OIE Cloud machine', () => {
   it('is never opened by a background open (hover prewarm, redial), only by the user', async () => {
     const { $connectionsRegistry } = await import('@/store/connection-registry-state')
     const { $fleetRoster } = await import('@/store/fleet-roster')

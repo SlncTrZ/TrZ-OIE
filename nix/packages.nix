@@ -1,4 +1,4 @@
-# nix/packages.nix — Hermes Agent package built with uv2nix
+# nix/packages.nix — TrZ-OIE package built with uv2nix
 { inputs, ... }:
 {
   perSystem =

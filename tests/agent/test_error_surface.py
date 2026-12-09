@@ -57,7 +57,7 @@ def test_auth_surface_names_oauth_vs_api_key_recovery():
     carries the kind + display label so the client never guesses from the slug."""
     oauth = build_error_surface_from_result(_failed_result("auth"), provider="nous")
     assert oauth["auth_kind"] == "oauth"
-    assert oauth["provider_label"] == "Nous Portal"
+    assert oauth["provider_label"] == "portal"
 
     key = build_error_surface_from_result(_failed_result("auth"), provider="openrouter")
     assert key["auth_kind"] == "api_key"
@@ -246,7 +246,7 @@ def test_exception_auth_status_routes_to_auth_layer():
 def test_exception_auth_error_marks_provider_and_auth_kind():
     from hermes_cli.auth import AuthError
 
-    direct = AuthError("Hermes is not logged into Nous Portal.", provider="nous",
+    direct = AuthError("Hermes is not logged into portal.", provider="nous",
                        code="nous_auth_missing", relogin_required=True)
     surface = build_error_surface_from_exception(direct, model="google/gemini-4-neon")
     assert surface == {
@@ -255,7 +255,7 @@ def test_exception_auth_error_marks_provider_and_auth_kind():
         "retryable": False,
         "provider": "nous",
         "model": "google/gemini-4-neon",
-        "provider_label": "Nous Portal",
+        "provider_label": "portal",
         "auth_kind": "oauth",
     }
 
@@ -387,7 +387,7 @@ def test_exception_rate_limited_and_transient_auth_errors_do_not_blame_credentia
     assert "resets_at" not in codex_surface
 
     outage = AuthError(
-        "Nous Portal is temporarily unavailable.",
+        "portal is temporarily unavailable.",
         provider="nous",
         code="temporarily_unavailable",
         retryable=True,
@@ -399,7 +399,7 @@ def test_exception_rate_limited_and_transient_auth_errors_do_not_blame_credentia
     assert outage_surface["provider"] == "nous" and "auth_kind" not in outage_surface
 
     edge_challenge = AuthError(
-        "Nous Portal's edge firewall challenged the token refresh (HTTP 429, x-vercel-mitigated=challenge).",
+        "portal's edge firewall challenged the token refresh (HTTP 429, x-vercel-mitigated=challenge).",
         provider="nous",
         code="upstream_blocked",
         retryable=True,
@@ -424,7 +424,7 @@ def test_exception_rate_limited_and_transient_auth_errors_do_not_blame_credentia
     with pytest.raises(AuthError) as exc_info:
         _refresh_access_token(
             client=_RateLimitedRefreshClient(),
-            portal_base_url="https://portal.nousresearch.com",
+            portal_base_url="",
             client_id="hermes-cli",
             refresh_token="refresh-still-valid",
         )

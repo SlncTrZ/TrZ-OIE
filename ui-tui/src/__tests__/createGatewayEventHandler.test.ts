@@ -332,7 +332,7 @@ describe('createGatewayEventHandler', () => {
           message: 'out of credits',
           model: 'm',
           provider: 'nous',
-          provider_label: 'Nous Portal'
+          provider_label: 'portal'
         },
         text: 'Billing or credits exhausted: ...'
       },

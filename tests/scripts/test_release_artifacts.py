@@ -78,10 +78,10 @@ def test_windows_executable_version_is_read_from_msix_not_clobbered_unpacked_dir
     package = root / 'HermesBundled-0.23.3_canary.20261120T173138Z-win-x64.msix'
     manifest = (
         '<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
-        '<Identity Name="NousResearch.HermesBundledCanary" Publisher="CN=Test" '
+        '<Identity Name="TrZ-OIEBundledCanary" Publisher="CN=Test" '
         'Version="26.1120.17.3138" ProcessorArchitecture="x64"/>'
         '<Applications><Application Id="HermesBundledCanary" '
-        'Executable="app\\Hermes Agent Canary.exe"/></Applications></Package>'
+        'Executable="app\\TrZ-OIE Canary.exe"/></Applications></Package>'
     )
     stamp = {
         'tag': tag, 'commit': commit, 'baseVersion': '0.23.3+canary.20261120T173138Z',
@@ -90,19 +90,19 @@ def test_windows_executable_version_is_read_from_msix_not_clobbered_unpacked_dir
     with zipfile.ZipFile(package, 'w') as archive:
         archive.writestr('AppxManifest.xml', manifest)
         archive.writestr('app/resources/install-stamp.json', json.dumps(stamp))
-        archive.writestr('app/Hermes Agent Canary.exe', b'bundled-canary-exe-bytes')
+        archive.writestr('app/TrZ-OIE Canary.exe', b'bundled-canary-exe-bytes')
 
     # Simulate the subsequent --variant store build overwriting win-unpacked/.
     unpacked = root / 'win-unpacked'
     unpacked.mkdir()
-    (unpacked / 'Hermes Agent Canary.exe').write_bytes(b'store-overwrite-exe-bytes')
+    (unpacked / 'TrZ-OIE Canary.exe').write_bytes(b'store-overwrite-exe-bytes')
 
     probed_paths = []
 
     def probe(executable: Path) -> str:
         probed_paths.append(executable)
         assert not executable.is_relative_to(root), f'must not read mutable {executable}'
-        assert executable.name == 'Hermes Agent Canary.exe'
+        assert executable.name == 'TrZ-OIE Canary.exe'
         data = executable.read_bytes()
         return '26.1120.17.3138' if data == b'bundled-canary-exe-bytes' else '2026.7769.1898.0'
 
@@ -128,7 +128,7 @@ def test_windows_executable_version_is_read_from_msix_not_clobbered_unpacked_dir
     with zipfile.ZipFile(plus_pkg, 'w') as archive:
         archive.writestr('AppxManifest.xml', manifest)
         archive.writestr('app/resources/install-stamp.json', json.dumps(stamp))
-        archive.writestr('app/Hermes Agent Canary.exe', b'bundled-canary-exe-bytes')
+        archive.writestr('app/TrZ-OIE Canary.exe', b'bundled-canary-exe-bytes')
     with pytest.raises(ValueError, match='filename differs from release tag'):
         record('windows', 'x64', plus_root, tag, commit, plus_root / 'meta.json', executable_version_probe=probe)
 
@@ -145,10 +145,10 @@ def test_commit_claim_windows_record_accepts_underscore_and_legacy_plus_filename
     package = root / filename
     manifest = (
         '<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
-        '<Identity Name="NousResearch.HermesBundledCommitbbbbbbb" Publisher="CN=Test" '
+        '<Identity Name="TrZ-OIEBundledCommitbbbbbbb" Publisher="CN=Test" '
         'Version="26.1120.17.3138" ProcessorArchitecture="x64"/>'
         '<Applications><Application Id="HermesBundledCommitbbbbbbb" '
-        'Executable="app\\Hermes Agent.exe"/></Applications></Package>'
+        'Executable="app\\TrZ-OIE.exe"/></Applications></Package>'
     )
     stamp = {
         'tag': tag, 'commit': commit, 'baseVersion': '0.23.3+commit.20261120T173138Z',
@@ -157,7 +157,7 @@ def test_commit_claim_windows_record_accepts_underscore_and_legacy_plus_filename
     with zipfile.ZipFile(package, 'w') as archive:
         archive.writestr('AppxManifest.xml', manifest)
         archive.writestr('app/resources/install-stamp.json', json.dumps(stamp))
-        archive.writestr('app/Hermes Agent.exe', b'commit-exe-bytes')
+        archive.writestr('app/TrZ-OIE.exe', b'commit-exe-bytes')
     out = root / 'metadata-windows-x64.json'
     record('windows', 'x64', root, tag, commit, out, executable_version_probe=lambda _p: '26.1120.17.3138')
     metadata = json.loads(out.read_text(encoding='utf-8-sig'))
@@ -166,17 +166,17 @@ def test_commit_claim_windows_record_accepts_underscore_and_legacy_plus_filename
 
 def test_windows_executable_is_found_under_its_percent_encoded_msix_part_name(tmp_path):
     """MakeAppx stores part names percent-encoded: the published rc.3-v0.22.0 x64 MSIX
-    declares Executable="app\\Hermes Agent.exe" and holds it as app/Hermes%20Agent.exe."""
+    declares Executable="app\\TrZ-OIE.exe" and holds it as app/Hermes%20Agent.exe."""
     tag, commit = 'v0.23.3', 'a' * 40
     root = tmp_path / 'release'
     root.mkdir()
     package = root / 'HermesBundled-0.23.3-win-x64.msix'
     manifest = (
         '<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10">'
-        '<Identity Name="NousResearch.HermesBundled" Publisher="CN=Test" '
+        '<Identity Name="TrZ-OIEBundled" Publisher="CN=Test" '
         'Version="2026.7769.1898.0" ProcessorArchitecture="x64"/>'
         '<Applications><Application Id="HermesBundled" '
-        'Executable="app\\Hermes Agent.exe"/></Applications></Package>'
+        'Executable="app\\TrZ-OIE.exe"/></Applications></Package>'
     )
     with zipfile.ZipFile(package, 'w') as archive:
         archive.writestr('AppxManifest.xml', manifest)

@@ -5,7 +5,7 @@ The HTTP leg is the one Desktop runs first: ``GET <url>/api/status`` with the cr
 saves (``X-Hermes-Session-Token`` for a token-mode remote, ``Authorization: Bearer`` for an
 oauth-mode sign-in in ``gateway-connection-tokens.json``) plus its extra headers. ``local`` is the
 serving gateway itself. SSH entries use the shared reach module's managed tunnel and its
-session token, then run the same authenticated HTTP probe; so does a Hermes Cloud machine row (any
+session token, then run the same authenticated HTTP probe; so does a TrZ-OIE Cloud machine row (any
 row with the machine link): the relay's machine pass, refused while the machine sleeps.
 """
 

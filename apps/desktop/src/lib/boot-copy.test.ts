@@ -46,21 +46,21 @@ describe('boot copy by host', () => {
   })
 
   it('keeps the shipped Desktop wording in native Electron', () => {
-    expect(bootStepCopy('startingHermesDesktop')).toBe('Starting Hermes Desktop…')
+    expect(bootStepCopy('startingHermesDesktop')).toBe('Starting TrZ-OIE Desktop…')
     expect(bootStepCopy('startingDesktopConnection')).toBe('Starting desktop connection')
-    expect(bootReadyCopy()).toBe('Hermes Desktop is ready')
+    expect(bootReadyCopy()).toBe('TrZ-OIE Desktop is ready')
   })
 
   it('keeps the Desktop wording under the Electron preload despite a stale Webapp global', () => {
     win.hermesDesktop = {}
     win.__HERMES_UI_SURFACE__ = 'webapp'
 
-    expect(bootStepCopy('startingHermesDesktop')).toBe('Starting Hermes Desktop…')
-    expect(bootReadyCopy()).toBe('Hermes Desktop is ready')
+    expect(bootStepCopy('startingHermesDesktop')).toBe('Starting TrZ-OIE Desktop…')
+    expect(bootReadyCopy()).toBe('TrZ-OIE Desktop is ready')
   })
 
   it('follows the host marker written after module import', () => {
-    expect(bootStepCopy('startingHermesDesktop')).toBe('Starting Hermes Desktop…')
+    expect(bootStepCopy('startingHermesDesktop')).toBe('Starting TrZ-OIE Desktop…')
     document.documentElement.dataset.hermesDesktopHost = 'browser'
     expect(bootStepCopy('startingHermesDesktop')).toBe('Starting Hermes…')
   })

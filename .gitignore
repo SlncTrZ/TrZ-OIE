@@ -195,7 +195,7 @@ config/mcporter.json
 hermes_cli/tui_dist/*
 hermes_cli/scripts/
 docs/superpowers/*
-# Working directory for the Hermes Agent's session state (~/.hermes/ at runtime;
+# Working directory for the TrZ-OIE's session state (~/.hermes/ at runtime;
 # also created in-repo when an agent operates in this checkout). Plans, audit
 # logs, and per-session caches are never artifacts of the codebase.
 .hermes/
@@ -359,3 +359,12 @@ infografico/
 /pm/.lock.json.lock
 
 apps/desktop/.dist-build*
+
+# Local verification scratch dirs (fork tooling)
+_smoke_home/
+_testhome/
+*.egg-info/
+_pytest_focus.log
+
+_collect.log
+_*.log

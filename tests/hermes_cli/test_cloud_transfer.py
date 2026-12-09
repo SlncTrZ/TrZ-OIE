@@ -1,7 +1,7 @@
 """``hermes cloud transfer``: the copy to a cloud agent and the create of a new one.
 
 The copy runs against the real ``/api/ops/transfer/chunk`` route served over HTTP; the create
-against a real HTTP server standing in for Nous Portal. Only the machine-pass mint is replaced.
+against a real HTTP server standing in for portal. Only the machine-pass mint is replaced.
 """
 
 import json

@@ -1,7 +1,7 @@
-"""Hermes Cloud machines: the gateway lists the machines of this install's own Nous login, auto-saves
+"""TrZ-OIE Cloud machines: the gateway lists the machines of this install's own Nous login, auto-saves
 them into the shared gateway-connections store, and mints machine passes for relayed Cloud rows.
 
-A real HTTP server stands in for Nous Portal; the routes, the install login, the connections store
+A real HTTP server stands in for portal; the routes, the install login, the connections store
 and the relay's target resolution are the production ones, against a temp ``HERMES_HOME``.
 """
 

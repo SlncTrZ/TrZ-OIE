@@ -23,7 +23,7 @@ def fixture_catalog(monkeypatch):
 
     def entry(name, tier, repo="https://github.com/NousResearch/hermes-official-plugins", category="platform"):
         return PluginCatalogEntry(name=name, repo=repo, sha="1" * 40, description=f"{name} platform. More words.",
-                                  maintainer="Nous Research", tier=tier, category=category)
+                                  maintainer="TrZ-OIE", tier=tier, category=category)
 
     entries = [entry("chatone", "official"), entry("chattwo", "verified"), entry("labschat", "community", repo=LABS),
                entry("commchat", "community", repo="https://github.com/someone/commchat"),

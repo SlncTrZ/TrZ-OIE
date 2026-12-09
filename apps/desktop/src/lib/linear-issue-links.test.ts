@@ -25,7 +25,7 @@ const PREVIEW = {
   stateName: 'In Progress',
   stateType: 'started',
   teamKey: 'HADESK',
-  teamName: 'Hermes Desktop',
+  teamName: 'TrZ-OIE Desktop',
   title: 'Linear issue link previews',
   updatedAt: '2026-12-05T08:00:44Z',
   url: 'https://linear.app/hermes/issue/HADESK-455/linear-issue-link-previews',

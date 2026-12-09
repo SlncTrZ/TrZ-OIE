@@ -413,8 +413,8 @@ def _config_changes(target: Path, host: str | None, port: int | None) -> tuple[d
     if (managed := _managed_refusal(changes)) is not None:
         return {}, managed
     if hosted_by_nous_cloud():
-        # The Hermes Cloud Portal runs this agent and uses its dashboard: its config is not this command's.
-        return {}, ("This agent is run by Hermes Cloud, so hermes webapp does not change its config. "
+        # The TrZ-OIE Cloud Portal runs this agent and uses its dashboard: its config is not this command's.
+        return {}, ("This agent is run by TrZ-OIE Cloud, so hermes webapp does not change its config. "
                     f"Set the webapp: block in {target / 'config.yaml'} yourself if you mean to.")
     if not settings.enabled and (served := _still_served(target)) is not None:
         # Turned off on purpose while it runs: say so rather than turn it back on.
@@ -599,7 +599,7 @@ def _gated_note(host: str) -> str | None:
     if not should_require_auth(host):
         return None
     return (f"webapp.host {host} reaches beyond this machine, so the gateway serves the Webapp only behind "
-            "sign-in, and keeps it off without a sign-in provider. Register Nous Portal sign-in with "
+            "sign-in, and keeps it off without a sign-in provider. Register portal sign-in with "
             "hermes webapp register, set a password with hermes webapp password, or keep 127.0.0.1 "
             "and use an SSH tunnel.")
 

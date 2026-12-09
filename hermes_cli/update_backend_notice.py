@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 #: After the profile-qualified ``hermes`` (``hermes -p NAME``), the way the migration prints its own steps.
 PLAN_ARGS = "gateway migrate --backends --apply --dry-run"
-#: Backends Hermes Desktop owns are its own business, never offered for migration.
+#: Backends TrZ-OIE Desktop owns are its own business, never offered for migration.
 _DESKTOP_OWNED = frozenset({"desktop-ssh", "desktop-local"})
 #: Overall wall-clock budget for waiting on the post-update old-backend scan; on timeout the notice is skipped.
 _SCAN_TIMEOUT_SECONDS = 5.0
@@ -124,7 +124,7 @@ def old_backend_notice(home: Path | None = None) -> str | None:
         chats = ("Phones and browsers connected to it use a second copy "
                  "of Hermes that runs its own chats, apart from the gateway.")
     return (f"Found {noun} for this profile: {what}. {chats} Moving it to the gateway makes its "
-            "address serve the Webapp (the browser version of Hermes Desktop); the Web Dashboard's pages are "
+            "address serve the Webapp (the browser version of TrZ-OIE Desktop); the Web Dashboard's pages are "
             "not served at that address. The dry run lists what changes. To see what moving it to the gateway "
             f"would do (this changes nothing): {plan_command(home)}")
 

@@ -201,7 +201,7 @@ def test_floor_refuses_attempt_even_if_app_swallows_error(tmp_path, attempt):
 
 
 def test_desktop_that_dropped_the_chromium_sandbox_is_refused(tmp_path):
-    app = "/tmp/appimage_extracted_1/Hermes Agent"
+    app = "/tmp/appimage_extracted_1/TrZ-OIE"
     (tmp_path / "desktop.9").write_text(
         f'execve("{app}", ["{app}", "--disable-setuid-sandbox"], 0x10 /* 2 vars */) = 0\n'
         f'execve("{app}", ["{app}", "--no-sandbox"], 0x10 /* 2 vars */) = -1 ENOENT (No such file or directory)\n')

@@ -1,6 +1,6 @@
 # hermes_cli/ + cli.py — CLI, slash commands, config, skins, updater, profiles
 
-Applies on top of the root `AGENTS.md`. Long-form: `apps/docs/content/en/developer-guide/cli-internals.md`.
+Applies on top of the root `AGENTS.md`. Long-form: the CLI mixins themselves.
 
 ## CLI architecture
 
@@ -127,7 +127,7 @@ and YAML template: `apps/docs/content/en/user-guide/features/skins.md`.
 
 Transactional, `plan → snapshot → apply → restart-per-kind → verify → report`; every stage guards a
 real field failure (fleet campaign #91277), and a PR that weakens a stage answers for that class.
-The stage-by-stage contract: `apps/docs/content/en/developer-guide/cli-internals.md` § Update pipeline.
+The stage-by-stage contract: the CLI mixins themselves § Update pipeline.
 
 - Snapshots cover EVERY profile with one identical file set (never partial or tiered); they are
   file-loss recovery, `--backup` owns rollback.

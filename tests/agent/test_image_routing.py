@@ -705,7 +705,7 @@ class TestClaudeOpusImageRoutingVariants:
         with patch("agent.models_dev.fetch_models_dev", return_value={}):
             assert decide_image_input_mode(provider, model, {}) == "native"
 
-    @pytest.mark.parametrize("alias", ["nous", "nous-portal", "nousresearch"])
+    @pytest.mark.parametrize("alias", ["nous", "nous-portal"])
     def test_nous_aliases_consult_portal_catalog(self, alias):
         with patch("agent.models_dev.fetch_models_dev", return_value={}), patch(
             "hermes_cli.models_reasoning_caps.nous_model_supports_vision", return_value=True

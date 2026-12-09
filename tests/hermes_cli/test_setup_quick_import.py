@@ -37,7 +37,7 @@ def test_first_run_keeps_imported_model_unless_user_picks_another(pick_portal, n
     def answer(question, choices, default=0, description=None):
         menus.append((question, list(choices)))
         if pick_portal:
-            return next(i for i, c in enumerate(choices) if c.startswith("Sign in to Nous Portal"))
+            return next(i for i, c in enumerate(choices) if c.startswith("Sign in to portal"))
         return default
 
     with patch("hermes_cli.setup.is_interactive_stdin", return_value=True), \

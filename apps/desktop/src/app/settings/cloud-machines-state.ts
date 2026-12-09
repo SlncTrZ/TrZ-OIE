@@ -18,7 +18,7 @@ import type { CloudMachinesCopy } from './cloud-machines-copy'
 let native: null | { api: Window['hermesDesktop']['api']; bridge: CloudMachinesBridge } = null
 
 /**
- * The one Hermes Cloud machines bridge: the renderer's REST client over the attached gateway.
+ * The one TrZ-OIE Cloud machines bridge: the renderer's REST client over the attached gateway.
  * The Webapp's browser bridge builds it over the serving gateway (`cloud.machines`); native
  * Desktop builds it here over its api transport, to the local gateway only (it holds the install's
  * Nous login; `toLocalGateway`).
@@ -56,7 +56,7 @@ const FAILED_STATES: Record<string, Exclude<CloudMachinesLoad['state'], 'loading
 }
 
 /**
- * The signed-in Hermes Cloud account and its machines. The first read is the main process's
+ * The signed-in TrZ-OIE Cloud account and its machines. The first read is the main process's
  * snapshot (never the network); after that `onChanged` replaces it in place, without a spinner.
  */
 export function useCloudMachines(bridge: CloudMachinesBridge | undefined) {

@@ -1,5 +1,5 @@
 /**
- * "Update all instances" never runs `hermes update` against a Hermes Cloud
+ * "Update all instances" never runs `hermes update` against a TrZ-OIE Cloud
  * agent, however it was saved: as a Cloud connection or as a plain URL remote.
  */
 
@@ -15,7 +15,7 @@ test('a Cloud agent is platform-managed whether saved as cloud or as a URL remot
     reason: 'cloud-managed'
   })
   assert.deepEqual(
-    updateEligibility({ id: 'u', kind: 'remote', label: 'x', url: 'https://lab.agents.staging-nousresearch.com' }),
+    updateEligibility({ id: 'u', kind: 'remote', label: 'x', url: 'https://lab' }),
     { eligible: false, reason: 'cloud-managed' }
   )
   assert.equal(updateEligibility({ id: 'r', kind: 'remote', label: 'x', url: 'https://box.example.com' }).eligible, true)

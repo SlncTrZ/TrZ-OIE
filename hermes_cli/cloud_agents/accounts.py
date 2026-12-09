@@ -1,4 +1,4 @@
-"""The Nous account this gateway lists Hermes Cloud machines for: this install's own Nous login.
+"""The Nous account this gateway lists TrZ-OIE Cloud machines for: this install's own Nous login.
 
 The install account is the DEFAULT profile's model-provider sign-in (``resolve_nous_access_token()``
 under :func:`default_scope`): the Nous sign-in is global by design (one shared grant every profile
@@ -208,7 +208,7 @@ def session_for(account_id: Optional[str]) -> tuple[Account, Session]:
     given, must name it: any other account is not this gateway's (404 ``unknown_account``)."""
     install = install_session()
     if install is None:
-        raise signin_required("Sign in to Nous Portal first.")
+        raise signin_required("Sign in to portal first.")
     if account_id and install[0].id != account_id:
         raise CloudAgentsError("No such Nous account here.", 404, "unknown_account")
     return install

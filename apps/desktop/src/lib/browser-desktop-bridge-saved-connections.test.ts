@@ -106,7 +106,7 @@ function servingGateway({
   miniProfiles?: string[]
   miniServes?: string[]
   miniStalled?: boolean
-  /** Mini is a sleeping Hermes Cloud machine: the relay refuses background reads of it. */
+  /** Mini is a sleeping TrZ-OIE Cloud machine: the relay refuses background reads of it. */
   miniAsleep?: boolean
 } = {}) {
   const requests: RecordedRequest[] = []

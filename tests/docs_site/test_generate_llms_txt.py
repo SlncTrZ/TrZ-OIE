@@ -168,8 +168,8 @@ def mini_docs(tmp_path, gen, monkeypatch):
         "\n"
         "Intro paragraph.\n"
         "\n"
-        ":::tip[Fastest path: Nous Portal]\n"
-        "Use Nous Portal to get running.\n"
+        ":::tip[Fastest path: portal]\n"
+        "Use portal to get running.\n"
         ":::\n"
         "\n"
         ":::warning\n"
@@ -199,9 +199,9 @@ def test_llms_full_callouts_become_readable_labels(mini_docs):
     and the directive markers gone."""
     full = mini_docs.emit_llms_full()
 
-    assert "**Tip — Fastest path: Nous Portal**" in full
+    assert "**Tip — Fastest path: portal**" in full
     assert "**Warning**" in full
-    assert "Use Nous Portal to get running." in full
+    assert "Use portal to get running." in full
     assert "Secrets stay in `.env`." in full
     assert ":::" not in full, "renderer directive syntax leaked into llms-full.txt"
 

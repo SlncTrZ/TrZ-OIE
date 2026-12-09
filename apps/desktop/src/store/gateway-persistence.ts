@@ -32,7 +32,7 @@ function servedByPrimary(connection: DesktopRegistryConnection, primary: Primary
 
 /** The registry connections that need their own kept socket. */
 function persistentGatewayIds(registry: DesktopConnectionsRegistry | null, primary: PrimaryGatewayRoute): string[] {
-  // A synced Hermes Cloud machine is kept only once the roster found it awake: a kept socket to a
+  // A synced TrZ-OIE Cloud machine is kept only once the roster found it awake: a kept socket to a
   // sleeping one redials it every tick and wakes it. Opening it from the UI still dials it.
   return (registry?.connections ?? [])
     .filter(c => !servedByPrimary(c, primary) && !cloudMachineAsleep(c.id))

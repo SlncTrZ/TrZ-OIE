@@ -28,10 +28,15 @@ def check(name: str, ok: bool, detail: str = "") -> None:
         failures.append(name)
 
 
+_TEMP_HOME: tempfile.TemporaryDirectory[str] | None = None
+
+
 def _isolated_home() -> str:
-    home = Path(tempfile.mkdtemp(prefix="trz-oie-smoke-"))
-    os.environ["HERMES_HOME"] = str(home)
-    return str(home)
+    """Point HERMES_HOME at a scratch dir removed when this process exits."""
+    global _TEMP_HOME
+    _TEMP_HOME = tempfile.TemporaryDirectory(prefix="trz-oie-smoke-")
+    os.environ["HERMES_HOME"] = _TEMP_HOME.name
+    return _TEMP_HOME.name
 
 
 def main() -> int:
@@ -81,4 +86,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    finally:
+        if _TEMP_HOME is not None:
+            _TEMP_HOME.cleanup()

@@ -12,7 +12,33 @@ của máy phát triển) và chạy được các lệnh cơ bản.
 | Git | bất kỳ | để clone |
 | Node.js + pnpm | Node ≥ 26, pnpm 12 | **chỉ cần** cho TUI/desktop/web; CLI Python chạy không cần |
 
-## 1. Cài nhanh bằng uv (khuyến nghị để test)
+## 1. Cài bằng PM (đường chính thức, có sẵn tool pin)
+
+### Windows
+
+```powershell
+git clone --depth 1 https://github.com/SlncTrZ/TrZ-OIE.git $env:TEMP\trz-oie
+cd $env:TEMP\trz-oie
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-hermes.ps1 -RuntimeOnly
+. .\activate.ps1
+trz-oie --version
+python scripts\device_smoke.py
+```
+
+### Linux / macOS
+
+```bash
+git clone --depth 1 https://github.com/SlncTrZ/TrZ-OIE.git ~/trz-oie
+cd ~/trz-oie
+./setup-hermes.sh --runtime-only
+source ./activate
+trz-oie --version
+python scripts/device_smoke.py
+```
+
+`activate` đưa `trz-oie` (và alias `hermes`) vào shell hiện tại; `deactivate` gỡ ra.
+
+## 2. Cài nhanh bằng uv (không cần PM)
 
 ### Windows (PowerShell)
 
@@ -36,7 +62,7 @@ uv sync --frozen --no-dev
 ./.venv/bin/trz-oie doctor
 ```
 
-## 2. Cấu hình lần đầu
+## 3. Cấu hình lần đầu
 
 ```bash
 trz-oie setup        # wizard: chọn provider + API key của bạn
@@ -47,7 +73,7 @@ TrZ-OIE **không** có provider/portal mặc định của nhà cung cấp gốc
 tiên luôn hỏi API key hoặc endpoint của chính bạn (`OPENROUTER_API_KEY`,
 `OPENAI_API_KEY`, Ollama/vLLM nội bộ...).
 
-## 3. Checklist nghiệm thu
+## 4. Checklist nghiệm thu
 
 | # | Lệnh | Kỳ vọng |
 | --- | --- | --- |
@@ -75,7 +101,7 @@ python scripts/audit_brand_residue.py
 # OK: no unexpected Nous Research branding or credentials
 ```
 
-## 4. Docker (tuỳ chọn)
+## 5. Docker (tuỳ chọn)
 
 Máy test cần Docker Engine + compose plugin:
 
@@ -87,7 +113,7 @@ docker compose logs -f gateway
 Compose build từ chính mã nguồn (`build: .`), không kéo image đã publish — nên
 máy test không cần registry riêng.
 
-## 5. Dữ liệu & gỡ cài đặt
+## 6. Dữ liệu & gỡ cài đặt
 
 - Dữ liệu người dùng: `~/.hermes/` (`config.yaml`, `.env`, `logs/`, `skills/`).
   Tên thư mục là định danh kế thừa, cố ý giữ để tương thích dữ liệu.

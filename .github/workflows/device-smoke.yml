@@ -1,0 +1,38 @@
+# Independent-device readiness gate: every push must leave a checkout that
+# installs from scratch and passes the fork's smoke checks.
+name: Device smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install from the lockfile
+        run: uv sync --frozen --no-dev --python 3.14
+      - name: Device smoke checks (POSIX)
+        if: runner.os != 'Windows'
+        run: .venv/bin/python scripts/device_smoke.py
+      - name: Device smoke checks (Windows)
+        if: runner.os == 'Windows'
+        run: .venv\Scripts\python.exe scripts\device_smoke.py
+      - name: CLI entry points resolve
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            .venv/Scripts/trz-oie.exe --version
+          else
+            .venv/bin/trz-oie --version
+          fi

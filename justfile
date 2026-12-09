@@ -83,6 +83,11 @@ check-uv-lock:
 lint-docker:
     scripts/ci/lint_docker.sh
 
+# Device-readiness smoke check (no vendor provider, no vendor endpoints, brand audit)
+[group('check')]
+device-smoke:
+    scripts/hermes-python scripts/device_smoke.py
+
 # Run the flake's checks (needs nix with flakes)
 [group('check')]
 check-nix:

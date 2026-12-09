@@ -67,6 +67,11 @@ tên thư mục kế thừa từ upstream, giữ nguyên để tương thích d�
   doanh nghiệp tự cấp.
 - **Mở rộng bằng skill/plugin**: thêm quy trình nghiệp vụ mà không sửa lõi.
 
+## Kiểm thử trên thiết bị độc lập
+
+Xem [`docs/independent-test.md`](docs/independent-test.md) — cài bằng `setup-hermes` + `activate`
+hoặc `uv sync`, rồi chạy `python scripts/device_smoke.py` để kiểm tra toàn bộ.
+
 ## Bảo mật
 
 Đọc [`SECURITY.md`](SECURITY.md) để biết mô hình tin cậy, phạm vi báo lỗi bảo mật và

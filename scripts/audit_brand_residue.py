@@ -20,6 +20,7 @@ ALLOW = {
     "docs/": "docs may name the upstream project it forked from",
     "uv.lock": "third-party dependency URL (misaki fork), not product branding",
     "pyproject.toml": "third-party dependency URL (misaki fork), not product branding",
+    "scripts/audit_brand_residue.py": "the auditor itself defines the pattern it forbids",
     "pnpm-lock.yaml": "specifier of the MIT npm UI package in use",
     "pnpm-workspace.yaml": "release-age exemption for the MIT npm UI package in use",
     "web/": "imports of the MIT npm UI package (@nous-research/ui)",

@@ -368,3 +368,6 @@ _pytest_focus.log
 
 _collect.log
 _*.log
+
+# Root-level scratch scripts from local tooling
+/_*.py

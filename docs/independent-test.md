@@ -60,7 +60,15 @@ tiên luôn hỏi API key hoặc endpoint của chính bạn (`OPENROUTER_API_KE
 | 7 | `trz-oie gateway --help` | gateway khả dụng |
 | 8 | `trz-oie update --check` | trỏ `github.com/SlncTrZ/TrZ-OIE`, báo đã mới nhất |
 
-Kiểm tra không còn dấu vết nhà cung cấp gốc:
+Kiểm tra một lệnh (khuyến nghị chạy đầu tiên trên máy mới):
+
+```bash
+python scripts/device_smoke.py
+```
+
+Kỳ vọng toàn bộ dòng là `[PASS]` và dòng cuối `OK: device smoke checks passed`.
+
+Chỉ kiểm tra dấu vết thương hiệu:
 
 ```bash
 python scripts/audit_brand_residue.py

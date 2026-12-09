@@ -127,6 +127,10 @@ function global:hermes {
     }
 }
 
+function global:trz-oie {
+    hermes @args
+}
+
 function global:prompt {
     $prefix = ''
     if (_hermesWorktreeHere) { $prefix = "($($global:_hermesWorktreeName)) " }
@@ -152,5 +156,5 @@ function global:deactivate {
     $global:_hermesWorktree = $null
     $global:_hermesWorktreeName = $null
     $global:_hermesSavedPrompt = $null
-    Remove-Item function:deactivate, function:hermes, function:_hermesWorktreeHere -ErrorAction SilentlyContinue
+    Remove-Item function:deactivate, function:hermes, function:trz-oie, function:_hermesWorktreeHere -ErrorAction SilentlyContinue
 }

@@ -64,6 +64,10 @@ function __hermes_worktree_here
     test (path resolve $top) = (path resolve $__hermes_worktree)
 end
 
+function trz-oie --description 'TrZ-OIE CLI of the activated checkout'
+    hermes $argv
+end
+
 function hermes --description 'hermes of the activated checkout'
     if not __hermes_worktree_here
         echo "hermes: $PWD is outside $__hermes_worktree; refusing (the installed command is hidden while this checkout is active)" >&2
@@ -107,5 +111,5 @@ function deactivate --description 'undo activate.fish'
     functions -c __hermes_saved_fish_prompt fish_prompt
     functions -e __hermes_saved_fish_prompt
     set -eg __hermes_keys __hermes_worktree __hermes_worktree_name
-    functions -e deactivate hermes __hermes_worktree_here
+    functions -e deactivate hermes trz-oie __hermes_worktree_here
 end

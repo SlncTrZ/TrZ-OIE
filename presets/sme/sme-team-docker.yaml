@@ -1,0 +1,30 @@
+# TrZ-OIE Preset: Doanh nghiệp vừa & nhỏ (nhiều nhân viên dùng qua gateway)
+# Đặt token kênh (TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS...) và API key trong ~/.hermes/.env
+
+model:
+  provider: openrouter
+  default: anthropic/claude-sonnet-4.5
+
+terminal:
+  backend: docker
+  timeout: 90
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+
+compression:
+  enabled: true
+  threshold: 0.85
+
+security:
+  redact_secrets: true
+  redact_phone_numbers: true
+  approval:
+    transport: builtin
+    transport_fallback: deny
+
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false

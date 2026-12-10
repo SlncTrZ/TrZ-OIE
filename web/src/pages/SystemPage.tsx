@@ -1438,7 +1438,7 @@ export default function SystemPage() {
                   <span className="text-xs text-muted-foreground max-w-prose">
                     Uploads a summary (versions, config key names, error counts; no log lines or message text)
                     to a public paste and returns a link for the Hermes team. Pastes auto-delete after 6 hours.
-                    Full logs go only to private storage via <code>hermes debug share --nous</code>.
+                    Inspect full redacted logs locally via <code>trz-oie debug share --local</code>.
                   </span>
                 </div>
               </div>

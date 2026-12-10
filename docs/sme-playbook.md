@@ -23,7 +23,8 @@ Nhân viên ── Telegram/Slack ──► TrZ-OIE Gateway ──► Agent core
 
 - **Một gateway** chạy trên VPS nội bộ hoặc máy chủ văn phòng.
 - **Docker backend** cho mọi lệnh shell để giới hạn phạm vi.
-- **Skill riêng** đóng gói quy trình nghiệp vụ (không sửa lõi).
+- **Skill riêng** đóng gói quy trình nghiệp vụ (không sửa lõi): xem `optional-skills/sme/` (`vn-customer-support`, `vn-invoice-ops`, `vn-hr-screening`, `vn-daily-ops-brief`).
+- **Preset cấu hình sẵn**: xem [`presets/sme/`](../presets/sme/README.md) (`individual-personal.yaml`, `sme-team-docker.yaml`, `sme-onprem-ollama.yaml`).
 - **Model nội bộ** nếu dữ liệu không được ra ngoài.
 
 ## 3. Phân quyền

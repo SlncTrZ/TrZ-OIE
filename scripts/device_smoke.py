@@ -71,6 +71,17 @@ def main() -> int:
 
     check("update source is TrZ-OIE", "SlncTrZ/TrZ-OIE" in OFFICIAL_REPO_URL, OFFICIAL_REPO_URL)
 
+    from hermes_cli import web_server_oauth
+    oauth_ids = [row.get("id") for row in web_server_oauth._OAUTH_PROVIDER_CATALOG]
+    check("no vendor OAuth in dashboard", "nous" not in oauth_ids, f"{len(oauth_ids)} providers")
+
+    from tools.skills_hub_official import OptionalSkillSource
+    check("official skills repo is TrZ-OIE", OptionalSkillSource.OFFICIAL_REPO == "SlncTrZ/TrZ-OIE",
+          OptionalSkillSource.OFFICIAL_REPO)
+
+    sme_presets = sorted((ROOT / "presets" / "sme").glob("*.yaml"))
+    check("SME presets present", len(sme_presets) >= 3, f"{len(sme_presets)} presets")
+
     result = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "audit_brand_residue.py")],
         capture_output=True, text=True, cwd=ROOT,

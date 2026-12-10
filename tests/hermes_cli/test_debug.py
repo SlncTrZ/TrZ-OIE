@@ -354,7 +354,7 @@ class TestRunDebugShare:
         out = capsys.readouterr().out
         assert len(uploaded_content) == 1
         assert "paste.rs/paste1" in out and "Report" in out
-        assert "hermes debug share --nous" in out  # where full logs go instead
+        assert "trz-oie debug share --local" in out  # where full logs go instead
         summary = uploaded_content[0]
         assert "--- hermes debug summary ---" in summary
         assert "session started" not in summary and "connection lost" not in summary
@@ -962,48 +962,18 @@ class TestRunDebugShareNous:
             setattr(a, k, v)
         return a
 
-    def test_nous_success_prints_view_url(self, hermes_home, capsys):
-        from hermes_cli.debug import run_debug_share
-
-        res = {
-            "id": "id-1",
-            "viewUrl": "https://support.example.com/diagnostics/id-1",
-            "expiresAt": "2026-06-20T00:00:00Z",
-        }
-        with patch("hermes_cli.dump.run_dump"), patch(
-            "hermes_cli.diagnostics_upload.share_to_nous", return_value=res
-        ) as share:
-            run_debug_share(self._args())
-
-        out = capsys.readouterr().out
-        assert "https://support.example.com/diagnostics/id-1" in out
-        assert "2026-06-20T00:00:00Z" in out
-        # The blob passed to share_to_nous must be gzip bytes.
-        blob = share.call_args[0][0]
-        assert isinstance(blob, (bytes, bytearray)) and blob[:2] == b"\x1f\x8b"
-
-    def test_nous_failure_suggests_local(self, hermes_home, capsys):
+    def test_nous_upload_is_disabled_and_suggests_local(self, hermes_home, capsys):
         from hermes_cli.debug import run_debug_share
 
         with patch("hermes_cli.dump.run_dump"), patch(
-            "hermes_cli.diagnostics_upload.share_to_nous",
-            side_effect=RuntimeError("service down"),
-        ):
+            "hermes_cli.debug.upload_to_pastebin"
+        ) as paste:
             with pytest.raises(SystemExit) as exc:
                 run_debug_share(self._args())
         assert exc.value.code == 1
-        err = capsys.readouterr().err
-        assert "--local" in err
-
-    def test_nous_does_not_touch_pastebin(self, hermes_home):
-        from hermes_cli.debug import run_debug_share
-
-        res = {"id": "id-1", "viewUrl": "https://v"}
-        with patch("hermes_cli.dump.run_dump"), patch(
-            "hermes_cli.diagnostics_upload.share_to_nous", return_value=res
-        ), patch("hermes_cli.debug.upload_to_pastebin") as paste:
-            run_debug_share(self._args())
         paste.assert_not_called()
+        err = capsys.readouterr().err
+        assert "--local" in err and "removed" in err.lower()
 
 
 class TestDebugSlashCommand:

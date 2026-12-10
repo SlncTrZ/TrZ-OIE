@@ -1,0 +1,32 @@
+# TrZ-OIE Preset: Doanh nghiệp chạy model nội bộ (Ollama / vLLM, dữ liệu không ra ngoài)
+# Không cần API key bên thứ ba; đảm bảo Ollama đang chạy tại 127.0.0.1:11434
+
+model:
+  provider: custom
+  base_url: http://127.0.0.1:11434/v1
+  default: qwen3:14b
+
+terminal:
+  backend: docker
+  timeout: 120
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+
+compression:
+  enabled: true
+  threshold: 0.80
+
+security:
+  redact_secrets: true
+  redact_phone_numbers: true
+  allow_private_urls: true
+  approval:
+    transport: builtin
+    transport_fallback: deny
+
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
